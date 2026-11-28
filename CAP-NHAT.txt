@@ -1,0 +1,22 @@
+JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
+Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
+kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
+
+== 28/11/2026 (lần 2) ==
+- Gom về 1 app: Jan-education chứa đủ Nihongo, English và 7 khóa phần mềm.
+- Repo janenglish / jannihongo chuyển hướng sang Jan-education.
+- English: sau khi kiểm tra từ vựng có nút sang bộ từ kế tiếp.
+
+== 28/11/2026 (lần 1) ==
+- Thêm 5 khóa: Civil 3D (15 bài), SolidWorks (15), Excel (15),
+  Adobe Acrobat (10), MS Project (12).
+- Mọi bài (kể cả AutoCAD 30, Revit 20) có: Ví dụ mẫu + 3 bài tập có
+  hướng dẫn (Dễ/Vừa/Khó) + ô "Đã làm xong".
+- Logo mới (mèo – núi Phú Sĩ): đầu trang, trang chủ, biểu tượng app.
+
+Danh sách file trong app (16):
+  index.html, sw.js, manifest.webmanifest, logo.png,
+  app-180.png, app-192.png, app-512.png,
+  nihongo.html, english.html,
+  autocad.js, revit.js, civil3d.js, solidworks.js, excel.js,
+  acrobat.js, msproject.js
