@@ -657,6 +657,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const KEY='janenglish-v1';
 let S={days:[],les:{},known:{},rev:{},dl:{},test:{},exam:'2027-01-19',rate:0.95};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+{const D={days:[],les:{},known:{},rev:{},dl:{},test:{}};for(const k in D){const v=S[k];if(Array.isArray(D[k])?!Array.isArray(v):(!v||typeof v!=='object'||Array.isArray(v)))S[k]=D[k]}if(typeof S.rate!=='number')S.rate=0.95}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const mark=()=>{const t=today();if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-400);save()}};
@@ -830,7 +831,8 @@ function viewMail(E){let vi=false;const draw=()=>{const k=EM.indexOf(E),nx=EM[k+
  draw()}
 
 /* ---------- router ---------- */
-function route(){stopV();const h=(location.hash||'#home').slice(1);window.scrollTo(0,0);
+function route(){try{route0()}catch(e){console.error(e);app.innerHTML=`<section class="band"><div class="wrap"><h2>Trang chưa hiển thị được</h2><p class="muted">Lỗi: ${esc(String(e&&e.message||e))}</p><p><button class="btn" onclick="location.reload()">Tải lại</button> <a class="btn ghost" href="#home">Về trang chủ</a></p></div></section>`}}
+function route0(){stopV();const h=(location.hash||'#home').slice(1);window.scrollTo(0,0);
  const L=GR.find(g=>g.id===h),D=ALLD.find(d=>d.id===h),T=DL.find(d=>d.id===h),E=EM.find(e=>e.id===h);
  let m;
  if(L){setNav('grammar');viewLesson(L)}

@@ -174,7 +174,7 @@ function viewHome(){
   $('#pl').innerHTML=COURSES.map(row).join('');
   $('#kp').innerHTML=`<div class="kpi"><b>${COURSES.length}</b><span>khóa học</span></div><div class="kpi"><b>${LD}/${L}</b><span>bài học đã xong</span></div><div class="kpi"><b>${BD}/${B}</b><span>bài tập đã làm</span></div><div class="kpi"><b>${act}</b><span>khóa đang học</span></div>`})}
 function viewFrame(c){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}" title="${esc(c.full)}" loading="eager"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202611281031" title="${esc(c.full)}" loading="eager"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 let lvTab={};
 async function viewCourse(id){const C=await load(id);const lt=lvTab[id]||'cb';
