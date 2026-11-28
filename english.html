@@ -747,10 +747,10 @@ function vocabQuiz(d,mode){const pool=d.w;const qs=shuffle(pool).slice(0,10).map
   return{q:'Nghe và chọn từ đúng',a:w.w,o:[w.w,...others.map(x=>x.w)],why:w.w+' = '+w.vi,pre:`<div class="row" style="margin-bottom:10px"><button class="btn sm" id="pl">${SPK.replace('<svg','<svg width="18" height="18"')} Nghe lại</button></div>`,onShow:b=>{speak(w.w);b.querySelector('#pl').onclick=()=>{stopV();speak(w.w)}},_w:w}});
  qs.forEach(q=>{q.onAnswer=(b,r)=>{if(r){S.known[q._w.w]=1;delete S.rev[q._w.w]}else{S.rev[q._w.w]=1;delete S.known[q._w.w]}mark();save()}});
  app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="#${d.id}">← ${esc(d.t)}</a><h2>${mode==='mean'?'Kiểm tra nghĩa':'Nghe và chọn từ'}</h2><div id="qz"></div></div></section>`;
- const nx=nextDeck(d);quiz($('#qz'),qs,{after:`<a class="btn ghost" href="#${d.id}">Về bộ từ</a>${nx?`<button class="btn" id="qnx">${esc(nx.t)} →</button>`:''}`,done:()=>{const b=$('#qnx');if(b)b.onclick=()=>goDeck(nx,mode)}})}
-function nextDeck(d){const L=d.g?TPD.filter(x=>x.g===d.g):TSLD;const k=L.indexOf(d);return k>=0?L[k+1]:null}
+ const nx=deckAfter(d);quiz($('#qz'),qs,{after:`<a class="btn ghost" href="#${d.id}">Về bộ từ</a>${nx?`<button class="btn" id="qnx">${esc(nx.t)} →</button>`:''}`,done:()=>{const b=$('#qnx');if(b)b.onclick=()=>goDeck(nx,mode)}})}
+function deckAfter(d){const L=d.g?TPD.filter(x=>x.g===d.g):TSLD;const k=L.indexOf(d);return k>=0?L[k+1]:null}
 function goDeck(nx,mode){window._autoQ=mode;location.hash='#'+nx.id}
-function viewCards(title,list,back){let i=0,flip=false;list=shuffle(list);const cdk=[...TSLD,...TPD].find(x=>'#'+x.id===back),cnx=cdk?nextDeck(cdk):null;
+function viewCards(title,list,back){let i=0,flip=false;list=shuffle(list);const cdk=[...TSLD,...TPD].find(x=>'#'+x.id===back),cnx=cdk?deckAfter(cdk):null;
  const draw=()=>{if(!list.length){app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← Quay lại</a><h2>${esc(title)}</h2><p class="muted">Không còn thẻ nào.</p></div></section>`;return}
   if(i>=list.length){const n=list.filter(w=>S.known[w.w]).length;app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← Quay lại</a><h2>Xong lượt này</h2><p>${n}/${list.length} từ đã nhớ.</p><div class="row"><button class="btn" id="again">Học lại từ chưa nhớ</button><a class="btn ghost" href="${back}">Quay lại</a>${cnx?`<button class="btn ghost" id="cnx">${esc(cnx.t)} →</button>`:''}</div></div></section>`;$('#again').onclick=()=>{list=list.filter(w=>!S.known[w.w]);i=0;flip=false;draw()};if(cnx)$('#cnx').onclick=()=>goDeck(cnx,'cards');return}
   const w=list[i];

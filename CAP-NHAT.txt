@@ -2,6 +2,22 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 28/11/2026 (lần 4) ==
+- Ví dụ mẫu và "Xem hướng dẫn" của mọi bài tập: phím tắt hiển thị dạng phím;
+  thêm khung "Thao tác nhanh" – bấm lệnh, tọa độ, công thức để copy rồi dán
+  vào phần mềm; thêm "Tài liệu gốc" – bấm mở thẳng trang tài liệu chính hãng.
+File thay đổi: index.html
+
+== 28/11/2026 (lần 3) ==
+- Trang chủ: khối "Tiến độ học" làm lại – mỗi khóa có thanh tiến độ Bài học
+  và Bài tập, nút Bắt đầu / Học tiếp; thêm 4 ô tổng (khóa, bài học, bài tập,
+  khóa đang học).
+- Trang từng khóa: sửa lỗi chữ tiêu đề đè lên phần giới thiệu; thêm các ô
+  bài học / bài tập / số bài theo cấp / phiên bản.
+- English: sửa lỗi trang chủ English bị trống.
+File thay đổi: index.html, english.html
+(Cách upload không đổi: kéo thả toàn bộ thư mục.)
+
 == 28/11/2026 (lần 2) ==
 - Gom về 1 app: Jan-education chứa đủ Nihongo, English và 7 khóa phần mềm.
 - Repo janenglish / jannihongo chuyển hướng sang Jan-education.
