@@ -96,7 +96,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const COURSES=[
 {id:'nihongo',n:'Jan - Nihongo',ic:'あ',c:'#e01b24',d:'Tiếng Nhật JLPT N5–N1: ngữ pháp, từ vựng, Kanji, Kaiwa công trình.',url:'https://nguyentay186.github.io/jannihongo/'},
 {id:'english',n:'Jan - English',ic:'EN',c:'#0d1f3c',d:'TOEIC và tiếng Anh công việc kết cấu thép.',url:'https://nguyentay186.github.io/janenglish/'},
-{id:'autocad',n:'Jan - AutoCAD',ic:'AC',c:'#b8202a',d:'30 bài từ cơ bản đến chuyên gia, theo tài liệu Autodesk AutoCAD 2027.',data:'data/autocad.js'},
+{id:'autocad',n:'Jan - AutoCAD',ic:'AC',c:'#b8202a',d:'30 bài từ cơ bản đến chuyên gia, theo tài liệu Autodesk AutoCAD 2027.',data:'autocad.js'},
 {id:'revit',n:'Jan - Revit',ic:'RV',c:'#1d5fa8',d:'Mô hình BIM, kết cấu, bản vẽ và thống kê.',wip:1},
 {id:'civil',n:'Jan - Civil 3D',ic:'C3D',c:'#2f7d4f',d:'Địa hình, tuyến, san nền, thoát nước.',wip:1},
 {id:'solidworks',n:'Jan - SolidWorks',ic:'SW',c:'#c0392b',d:'Mô hình chi tiết, lắp ráp, bản vẽ, sheet metal, weldments.',wip:1},
@@ -112,7 +112,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const KEY='janedu-v1';let S={les:{}};try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const LV={cb:'Cơ bản',nc:'Nâng cao',cg:'Chuyên gia'};
-const load=id=>new Promise((res,rej)=>{if(window.COURSE[id])return res(window.COURSE[id]);const c=COURSES.find(x=>x.id===id);if(!c||!c.data)return rej();const s=document.createElement('script');s.src=c.data;s.onload=()=>res(window.COURSE[id]);s.onerror=rej;document.head.appendChild(s)});
+const load=id=>new Promise((res,rej)=>{if(window.COURSE[id])return res(window.COURSE[id]);const c=COURSES.find(x=>x.id===id);if(!c||!c.data)return rej();const tryLoad=(urls)=>{if(!urls.length)return rej();const s=document.createElement('script');s.src=urls[0];s.onload=()=>window.COURSE[id]?res(window.COURSE[id]):tryLoad(urls.slice(1));s.onerror=()=>{s.remove();tryLoad(urls.slice(1))};document.head.appendChild(s)};tryLoad([c.data,'data/'+c.data])});
 function quiz(box,qs,done){let i=0,ok=0;const res=[];
  const draw=()=>{if(i>=qs.length){box.innerHTML=`<div class="score">${ok}/${qs.length}</div><p class="muted">Đúng ${Math.round(ok*100/qs.length)}%.</p><button class="btn" id="qa">Làm lại</button>`;$('#qa').onclick=()=>{i=0;ok=0;res.length=0;qs=shuffle(qs);draw()};done&&done(ok,qs.length);return}
   const q=qs[i],o=shuffle(q.o);
