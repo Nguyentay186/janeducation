@@ -63,6 +63,8 @@ code,.kbd{font-family:ui-monospace,Consolas,monospace;font-weight:700;background
 ol.steps{padding-left:22px;margin:6px 0}ol.steps li{margin:6px 0}
 ul.tips{padding-left:20px;margin:6px 0}ul.tips li{margin:5px 0}
 .ex{background:var(--soft);border-radius:12px;padding:12px 14px}
+.lesson li,.kq,.ex,.vd,.bt{overflow-wrap:anywhere}
+table.lsn td,table.lsn code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 .vd{border:1px solid var(--line);border-left:4px solid var(--shu);border-radius:12px;padding:12px 14px}.vd ol{padding-left:20px;margin:8px 0}.vd li{margin:4px 0}
 .kq{background:#eef7ee;border-radius:8px;padding:8px 10px;font-size:15px}
 .bt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}.bt.done{background:#f4faf4;border-color:#bfe0bf}
@@ -157,7 +159,7 @@ async function viewLesson(id,lid){const C=await load(id);const L=C.lessons.find(
  ${L.bt?`<h3>Bài tập có hướng dẫn</h3><p class="muted" style="font-size:14px;margin:0">Tự làm trước, bí thì mở hướng dẫn; làm xong đối chiếu phần tự kiểm tra.</p>${L.bt.map((b,i)=>{const key=L.id+'#'+i,dn=(S.bt||{})[key];return `<div class="bt${dn?' done':''}"><span class="lv">Bài ${i+1} · ${['Dễ','Vừa','Khó'][i]||''}</span>${esc(b[0])}<details><summary>Xem hướng dẫn</summary><ol>${b[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details><details><summary>Tự kiểm tra</summary><div class="kq">${esc(b[2])}</div></details><label><input type="checkbox" data-bt="${key}"${dn?' checked':''}> Đã làm xong</label></div>`}).join('')}`:''}
  <h3>Bài tập tổng hợp</h3><div class="ex">${esc(L.ex)}</div>
  <h3>Nguồn</h3><div class="src">${L.src.map(s=>`<div>• <a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></div>`).join('')}</div>
- ${C.note?`<p class="note">${esc(C.note)}</p>`:''}
+ ${L.note?`<p class="note">${esc(L.note)}</p>`:''}${C.note?`<p class="note">${esc(C.note)}</p>`:''}
  </div><div><div class="panel"><h3>Kiểm tra nhanh</h3><div id="qz"></div></div>${nx?`<p style="margin-top:16px"><a class="btn ghost" href="#${nx.id}">Bài tiếp: ${esc(nx.t)} →</a></p>`:''}</div></div></div></section>`;
  app.querySelectorAll('[data-bt]').forEach(x=>x.onchange=()=>{S.bt=S.bt||{};if(x.checked)S.bt[x.dataset.bt]=1;else delete S.bt[x.dataset.bt];x.closest('.bt').classList.toggle('done',x.checked);save()});
  quiz($('#qz'),shuffle(L.q.map(q=>({q:q[0],a:q[1][0],o:q[1],why:q[2]}))),(ok)=>{S.les[L.id]=Math.max(S.les[L.id]||0,ok);save()})}
@@ -178,7 +180,7 @@ async function route(){const h=(location.hash||'#home').slice(1);window.scrollTo
  const c=COURSES.find(x=>x.id===h);
  if(c){setNav(h);if(c.frame)return viewFrame(c);try{await load(h)}catch(e){return viewWip(c)}return viewCourse(h)}
  if((m=h.match(/^([a-z0-9]+)-ref$/))){setNav(m[1]);return viewRef(m[1])}
- if((m=h.match(/^([a-z]+)-\d+$/))){const cc=COURSES.find(x=>x.p===m[1]);if(cc){setNav(cc.id);return viewLesson(cc.id,h)}}
+ if((m=h.match(/^([a-z][a-z0-9]*)-\d+$/))){const cc=COURSES.find(x=>x.p===m[1]);if(cc){setNav(cc.id);return viewLesson(cc.id,h)}}
  setNav('home');viewHome()}catch(e){app.innerHTML='<section class="band"><div class="wrap"><h2>Không tải được nội dung</h2><p class="muted">Kiểm tra kết nối mạng rồi thử lại.</p><a class="btn" href="#home">Về trang chủ</a></div></section>'}}
 addEventListener('hashchange',route);route();
 }
