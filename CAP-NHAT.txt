@@ -2,6 +2,34 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 30/11/2026 (lần 4) – Excel & MS Project đủ lộ trình ==
+- Excel: 15 → 21 bài, xếp lại theo thứ tự Cơ bản (9) → Nâng cao (6)
+  → Chuyên gia (6). Bài mới: Nhập liệu nhanh (AutoFill, Flash Fill);
+  Hàm chữ & ngày (TEXTJOIN, TEXTSPLIT, NETWORKDAYS.INTL); In ấn & PDF;
+  Goal Seek; LAMBDA; Macro.
+- MS Project: 12 → 19 bài, Cơ bản (6) → Nâng cao (7) → Chuyên gia (6).
+  Bài mới: View/Filter/Group/Timeline; Ràng buộc & Deadline; Loại
+  công việc (Work = Duration × Units); Quá tải & Leveling; Chi phí;
+  Earned Value (SPI, CPI); Master project & Resource pool.
+- Số "bài X" trong các bài cũ đã tự đổi theo thứ tự mới.
+- Nguồn: Microsoft Support (link trong từng bài).
+File thay đổi: index.html, excel.js, msproject.js
+
+== 30/11/2026 (lần 3) – AutoCAD bản quyền ==
+- AutoCAD: thêm 7 bài (31–37, cấp Chuyên gia) cho tính năng chỉ có ở
+  AutoCAD bản đầy đủ. Mỗi bài có ô "Yêu cầu" ghi rõ cần bản đầy đủ hay
+  cần cài Mechanical toolset:
+  31 Smart Blocks (BSEARCH/BCONVERT, BREPLACE, gợi ý vị trí)
+  32 Markup Import & Markup Assist (nhập PDF/ảnh comment của khách)
+  33 Trace & AutoCAD web/mobile (góp ý từ công trường)
+  34 Mechanical toolset: thư viện thép hình (AMSTLSHAP2D)
+  35 Mechanical toolset: ký hiệu hàn, liên kết bu lông, bảng lỗ
+  36 Mechanical toolset: BOM, balloon, bảng vật tư
+  37 3D cơ bản & trích bản vẽ 2D (PRESSPULL, SWEEP, VIEWBASE)
+- Nguồn: tài liệu AutoCAD 2027 và AutoCAD Mechanical 2027 toolset
+  trên help.autodesk.com (link trong từng bài).
+File thay đổi: index.html, autocad.js
+
 == 30/11/2026 (lần 2) ==
 - Sao lưu & đồng bộ (Nihongo, English): Sổ tay → "Tải file sao lưu" /
   "Nhập file sao lưu". Nhập file sẽ GỘP tiến độ (từ đã nhớ, lịch ôn,

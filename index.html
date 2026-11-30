@@ -123,6 +123,7 @@ nav a.help{border:1.5px solid var(--shu);color:var(--shu);margin-left:6px}nav a.
 .score{font-size:44px;font-weight:800;line-height:1}
 .back{display:flex;width:max-content;align-items:center;min-height:40px;text-decoration:none;font-weight:600;color:var(--muted)}
 input[type=search]{font:inherit;width:100%;max-width:420px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.req{max-width:52em;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--shu) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--shu) 35%,var(--line));font-size:15px}
 .note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
 table.prog td a{text-decoration:none}table.prog td:nth-child(1){width:26%}table.prog td:nth-child(3){width:18%}
 .frame{width:100%}.frame iframe{display:block;width:100%;height:100%;border:0}
@@ -142,7 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const COURSES=[
 {id:'nihongo',n:'Nihongo',full:'Jan - Nihongo',ic:'あ',d:'Tiếng Nhật JLPT N5–N1: ngữ pháp, từ vựng, Kanji, Kaiwa, Ôn tập thông minh, Sổ tay, Thi thử.',frame:'nihongo.html'},
 {id:'english',n:'English',full:'Jan - English',ic:'EN',d:'TOEIC, tiếng Anh kết cấu thép, Phát âm 23 kỹ năng, Bài hôm nay, Sổ tay.',frame:'english.html'},
-{id:'autocad',n:'AutoCAD',full:'Jan - AutoCAD',ic:'AC',p:'ac',d:'Vẽ 2D, bản vẽ shop, tiêu chuẩn CAD, tự động hóa.',data:'autocad.js'},
+{id:'autocad',n:'AutoCAD',full:'Jan - AutoCAD',ic:'AC',p:'ac',d:'Vẽ 2D, bản vẽ shop, tiêu chuẩn CAD, tự động hóa; Smart Blocks, Markup, Mechanical toolset, 3D.',data:'autocad.js'},
 {id:'revit',n:'Revit',full:'Jan - Revit',ic:'RV',p:'rv',d:'Mô hình BIM kết cấu, bản vẽ, thống kê, phối hợp.',data:'revit.js'},
 {id:'civil3d',n:'Civil 3D',full:'Jan - Civil 3D',ic:'C3D',p:'c3',d:'Địa hình, tuyến, trắc dọc, san nền, khối lượng.',data:'civil3d.js'},
 {id:'solidworks',n:'SolidWorks',full:'Jan - SolidWorks',ic:'SW',p:'sw',d:'Chi tiết, lắp ráp, bản vẽ, sheet metal, weldments.',data:'solidworks.js'},
@@ -200,7 +201,7 @@ function viewGuide(){S.seenGuide=1;save();
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
 function viewFrame(c){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202611300901" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202611300924" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 let lvTab={};
 async function viewCourse(id){const C=await load(id);const lt=lvTab[id]||'cb';
@@ -224,7 +225,7 @@ function bindCopy(root){root.querySelectorAll('[data-c]').forEach(b=>b.onclick=e
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
 async function viewLesson(id,lid){const C=await load(id);const L=C.lessons.find(l=>l.id===lid);if(!L)return viewCourse(id);const k=C.lessons.indexOf(L),nx=C.lessons[k+1];lvTab[id]=L.lv;
  const H=C.cols||['Lệnh','Tắt','Chức năng'];
- app.innerHTML=`<section class="band"><div class="wrap"><a class="back" href="#${id}">← ${esc(C.name)}</a><span class="badge ${L.lv}">${LV[L.lv]} · Bài ${k+1}</span><h2 style="margin-top:8px">${esc(L.t)}</h2><p class="muted" style="max-width:52em"><b>Mục tiêu:</b> ${esc(L.goal)}</p>
+ app.innerHTML=`<section class="band"><div class="wrap"><a class="back" href="#${id}">← ${esc(C.name)}</a><span class="badge ${L.lv}">${LV[L.lv]} · Bài ${k+1}</span><h2 style="margin-top:8px">${esc(L.t)}</h2><p class="muted" style="max-width:52em"><b>Mục tiêu:</b> ${esc(L.goal)}</p>${L.req?`<div class="req"><b>Yêu cầu:</b> ${esc(L.req)}</div>`:''}
  <div class="lesson"><div class="panel">
  <h3>${esc(C.cmdTitle||'Lệnh trong bài')}</h3><table class="cmd lsn"><thead><tr>${H.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${L.cmds.map(c=>`<tr><td><code>${esc(c[0])}</code></td><td>${c[1]?`<code>${esc(c[1])}</code>`:'<span class="muted">—</span>'}</td><td>${esc(c[2])}</td></tr>`).join('')}</tbody></table>
  <h3>Các bước</h3><ol class="steps">${L.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
