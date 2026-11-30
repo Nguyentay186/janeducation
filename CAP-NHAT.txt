@@ -2,6 +2,20 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 30/11/2026 (lần 2) ==
+- Sao lưu & đồng bộ (Nihongo, English): Sổ tay → "Tải file sao lưu" /
+  "Nhập file sao lưu". Nhập file sẽ GỘP tiến độ (từ đã nhớ, lịch ôn,
+  sổ tay, điểm), không xóa gì — dùng để chuyển giữa điện thoại và máy tính.
+- Thi thử JLPT:
+  + Phương án nhiễu kiểu đề thật: đọc kanji khác trường âm, âm đục,
+    っ, ゃゅょ; cách viết thay bằng chữ Hán đồng âm cùng cấp độ.
+  + Thêm phần Đọc hiểu (読解): 14 đoạn tự soạn N5–N1, mỗi đoạn 2 câu.
+- Furigana: đối chiếu với 6.683 từ trong kho JLPT, số từ hiện sai cách
+  đọc giảm từ 4.459 xuống 265 (còn lại là từ nhiều cách đọc như 今日
+  きょう/こんにち, 方 かた/ほう).
+- Hướng dẫn: thêm cách chuyển tiến độ giữa các máy.
+File thay đổi: index.html, nihongo.html, english.html, sw.js
+
 == 30/11/2026 (lần 1) – Khung Mazii / ELSA ==
 - Nihongo (khung kiểu Mazii):
   + Ôn tập thông minh: lặp lại ngắt quãng 1-2-4-7-15-30-60 ngày, nút

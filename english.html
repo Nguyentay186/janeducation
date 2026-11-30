@@ -130,6 +130,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.hgrid,.lesson{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hd{gap:6px}nav{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible}nav a{padding:7px 11px}.dl{grid-template-columns:minmax(0,1fr) auto}.dl .spk{grid-column:1/-1;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.bkbox{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .exnote{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
 .exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .exk{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none}
@@ -851,6 +852,33 @@ function viewMail(E){let vi=false;const draw=()=>{const k=EM.indexOf(E),nx=EM[k+
 
 /* ---------- router ---------- */
 function route(){try{route0()}catch(e){console.error(e);app.innerHTML=`<section class="band"><div class="wrap"><h2>Trang chưa hiển thị được</h2><p class="muted">Lỗi: ${esc(String(e&&e.message||e))}</p><p><button class="btn" onclick="location.reload()">Tải lại</button> <a class="btn ghost" href="#home">Về trang chủ</a></p></div></section>`}}
+/* BK: sao lưu / khôi phục tiến độ bằng file */
+const BK=(()=>{
+function mergeV(a,b,k){
+ if(b===undefined||b===null)return a;if(a===undefined||a===null)return b;
+ if(k==='srs'){const o=Object.assign({},a);for(const w in b){const x=a[w],y=b[w];if(!x||(y.b>x.b)||(y.b===x.b&&y.d>x.d))o[w]=y}return o}
+ if(k==='nb'){const o={lists:(a.lists||[]).map(l=>({id:l.id,n:l.n,w:l.w.slice()}))};
+  (b.lists||[]).forEach(l=>{let t=o.lists.find(x=>x.id===l.id||x.n===l.n);if(!t){o.lists.push({id:l.id,n:l.n,w:l.w.slice()});return}
+   const key=w=>Array.isArray(w)?w[0]:w.w;const have=new Set(t.w.map(key));l.w.forEach(w=>{if(!have.has(key(w)))t.w.push(w)})});return o}
+ if(Array.isArray(a)&&Array.isArray(b)){if(a.every(x=>typeof x!=='object')&&b.every(x=>typeof x!=='object'))return [...new Set([...a,...b])].sort();return a.length>=b.length?a:b}
+ if(typeof a==='object'&&typeof b==='object'){const o=Object.assign({},a);for(const x in b)o[x]=x in a?mergeV(a[x],b[x],x):b[x];return o}
+ if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+ return a}
+const fname=app=>{const d=new Date();return app+'-saoluu-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json'};
+function html(){return `<div class="bkbox"><h3 style="margin:0 0 6px">Sao lưu &amp; chuyển sang máy khác</h3><p class="muted" style="margin:0 0 10px;font-size:15px">Tiến độ (từ đã nhớ, lịch ôn, sổ tay, bài đã học, điểm thi thử) chỉ lưu trên trình duyệt của máy này. Để dùng chung điện thoại và máy tính: <b>Tải file sao lưu</b> ở máy này → gửi file sang máy kia (Zalo, email, USB) → bấm <b>Nhập file</b>. Nhập file sẽ <b>gộp</b> với tiến độ đang có, không xóa gì.</p>
+<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="bkx">⬇ Tải file sao lưu</button><button class="btn ghost" id="bki">⬆ Nhập file sao lưu</button><input type="file" id="bkf" accept=".json,application/json" style="display:none"></div><div class="muted" id="bks" style="font-size:14px;margin-top:8px"></div></div>`}
+function bind(app,KEY,getS,setS,save,toast,after){
+ const st=document.getElementById('bks');try{const t=localStorage.getItem(app+'-lastbk');if(st&&t)st.textContent='Lần tải sao lưu gần nhất: '+t}catch(e){}
+ document.getElementById('bkx').onclick=()=>{save();const data={app,key:KEY,ver:1,at:new Date().toISOString(),state:getS()};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname(app);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  try{localStorage.setItem(app+'-lastbk',new Date().toLocaleString('vi-VN'))}catch(e){}toast('Đã tạo file '+fname(app))};
+ const f=document.getElementById('bkf');document.getElementById('bki').onclick=()=>f.click();
+ f.onchange=()=>{const file=f.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
+   if(!d||d.app!==app||!d.state||typeof d.state!=='object'){toast('File này không phải bản sao lưu của '+app);return}
+   const before=JSON.stringify(getS()).length;setS(mergeV(getS(),d.state,''));save();toast('Đã gộp tiến độ từ file ('+new Date(d.at).toLocaleDateString('vi-VN')+')');after&&after()}catch(e){toast('Không đọc được file')}};r.readAsText(file);f.value=''}}
+return {html,bind,mergeV};
+})();
+
 /* EX: Phát âm, Trọng âm, Ngữ điệu, Bài hôm nay, Ôn tập SRS, Sổ tay — Jan-English */
 const EX=(()=>{
 const addD=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -1085,7 +1113,8 @@ function viewNB(){const L=S.nb.lists;
  <h3 style="margin-top:24px">Thêm / nhập danh sách</h3><p class="muted" style="margin:0 0 8px">Mỗi dòng một từ: <b>từ | phiên âm | nghĩa</b> hoặc <b>từ | nghĩa</b> hoặc chỉ <b>từ</b> (dùng | , tab hoặc ;). Nếu từ có trong kho ${Object.keys(dic()).length} từ, app tự điền phiên âm, nghĩa, ví dụ.</p>
  <div class="row" style="gap:8px;margin-bottom:8px"><select id="nbl" class="exin">${L.map((l,j)=>`<option value="${j}">${esc(l.n)}</option>`).join('')}<option value="new">+ Danh sách mới…</option></select><input id="nbn" class="exin" placeholder="Tên danh sách mới (ví dụ: ELSA – Business)" style="flex:1;min-width:200px;display:none"></div>
  <textarea id="nbt" class="exin" rows="7" style="width:100%" placeholder="tender | hồ sơ dự thầu&#10;galvanized | ˈɡælvəˌnaɪzd | mạ kẽm&#10;deadline"></textarea>
- <div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="nbi">Nhập vào sổ tay</button><button class="btn ghost" id="nbx">Copy toàn bộ sổ tay (sao lưu)</button></div><div id="nbv" style="margin-top:20px"></div></div></section>`;
+ <div class="row" style="margin-top:8px;gap:8px"><button class="btn" id="nbi">Nhập vào sổ tay</button><button class="btn ghost" id="nbx">Copy toàn bộ sổ tay (sao lưu)</button></div><div id="nbv" style="margin-top:20px"></div>${BK.html()}</div></section>`;
+ BK.bind('jan-english',KEY,()=>S,v=>{S=v},save,toast,()=>setTimeout(()=>location.reload(),900));
  const sel=$('#nbl'),nn=$('#nbn');sel.onchange=()=>{nn.style.display=sel.value==='new'?'':'none'};
  $('#nbi').onclick=()=>{const ws=parseLines($('#nbt').value);if(!ws.length){toast('Chưa có dòng nào hợp lệ');return}let l;if(sel.value==='new'){l={id:'l'+Date.now(),n:nn.value.trim()||'Danh sách '+(L.length+1),w:[]};L.push(l)}else l=L[+sel.value];
   let n=0;ws.forEach(w=>{if(!l.w.some(x=>x.w===w.w)){l.w.push(w);n++;if(!S.srs[w.w])S.srs[w.w]={b:0,d:today()}}});save();toast('Đã thêm '+n+' từ vào “'+l.n+'”');viewNB()};
