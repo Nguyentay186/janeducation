@@ -2,6 +2,38 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 30/11/2026 (lần 1) – Khung Mazii / ELSA ==
+- Nihongo (khung kiểu Mazii):
+  + Ôn tập thông minh: lặp lại ngắt quãng 1-2-4-7-15-30-60 ngày, nút
+    Quên/Khó/Nhớ/Dễ; số từ đến hạn hiện trên menu "Ôn tập (n)".
+  + Sổ tay: nút ☆ trên thẻ từ; dán danh sách "từ | cách đọc | nghĩa"
+    (chép từ Mazii); học thẻ, kiểm tra, sao lưu.
+  + Thi thử JLPT N5–N1: 30 câu/30 phút (đọc kanji, cách viết, nghĩa,
+    ngữ pháp), chấm theo phần, xem lại đáp án. Đề tự luyện, không chính thức.
+  + Nút micro trên thẻ: đọc to để máy kiểm tra (Chrome/Edge).
+- English (khung kiểu ELSA):
+  + Phát âm 23 kỹ năng: 18 cặp âm khó với người Việt (cặp từ tối thiểu,
+    nghe – chọn, luyện nói bằng micro), đuôi -ed, đuôi -s/-es,
+    trọng âm từ (lấy từ phiên âm CMU trong kho), ngữ điệu, nối âm.
+  + Bài hôm nay: 5 việc mỗi ngày.
+  + Ôn tập thông minh + Sổ tay (dán "từ | phiên âm | nghĩa", ví dụ từ ELSA).
+- Khung chứa (index.html) cho phép micro trong khóa Nihongo/English;
+  trang Hướng dẫn cập nhật mục Nihongo & English và "Khi gặp lỗi".
+File thay đổi: index.html, nihongo.html, english.html, sw.js
+
+== 28/11/2026 (lần 6) ==
+- Thêm trang "? Hướng dẫn" (nút cuối thanh menu): 8 mục – bắt đầu 3 bước,
+  cài app, cấu trúc khóa, cách học một bài, Nihongo & English, tiến độ,
+  dùng để dạy, khi gặp lỗi.
+- Trang chủ: người mới vào thấy thanh gợi ý "Xem hướng dẫn" (bấm Ẩn để tắt).
+File thay đổi: index.html
+
+== 28/11/2026 (lần 5) ==
+- Sửa English trống trong app: app tự lấy bản mới nhất mỗi lần mở
+  (không còn hiện bản cũ lưu trong máy); English tự sửa dữ liệu tiến độ cũ
+  bị sai định dạng; nếu có lỗi sẽ hiện thông báo + nút Tải lại thay vì trang trống.
+File thay đổi: index.html, english.html, sw.js
+
 == 28/11/2026 (lần 4) ==
 - Ví dụ mẫu và "Xem hướng dẫn" của mọi bài tập: phím tắt hiển thị dạng phím;
   thêm khung "Thao tác nhanh" – bấm lệnh, tọa độ, công thức để copy rồi dán
