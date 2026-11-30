@@ -152,6 +152,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){.hd{gap:6px}nav{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible}nav a{padding:7px 11px}.steps{font-size:11px}.kq{font-size:76px}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
  .qvi{margin:-6px 0 14px;min-height:36px;display:flex;align-items:center}
+.vsb{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 12px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}.vsb svg{width:18px;height:18px}.vsb:hover{border-color:currentColor}
+#vsp{position:fixed;right:12px;top:60px;z-index:200;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;background:var(--card,#fff);color:inherit;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.2);font-size:15px}
+#vsp .vsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#vsp .vsh b{font-size:17px}#vsp .vsx{border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:inherit;padding:2px 6px}
+#vsp .vsl{display:block;margin:10px 0 4px}#vsp input[type=range]{width:100%}#vsp select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg,#fff);color:inherit;font:inherit}
+#vsp .vspre{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#vsp .vspre button{flex:1;min-width:60px;padding:6px 4px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}#vsp .vspre button.on{border-color:currentColor;font-weight:700}
+#vsp .vsn{font-size:13px;opacity:.75;margin:10px 0 0;line-height:1.5}
+@media(max-width:560px){.vsb span{display:none}.vsb{padding:6px 9px;order:1}.hd>nav{order:2;flex-basis:100%}}
 </style>
 <style>:root{--bg:light-dark(#ffffff,#0b1426);--ink:light-dark(#0d1f3c,#eef2f8);--muted:light-dark(#5a6680,#a3aec4);--card:light-dark(#f4f6fa,#142240);--line:light-dark(#dde3ec,#26355a);--band:light-dark(#0d1f3c,#0b1830);--band2:light-dark(#0a1830,#08122a);--shu:#e01b24;--shu-ink:light-dark(#c4141c,#ff6b70)}.logo img{height:44px}@media(max-width:600px){.logo img{height:32px}}header{position:sticky;top:0;z-index:5;background:#fff;color:#0d1f3c;border-bottom:3px solid #e01b24;box-shadow:0 2px 10px rgba(13,31,60,.08)}.logo{display:flex;align-items:center}.logo img{display:block;width:auto}nav a{color:#0d1f3c!important}nav a:hover{background:#fdecec}nav a.on{background:#e01b24!important;color:#fff!important}.fubtn{border-color:#0d1f3c33!important;color:#0d1f3c!important}</style><!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);const a=document.createElement("meta");a.name="apple-mobile-web-app-capable";a.content="yes";document.head.appendChild(a);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND--></head>
 <body>
@@ -1853,7 +1860,45 @@ const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(t
 const addXP=(n,msg)=>{const before=stage().i;S.xp+=n;if(!S.days.includes(today()))S.days.push(today());save();const after=stage().i;toast(after>before?'Cây đã lên giai đoạn: '+STG[after][0]+'!':(msg||'+'+n+' XP'))};
 const stage=()=>{let i=0;STG.forEach((s,j)=>{if(S.xp>=s[1])i=j});const nx=STG[i+1];return{i,name:STG[i][0],next:nx,pct:nx?Math.round((S.xp-STG[i][1])/(nx[1]-STG[i][1])*100):100}};
 const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(iso(d)))d.setDate(d.getDate()-1);while(S.days.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n};
-const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Trình duyệt chưa hỗ trợ phát âm')}};
+/* VS: chỉnh tốc độ & giọng đọc */
+const VS=(()=>{
+let LANG='ja';
+const fix=()=>{if(!S.tts||typeof S.tts!=='object')S.tts={};if(typeof S.tts.rate!=='number')S.tts.rate=(typeof S.rate==='number'?S.rate:0.9);if(typeof S.tts.pitch!=='number')S.tts.pitch=1;if(typeof S.tts.voice!=='string')S.tts.voice=''};
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG))}catch(e){return[]}};
+const voice=()=>{fix();if(!S.tts.voice)return null;return voices().find(v=>v.voiceURI===S.tts.voice||v.name===S.tts.voice)||null};
+const rate=()=>{fix();return S.tts.rate};
+const pitch=()=>{fix();return S.tts.pitch};
+const apply=u=>{fix();u.rate=S.tts.rate;const v=voice();if(v){u.voice=v;u.lang=v.lang}return u};
+const PRE=[[0.6,'Rất chậm'],[0.8,'Chậm'],[1,'Vừa'],[1.2,'Nhanh']];
+function panel(){fix();let p=document.getElementById('vsp');if(p){p.remove();return}
+ const vs=voices();const sample=LANG==='ja'?'今日はいい天気ですね。よろしくお願いします。':'Good morning. Please check the shop drawings before Friday.';
+ p=document.createElement('div');p.id='vsp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Giọng đọc');
+ p.innerHTML=`<div class="vsh"><b>Giọng đọc</b><button class="vsx" aria-label="Đóng">×</button></div>
+ <label class="vsl">Tốc độ: <b id="vsr">${S.tts.rate.toFixed(2)}×</b></label>
+ <input type="range" id="vsrate" min="0.5" max="1.5" step="0.05" value="${S.tts.rate}" aria-label="Tốc độ đọc">
+ <div class="vspre">${PRE.map(([v,n])=>`<button data-r="${v}" class="${Math.abs(S.tts.rate-v)<.01?'on':''}">${n}</button>`).join('')}</div>
+ <label class="vsl" for="vsv">Giọng (${vs.length} giọng ${LANG==='ja'?'tiếng Nhật':'tiếng Anh'} trên máy này)</label>
+ <select id="vsv"><option value="">Tự động (mặc định)</option>${vs.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${(S.tts.voice===v.voiceURI||S.tts.voice===v.name)?' selected':''}>${v.name.replace(/</g,'&lt;')} · ${v.lang}${v.localService?'':' (mạng)'}</option>`).join('')}</select>
+ <label class="vsl">Cao độ: <b id="vsq">${S.tts.pitch.toFixed(1)}</b></label>
+ <input type="range" id="vspitch" min="0.6" max="1.4" step="0.1" value="${S.tts.pitch}" aria-label="Cao độ giọng">
+ <button class="btn" id="vst" style="width:100%;margin-top:10px">▶ Nghe thử</button>
+ <p class="vsn">${vs.length?'Danh sách giọng phụ thuộc trình duyệt và hệ điều hành. Edge và Chrome có thêm giọng "Online/Natural" tự nhiên hơn (cần mạng).':'Máy chưa có giọng '+(LANG==='ja'?'tiếng Nhật':'tiếng Anh')+'. Windows: Cài đặt › Thời gian & ngôn ngữ › Giọng nói › Thêm giọng. Android: Cài đặt › Chuyển văn bản thành giọng nói.'}</p>`;
+ document.body.appendChild(p);
+ const rr=p.querySelector('#vsrate');const setR=v=>{S.tts.rate=Math.round(v*100)/100;S.rate=S.tts.rate;rr.value=S.tts.rate;p.querySelector('#vsr').textContent=S.tts.rate.toFixed(2)+'×';p.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.r-S.tts.rate)<.01));save()};
+ rr.oninput=()=>setR(+rr.value);p.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setR(+b.dataset.r));
+ const pp=p.querySelector('#vspitch');pp.oninput=()=>{S.tts.pitch=+pp.value;p.querySelector('#vsq').textContent=S.tts.pitch.toFixed(1);save()};
+ p.querySelector('#vsv').onchange=e=>{S.tts.voice=e.target.value;save()};
+ p.querySelector('#vst').onclick=()=>{try{speechSynthesis.cancel();const u=apply(new SpeechSynthesisUtterance(sample));if(!voice())u.lang=LANG==='ja'?'ja-JP':'en-US';u.pitch=S.tts.pitch;speechSynthesis.speak(u)}catch(e){toast('Trình duyệt chưa hỗ trợ phát âm')}};
+ p.querySelector('.vsx').onclick=()=>p.remove()}
+function init(lang){LANG=lang;fix();const hd=document.querySelector('header .hd');if(!hd||document.getElementById('vsb'))return;
+ const b=document.createElement('button');b.id='vsb';b.className='vsb';b.title='Tốc độ & giọng đọc';b.setAttribute('aria-label','Tốc độ và giọng đọc');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>'+'Giọng'+'</span>';
+ b.onclick=panel;hd.appendChild(b);
+ try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{const o=document.getElementById('vsp');if(o){o.remove();panel()}})}catch(e){}}
+return {init,apply,rate,pitch,voice,panel};
+})();
+
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';VS.apply(u);u.pitch=VS.pitch();speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Trình duyệt chưa hỗ trợ phát âm')}};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const allWords=()=>V.flatMap(t=>t.w.map(w=>({t:t.id,w})));
@@ -2231,7 +2276,7 @@ function viewKaiwa(D){
   ${D.l.map((x,i)=>{const hide=mode==='role'&&x[0]==='B';return '<div class="kwline" id="ln'+i+'"><span class="kwspk '+(x[0]==='B'?'b':'')+'">'+x[0]+'</span><div>'+(hide?'<div class="kwvi" style="color:var(--ink);font-size:16px">'+x[2]+'</div><div class="kwjp kwhide" id="h'+i+'"><button class="chip" data-r="'+i+'">Hiện câu</button></div>':'<div class="kwjp">'+x[1]+'</div>'+(showVi?'<div class="kwvi">'+x[2]+'</div>':''))+'</div><button class="icon say" data-i="'+i+'" aria-label="Nghe câu">'+SPK+'</button></div>'}).join('')}</div>
   <div><div class="panel"><h3>Mẫu câu cần nhớ</h3>${D.p.map(x=>'<div class="kex"><div style="flex:1"><div class="jp">'+x[0]+'</div><div class="kwvi">'+x[1]+'</div></div></div>').join('')}</div>
   <div class="panel" id="kq" style="margin-top:16px"></div></div></div></div></section>`;
-  const say=i=>{try{const u=new SpeechSynthesisUtterance(D.l[i][1]);u.lang='ja-JP';u.rate=.9;u.pitch=D.l[i][0]==='A'?1.15:.85;return u}catch(e){return null}};
+  const say=i=>{try{const u=new SpeechSynthesisUtterance(D.l[i][1]);u.lang='ja-JP';VS.apply(u);u.pitch=VS.pitch()*(D.l[i][0]==='A'?1.15:.85);return u}catch(e){return null}};
   app.querySelectorAll('.say').forEach(b=>b.onclick=()=>{const u=say(+b.dataset.i);if(u){speechSynthesis.cancel();speechSynthesis.speak(u)}});
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r;document.getElementById('h'+i).outerHTML='<div class="kwjp">'+D.l[i][1]+'</div>';const u=say(i);if(u){speechSynthesis.cancel();speechSynthesis.speak(u)}});
   document.getElementById('play').onclick=()=>{try{speechSynthesis.cancel();D.l.forEach((x,i)=>{const u=say(i);if(!u)return;u.onstart=()=>{app.querySelectorAll('.kwline').forEach(e=>e.classList.remove('now'));const e=document.getElementById('ln'+i);if(e)e.classList.add('now')};speechSynthesis.speak(u)})}catch(e){toast('Trình duyệt chưa hỗ trợ phát âm')}};
@@ -2659,7 +2704,7 @@ function route(){
   else if(h==='grammar')viewGrammar();else if(/^n[12345]-list$/.test(h)){document.querySelector('#nav a[href="#grammar"]').classList.add('on');viewList(h.slice(0,2).toUpperCase())}else if(h==='vocab')viewVocab();else if(h==='kana')viewKana();else if(h==='review')viewReview();else viewHome();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',route);
+VS.init('ja');window.addEventListener('hashchange',route);
 route();
 }
 </script>

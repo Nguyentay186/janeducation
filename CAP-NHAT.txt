@@ -2,6 +2,16 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 30/11/2026 (lần 6) – Chỉnh tốc độ & giọng đọc ==
+- Nihongo và English: nút loa "Giọng" ở góc trên phải mở bảng chỉnh:
+  + Tốc độ 0,5×–1,5× (thanh kéo) hoặc nút nhanh Rất chậm / Chậm / Vừa / Nhanh.
+  + Chọn giọng đọc có trên máy (tiếng Nhật / tiếng Anh), hoặc Tự động.
+  + Cao độ giọng; nút Nghe thử.
+  Áp dụng cho mọi chỗ phát âm: thẻ từ, Kaiwa, hội thoại, luyện đề, Phát âm.
+  Thiết lập lưu trên máy và nằm trong file sao lưu.
+- Hướng dẫn: thêm mục "Muốn đọc chậm hơn hoặc đổi giọng".
+File thay đổi: index.html, nihongo.html, english.html, sw.js
+
 == 30/11/2026 (lần 5) – Rà soát JLPT so với Mazii ==
 - Từ vựng N1: 2.699 → 2.775 từ. Đối chiếu bộ JLPT_Vocabulary (Bluskyo,
   dữ liệu gốc tanos.co.uk): 692 mục chưa có, trong đó 611 mục chỉ là cách
