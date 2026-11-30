@@ -159,6 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #vsp .vspre{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#vsp .vspre button{flex:1;min-width:60px;padding:6px 4px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}#vsp .vspre button.on{border-color:currentColor;font-weight:700}
 #vsp .vsn{font-size:13px;opacity:.75;margin:10px 0 0;line-height:1.5}
 @media(max-width:560px){.vsb span{display:none}.vsb{padding:6px 9px;order:1}.hd>nav{order:2;flex-basis:100%}}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.cnav .chip{white-space:nowrap}.cnav .chip:disabled{opacity:.4}.cnh{font-size:12px;opacity:.65;text-align:center;line-height:1.4}#card{touch-action:none;user-select:none}.lnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 16px;flex-wrap:nowrap}.lnav .btn{min-height:38px;padding:6px 14px;font-size:15px}.lnl{font-size:14px;text-align:center}@media(max-width:420px){.cnh{font-size:11px}.lnav .btn{padding:6px 10px;font-size:14px}}
 </style>
 <style>:root{--bg:light-dark(#ffffff,#0b1426);--ink:light-dark(#0d1f3c,#eef2f8);--muted:light-dark(#5a6680,#a3aec4);--card:light-dark(#f4f6fa,#142240);--line:light-dark(#dde3ec,#26355a);--band:light-dark(#0d1f3c,#0b1830);--band2:light-dark(#0a1830,#08122a);--shu:#e01b24;--shu-ink:light-dark(#c4141c,#ff6b70)}.logo img{height:44px}@media(max-width:600px){.logo img{height:32px}}header{position:sticky;top:0;z-index:5;background:#fff;color:#0d1f3c;border-bottom:3px solid #e01b24;box-shadow:0 2px 10px rgba(13,31,60,.08)}.logo{display:flex;align-items:center}.logo img{display:block;width:auto}nav a{color:#0d1f3c!important}nav a:hover{background:#fdecec}nav a.on{background:#e01b24!important;color:#fff!important}.fubtn{border-color:#0d1f3c33!important;color:#0d1f3c!important}</style><!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);const a=document.createElement("meta");a.name="apple-mobile-web-app-capable";a.content="yes";document.head.appendChild(a);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND--></head>
 <body>
@@ -1860,6 +1861,26 @@ const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(t
 const addXP=(n,msg)=>{const before=stage().i;S.xp+=n;if(!S.days.includes(today()))S.days.push(today());save();const after=stage().i;toast(after>before?'Cây đã lên giai đoạn: '+STG[after][0]+'!':(msg||'+'+n+' XP'))};
 const stage=()=>{let i=0;STG.forEach((s,j)=>{if(S.xp>=s[1])i=j});const nx=STG[i+1];return{i,name:STG[i][0],next:nx,pct:nx?Math.round((S.xp-STG[i][1])/(nx[1]-STG[i][1])*100):100}};
 const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(iso(d)))d.setDate(d.getDate()-1);while(S.days.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n};
+/* NAV: qua–lại–lên–xuống (thẻ) và Bài trước / Bài sau */
+const NAV=(()=>{let CN=null,sx=0,sy=0,st=0,on=false,swiped=false;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function set(o){CN=o;const p=document.getElementById('cpv'),n=document.getElementById('cnxt');if(p)p.onclick=()=>o.prev&&o.prev();if(n)n.onclick=()=>o.next&&o.next()}
+function bar(hasPrev){return `<div class="cnav"><button class="chip" id="cpv"${hasPrev?'':' disabled'}>‹ Thẻ trước</button><span class="cnh">Vuốt ← → qua lại · ↑ Đã nhớ · ↓ Chưa nhớ<br>Phím ← → ↑ ↓, Space để lật</span><button class="chip" id="cnxt">Thẻ sau ›</button></div>`}
+function lnav(prev,next,label){return `<nav class="lnav" aria-label="Chuyển bài">${prev?`<a class="btn ghost" data-nav="prev" href="${E(prev.href)}" title="${E(prev.t)}">← Bài trước</a>`:'<span></span>'}<span class="muted lnl">${E(label||'')}</span>${next?`<a class="btn ghost" data-nav="next" href="${E(next.href)}" title="${E(next.t)}">Bài sau →</a>`:'<span></span>'}</nav>`}
+const live=()=>CN&&CN.el&&document.contains(CN.el);
+function act(m){if(!live()||!CN[m])return false;CN[m]();return true}
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(document.getElementById('vsp'))return;
+ const k=e.key;
+ if(live()){const m={ArrowLeft:'prev',ArrowRight:'next',ArrowUp:'yes',ArrowDown:'no',' ':'flip'}[k];if(!m)return;if(k===' '&&t&&t.tagName==='BUTTON'&&t.id!=='card')return;e.preventDefault();act(m);return}
+ const d={ArrowLeft:'prev',ArrowRight:'next'}[k];if(!d)return;const a=document.querySelector('#app [data-nav="'+d+'"]');if(a){e.preventDefault();a.click()}});
+document.addEventListener('touchstart',e=>{if(!live()||!e.target.closest('.flash')||e.touches.length!==1){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{if(!on)return;on=false;const c=e.changedTouches[0];const dx=c.clientX-sx,dy=c.clientY-sy,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<45||Date.now()-st>900)return;
+ swiped=true;setTimeout(()=>swiped=false,450);
+ if(ax>ay)act(dx<0?'next':'prev');else act(dy<0?'yes':'no')},{passive:true});
+document.addEventListener('click',e=>{if(swiped&&e.target.closest&&e.target.closest('.flash')){e.preventDefault();e.stopPropagation();swiped=false}},true);
+return {set,bar,lnav};
+})();
+
 /* VS: chỉnh tốc độ & giọng đọc */
 const VS=(()=>{
 let LANG='ja';
@@ -2359,7 +2380,7 @@ function viewLesson(L){
   const qs=L.q.map((q,k)=>({lv:q[0],q:q[1],a:q[2][0],o:shuffle(q[2]),why:q[3],vi:(window.QV||{})[L.id+'#'+k]}));
   let i=0,score=0;const res=[];
   app.innerHTML=`<section class="band"><div class="wrap"><a class="back" href="#grammar">← Lộ trình ${L.lv}</a>
-  <h2><span class="badge" style="vertical-align:middle;margin-right:8px">${L.lv} · Bài ${num(L)}</span><span class="jp">${L.t}</span></h2><p class="muted" style="margin:0 0 20px">${L.s}</p>
+  <h2><span class="badge" style="vertical-align:middle;margin-right:8px">${L.lv} · Bài ${num(L)}</span><span class="jp">${L.t}</span></h2><p class="muted" style="margin:0 0 20px">${L.s}</p>${(()=>{const o=ORD[L.lv]||[];const k=o.indexOf(L.id);const f=id=>{const g=G.find(x=>x.id===id);return g?{href:'#'+id,t:g.t}:null};return NAV.lnav(k>0?f(o[k-1]):null,k>=0&&k<o.length-1?f(o[k+1]):null,'Bài '+num(L)+' / '+o.length+' · '+L.lv)})()}
   <div class="lesson"><div class="panel">${L.pts?'<h3>Các mẫu trong bài</h3>'+L.pts.map((p,k)=>'<div style="padding:12px 0;border-top:'+(k?'1px solid var(--line)':'0')+'"><div class="formula">'+p[0]+'</div><div style="font-weight:700;margin:4px 0">'+p[1]+'</div><div class="ex row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><div class="jp">'+p[2]+'</div><div>'+p[3]+'</div></div><button class="icon say" data-t="'+p[2]+'" aria-label="Nghe câu ví dụ">'+SPK+'</button></div></div>').join('')+'</div>':`<h3>Công thức</h3>${L.f.map(f=>'<div class="formula">'+f+'</div>').join('')}
   <h3 style="margin-top:18px">Giải thích</h3><ul>${L.th.map(t=>'<li>'+t+'</li>').join('')}</ul>
   <h3 style="margin-top:18px">Ví dụ</h3>${L.ex.map(e=>'<div class="ex row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1"><div class="jp">'+e[0]+'</div><div>'+e[1]+'</div></div><button class="icon say" data-t="'+e[0]+'" aria-label="Nghe câu ví dụ">'+SPK+'</button></div>').join('')}</div>`}
@@ -2411,12 +2432,14 @@ function viewCards(title,list,back){
     app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← Quay lại</a><div class="trow"><h2>${title}</h2><span class="muted">${i+1}/${list.length}</span></div>
     <div class="meter" style="background:var(--line);margin:12px 0;height:6px"><i style="width:${Math.round(i/list.length*100)}%;background:var(--shu)"></i></div>
     <button class="flash" id="card" aria-label="Lật thẻ">${flip?`<div class="big">${w[0]}</div><div class="kana">${w[1]||(window.__furi?window.__furi(w[0]):"")}</div>${w[3]?"":""}<div class="mean">${w[2]}</div><div class="exj">${w[3]}</div><div class="exv">${w[4]}</div>`:`<div class="big">${w[0]}</div><div class="muted">Bấm để lật thẻ</div>`}</button>
-    <div class="row" style="justify-content:center;margin-top:16px"><button class="icon" id="say" aria-label="Nghe phát âm">${SPK}</button>${JX.cardBtns(w)}</div><div class="row" style="justify-content:center;margin-top:10px">${flip?'<button class="btn ghost" id="no">Chưa nhớ</button><button class="btn ok" id="yes">Đã nhớ</button>':'<button class="btn" id="fl">Lật thẻ</button>'}</div></div></section>`;
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="icon" id="say" aria-label="Nghe phát âm">${SPK}</button>${JX.cardBtns(w)}</div><div class="row" style="justify-content:center;margin-top:10px">${flip?'<button class="btn ghost" id="no">Chưa nhớ</button><button class="btn ok" id="yes">Đã nhớ</button>':'<button class="btn" id="fl">Lật thẻ</button>'}</div>${NAV.bar(i>0)}</div></section>`;
     document.getElementById('card').onclick=()=>{flip=!flip;draw()};
     document.getElementById('say').onclick=()=>speak(flip&&w[3]?w[3]:(w[1]||w[0]).replace(/[（(].*?[)）]/g,'').split(/[;；]/)[0]);
     const fl=document.getElementById('fl');if(fl)fl.onclick=()=>{flip=true;draw()};JX.bindCard(w);
-    const y=document.getElementById('yes');if(y)y.onclick=()=>{const first=!S.known[w[0]];JX.grade(w[0],2);if(first)addXP(5);else save();i++;flip=false;draw()};
-    const n=document.getElementById('no');if(n)n.onclick=()=>{JX.grade(w[0],0);toast('Đã thêm vào Ôn tập');i++;flip=false;draw()};
+    const doY=()=>{const first=!S.known[w[0]];JX.grade(w[0],2);if(first)addXP(5);else save();toast('✓ Đã nhớ: '+w[0]);i++;flip=false;draw()},doN=()=>{JX.grade(w[0],0);toast('Đã thêm vào Ôn tập');i++;flip=false;draw()};
+    const y=document.getElementById('yes');if(y)y.onclick=doY;
+    const n=document.getElementById('no');if(n)n.onclick=doN;
+    NAV.set({el:document.getElementById('card'),prev:()=>{if(i>0){i--;flip=false;draw()}},next:()=>{i++;flip=false;draw()},yes:doY,no:doN,flip:()=>{flip=!flip;draw()}});
   };
   draw();
 }
@@ -2582,11 +2605,11 @@ function viewSRS(){const list=shuffle(due());const t=today();
   app.innerHTML=head+`<div class="cardbox" style="margin-top:18px"><div class="trow"><span class="muted">Thẻ ${i+1}/${list.length}</span><span class="muted">Hộp ${S.srs[k].b}</span></div>
   <button class="flash" id="card">${flip?`<div class="big">${E(w[0])}</div><div class="kana">${E(w[1]||'')}</div><div class="mean">${E(w[2])}</div>${w[3]?`<div class="exj">${E(w[3])}</div><div class="exv">${E(w[4]||'')}</div>`:''}`:`<div class="big">${E(w[0])}</div><div class="muted">Nhớ nghĩa và cách đọc rồi bấm để lật</div>`}</button>
   <div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="icon" id="say">${SPK}</button>${cardBtns(w)}</div>
-  <div class="row" style="justify-content:center;margin-top:10px;flex-wrap:wrap">${flip?'<button class="btn ghost" data-q="0">Quên</button><button class="btn ghost" data-q="1">Khó</button><button class="btn ok" data-q="2">Nhớ</button><button class="btn" data-q="3">Dễ</button>':'<button class="btn" id="fl">Lật thẻ</button>'}</div></div></div></section>`;
+  <div class="row" style="justify-content:center;margin-top:10px;flex-wrap:wrap">${flip?'<button class="btn ghost" data-q="0">Quên</button><button class="btn ghost" data-q="1">Khó</button><button class="btn ok" data-q="2">Nhớ</button><button class="btn" data-q="3">Dễ</button>':'<button class="btn" id="fl">Lật thẻ</button>'}</div>${NAV.bar(i>0)}</div></div></section>`;
   document.getElementById('card').onclick=()=>{flip=!flip;draw()};
   document.getElementById('say').onclick=()=>speak(w[1]||w[0]);bindCard(w);
   const f=document.getElementById('fl');if(f)f.onclick=()=>{flip=true;draw()};
-  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=+b.dataset.q;grade(k,q);if(q>=2){ok++;addXP(3)}if(q===0)list.push(k);i++;flip=false;draw()})};
+  const g=q=>{grade(k,q);if(q>=2){ok++;addXP(3)}if(q===0)list.push(k);i++;flip=false;draw()};app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>g(+b.dataset.q));NAV.set({el:document.getElementById('card'),prev:()=>{if(i>0){i--;flip=false;draw()}},next:()=>{list.push(k);i++;flip=false;draw()},yes:()=>g(2),no:()=>g(0),flip:()=>{flip=!flip;draw()}})};
  draw()}
 /* ---------- Notebook ---------- */
 function parseLines(txt){const out=[];txt.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line.startsWith('#'))return;

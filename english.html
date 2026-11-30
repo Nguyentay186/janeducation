@@ -156,6 +156,7 @@ a.exk:hover{border-color:var(--ink)}
 #vsp .vspre{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#vsp .vspre button{flex:1;min-width:60px;padding:6px 4px;border:1px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}#vsp .vspre button.on{border-color:currentColor;font-weight:700}
 #vsp .vsn{font-size:13px;opacity:.75;margin:10px 0 0;line-height:1.5}
 @media(max-width:560px){.vsb span{display:none}.vsb{padding:6px 9px;order:1}.hd>nav{order:2;flex-basis:100%}}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.cnav .chip{white-space:nowrap}.cnav .chip:disabled{opacity:.4}.cnh{font-size:12px;opacity:.65;text-align:center;line-height:1.4}#card{touch-action:none;user-select:none}.lnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 16px;flex-wrap:nowrap}.lnav .btn{min-height:38px;padding:6px 14px;font-size:15px}.lnl{font-size:14px;text-align:center}@media(max-width:420px){.cnh{font-size:11px}.lnav .btn{padding:6px 10px;font-size:14px}}
 </style>
 <!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);const a=document.createElement("meta");a.name="apple-mobile-web-app-capable";a.content="yes";document.head.appendChild(a);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND-->
 </head>
@@ -695,6 +696,26 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 let VO=[];const loadV=()=>{try{VO=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){}};
 if('speechSynthesis'in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 const pickV=(acc,alt)=>{const L={US:/en[-_]US/i,GB:/en[-_]GB/i,AU:/en[-_]AU/i,CA:/en[-_](CA|US)/i}[acc]||/en/i;let c=VO.filter(v=>L.test(v.lang));if(!c.length)c=VO;if(!c.length)return null;return c[(alt||0)%c.length]};
+/* NAV: qua–lại–lên–xuống (thẻ) và Bài trước / Bài sau */
+const NAV=(()=>{let CN=null,sx=0,sy=0,st=0,on=false,swiped=false;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function set(o){CN=o;const p=document.getElementById('cpv'),n=document.getElementById('cnxt');if(p)p.onclick=()=>o.prev&&o.prev();if(n)n.onclick=()=>o.next&&o.next()}
+function bar(hasPrev){return `<div class="cnav"><button class="chip" id="cpv"${hasPrev?'':' disabled'}>‹ Thẻ trước</button><span class="cnh">Vuốt ← → qua lại · ↑ Đã nhớ · ↓ Chưa nhớ<br>Phím ← → ↑ ↓, Space để lật</span><button class="chip" id="cnxt">Thẻ sau ›</button></div>`}
+function lnav(prev,next,label){return `<nav class="lnav" aria-label="Chuyển bài">${prev?`<a class="btn ghost" data-nav="prev" href="${E(prev.href)}" title="${E(prev.t)}">← Bài trước</a>`:'<span></span>'}<span class="muted lnl">${E(label||'')}</span>${next?`<a class="btn ghost" data-nav="next" href="${E(next.href)}" title="${E(next.t)}">Bài sau →</a>`:'<span></span>'}</nav>`}
+const live=()=>CN&&CN.el&&document.contains(CN.el);
+function act(m){if(!live()||!CN[m])return false;CN[m]();return true}
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(document.getElementById('vsp'))return;
+ const k=e.key;
+ if(live()){const m={ArrowLeft:'prev',ArrowRight:'next',ArrowUp:'yes',ArrowDown:'no',' ':'flip'}[k];if(!m)return;if(k===' '&&t&&t.tagName==='BUTTON'&&t.id!=='card')return;e.preventDefault();act(m);return}
+ const d={ArrowLeft:'prev',ArrowRight:'next'}[k];if(!d)return;const a=document.querySelector('#app [data-nav="'+d+'"]');if(a){e.preventDefault();a.click()}});
+document.addEventListener('touchstart',e=>{if(!live()||!e.target.closest('.flash')||e.touches.length!==1){on=false;return}on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{if(!on)return;on=false;const c=e.changedTouches[0];const dx=c.clientX-sx,dy=c.clientY-sy,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<45||Date.now()-st>900)return;
+ swiped=true;setTimeout(()=>swiped=false,450);
+ if(ax>ay)act(dx<0?'next':'prev');else act(dy<0?'yes':'no')},{passive:true});
+document.addEventListener('click',e=>{if(swiped&&e.target.closest&&e.target.closest('.flash')){e.preventDefault();e.stopPropagation();swiped=false}},true);
+return {set,bar,lnav};
+})();
+
 /* VS: chỉnh tốc độ & giọng đọc */
 const VS=(()=>{
 let LANG='ja';
@@ -783,7 +804,7 @@ function viewGrammar(){const cats=['all',...new Set(GR.map(g=>g.c))];
  <div class="list">${GR.filter(g=>gCat==='all'||g.c===gCat).map((g,k)=>`<a class="item" href="#${g.id}"><span class="badge">${GR.indexOf(g)+1}</span><div><h3>${esc(g.t)}</h3><div class="muted" style="font-size:14px">${esc(g.c)}</div>${S.les[g.id]?`<div class="done">✓ ${S.les[g.id]}/5</div>`:''}</div></a>`).join('')}</div></div></section>`;
  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{gCat=b.dataset.c;viewGrammar()})}
 function viewLesson(L){const k=GR.indexOf(L),nx=GR[k+1];
- app.innerHTML=`<section class="band"><div class="wrap"><a class="back" href="#grammar">← Ngữ pháp</a><span class="badge r">${esc(L.c)}</span><h2 style="margin-top:8px">${esc(L.t)}</h2><p class="muted" style="max-width:48em">${esc(L.s)}</p>
+ app.innerHTML=`<section class="band"><div class="wrap"><a class="back" href="#grammar">← Ngữ pháp</a><span class="badge r">${esc(L.c)}</span><h2 style="margin-top:8px">${esc(L.t)}</h2>${NAV.lnav(k>0?{href:'#'+GR[k-1].id,t:GR[k-1].t}:null,nx?{href:'#'+nx.id,t:nx.t}:null,'Bài '+(k+1)+' / '+GR.length)}<p class="muted" style="max-width:48em">${esc(L.s)}</p>
  <div class="lesson"><div class="panel"><h3>Công thức</h3>${L.f.map(f=>`<div class="formula">${esc(f)}</div>`).join('')}
  <h3 style="margin-top:18px">Giải thích & ví dụ</h3>${L.pts.map((p,i)=>`<p style="margin:12px 0 4px">${esc(p[0])}</p><div class="ex row" style="flex-wrap:nowrap"><div style="flex:1"><div class="en">${esc(p[1])}</div><div class="vi">${esc(p[2])}</div></div><button class="icon sm" data-s="${i}" aria-label="Nghe">${SPK}</button></div>`).join('')}
  <div class="tip"><b>Mẹo TOEIC:</b> ${esc(L.tip)}</div></div>
@@ -822,10 +843,11 @@ function viewCards(title,list,back){let i=0,flip=false;list=shuffle(list);const 
   const w=list[i];
   app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← ${esc(title)}</a><div class="row" style="justify-content:space-between;margin:6px 0 10px"><span class="muted">${i+1}/${list.length}</span><span class="muted" style="font-size:14px">Bấm thẻ để lật</span></div>
   <button class="flash" id="card">${flip?`<div class="mean">${esc(w.vi)}</div><div class="big" style="font-size:28px">${esc(w.w)}</div>${w.ipa?`<div class="ipa">/${esc(w.ipa)}/</div>`:''}${w.ex?`<div class="exe">${esc(w.ex)}</div><div class="exv">${esc(w.exv)}</div>`:''}`:`<div class="big">${esc(w.w)}</div>${w.ipa?`<div class="ipa">/${esc(w.ipa)}/</div>`:''}${w.pos?`<div class="pos">${esc(w.pos)}</div>`:''}`}</button>
-  <div class="row" style="justify-content:center;margin-top:14px">${EX.cardBtns(w)}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="no">Chưa nhớ</button><button class="btn ok" id="yes">Đã nhớ</button></div></div></section>`;
+  <div class="row" style="justify-content:center;margin-top:14px">${EX.cardBtns(w)}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="no">Chưa nhớ</button><button class="btn ok" id="yes">Đã nhớ</button></div>${NAV.bar(i>0)}</div></section>`;
   $('#card').onclick=()=>{flip=!flip;draw()};EX.bindCard(w);$('#exsp').onclick=()=>{stopV();speak(flip&&w.ex?w.ex:w.w)};
-  $('#yes').onclick=()=>{EX.grade(w.w,2);i++;flip=false;draw()};
-  $('#no').onclick=()=>{EX.grade(w.w,0);i++;flip=false;draw()};
+  const doY=()=>{EX.grade(w.w,2);toast('✓ Đã nhớ: '+w.w);i++;flip=false;draw()},doN=()=>{EX.grade(w.w,0);toast('Đã thêm vào Ôn tập');i++;flip=false;draw()};
+  $('#yes').onclick=doY;$('#no').onclick=doN;
+  NAV.set({el:$('#card'),prev:()=>{if(i>0){i--;flip=false;draw()}},next:()=>{i++;flip=false;draw()},yes:doY,no:doN,flip:()=>{flip=!flip;draw()}});
   if(!flip)speak(w.w)};
  draw()}
 function viewReview(){const list=allWords().filter(x=>S.rev[x.w]);const seen=new Set();const u=list.filter(x=>!seen.has(x.w)&&seen.add(x.w));
@@ -1139,9 +1161,9 @@ function viewSRS(){const list=shuffle(due());const t=today();const soon=Object.v
   app.innerHTML=head+`<div class="row" style="justify-content:space-between;margin:14px 0 8px"><span class="muted">Thẻ ${i+1}/${list.length}</span><span class="muted">Hộp ${S.srs[k].b}</span></div>
   <button class="flash" id="card">${flip?`<div class="mean">${esc(w.vi||'')}</div><div class="big" style="font-size:28px">${esc(w.w)}</div>${w.ipa?`<div class="ipa">/${esc(w.ipa)}/</div>`:''}${w.ex?`<div class="exe">${esc(w.ex)}</div><div class="exv">${esc(w.exv||'')}</div>`:''}`:`<div class="big">${esc(w.w)}</div>${w.ipa?`<div class="ipa">/${esc(w.ipa)}/</div>`:''}<div class="muted">Nhớ nghĩa rồi bấm để lật</div>`}</button>
   <div class="row" style="justify-content:center;margin-top:12px">${cardBtns(w)}</div>
-  <div class="row" style="justify-content:center;margin-top:10px">${flip?'<button class="btn ghost" data-q="0">Quên</button><button class="btn ghost" data-q="1">Khó</button><button class="btn ok" data-q="2">Nhớ</button><button class="btn" data-q="3">Dễ</button>':'<button class="btn" id="fl">Lật thẻ</button>'}</div></div></section>`;
+  <div class="row" style="justify-content:center;margin-top:10px">${flip?'<button class="btn ghost" data-q="0">Quên</button><button class="btn ghost" data-q="1">Khó</button><button class="btn ok" data-q="2">Nhớ</button><button class="btn" data-q="3">Dễ</button>':'<button class="btn" id="fl">Lật thẻ</button>'}</div>${NAV.bar(i>0)}</div></section>`;
   $('#card').onclick=()=>{flip=!flip;draw()};bindCard(w);const f=$('#fl');if(f)f.onclick=()=>{flip=true;draw()};
-  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=+b.dataset.q;grade(k,q);if(q>=2)ok++;if(q===0)list.push(k);i++;flip=false;draw()});if(!flip)speak(w.w)};
+  const g=q=>{grade(k,q);if(q>=2)ok++;if(q===0)list.push(k);i++;flip=false;draw()};app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>g(+b.dataset.q));NAV.set({el:$('#card'),prev:()=>{if(i>0){i--;flip=false;draw()}},next:()=>{list.push(k);i++;flip=false;draw()},yes:()=>g(2),no:()=>g(0),flip:()=>{flip=!flip;draw()}});if(!flip)speak(w.w)};
  draw()}
 function cardBtns(w){const inNb=nbAll().some(x=>x.w===w.w);return `<button class="icon" id="exsp" aria-label="Nghe">${SPK}</button><button class="icon" id="exmc" aria-label="Luyện nói" title="Đọc to để máy kiểm tra">${MIC}</button><button class="btn ghost" id="exnb">${inNb?'★ Trong sổ tay':'☆ Sổ tay'}</button>`}
 function bindCard(w){const s=$('#exsp');if(s)s.onclick=()=>{stopV();speak(w.w)};

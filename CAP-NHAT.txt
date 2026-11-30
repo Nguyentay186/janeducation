@@ -2,6 +2,17 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 30/11/2026 (lần 7) – Qua lại, lên xuống ==
+- Thẻ từ (Nihongo, English, Ôn tập thông minh):
+  + Vuốt trái = thẻ sau, vuốt phải = thẻ trước, vuốt lên = Đã nhớ,
+    vuốt xuống = Chưa nhớ.
+  + Máy tính: phím ← → ↑ ↓; Space để lật thẻ.
+  + Thêm nút "‹ Thẻ trước" / "Thẻ sau ›" dưới mỗi thẻ.
+- Bài học (9 khóa + ngữ pháp Nihongo/English): thanh "← Bài trước ·
+  Bài k / N · Bài sau →" ở đầu và cuối bài; phím ← → để chuyển bài.
+- Hướng dẫn: thêm mục "Chuyển thẻ, chuyển bài nhanh".
+File thay đổi: index.html, nihongo.html, english.html, sw.js
+
 == 30/11/2026 (lần 6) – Chỉnh tốc độ & giọng đọc ==
 - Nihongo và English: nút loa "Giọng" ở góc trên phải mở bảng chỉnh:
   + Tốc độ 0,5×–1,5× (thanh kéo) hoặc nút nhanh Rất chậm / Chậm / Vừa / Nhanh.
