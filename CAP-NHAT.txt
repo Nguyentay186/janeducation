@@ -2,6 +2,23 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 8) – Đợt 5: Bảng "Hôm nay học gì" + Sao lưu chung ==
+- Trang chủ Jan-education có bảng "Hôm nay học gì":
+  + Thẻ Nihongo: đếm ngược JLPT, chỉ tiêu hôm nay (từ vựng, Hán tự, ngữ pháp),
+    số từ ôn đến hạn, chặng hành trình Nhật Bản, điểm đề N1 gần nhất.
+  + Thẻ English: đếm ngược TOEIC, tiến độ TSL và số từ/ngày, ôn đến hạn,
+    sổ lỗi sai, chặng hành trình nước Mỹ, kết quả thi thử gần nhất.
+  + Chuỗi ngày học chung Nihongo + English, 14 ô ngày gần nhất, số ngày
+    học trong 30 ngày.
+  + Nút mở thẳng vào mục bên trong khóa (Ôn tập, Thi thử, Bài hôm nay,
+    Sổ lỗi sai) — đường dẫn dạng #nihongo/thithu, #english/homnay.
+  + Số liệu do Nihongo/English tự ghi tóm tắt mỗi khi học; nếu là số liệu
+    ngày cũ, bảng nhắc mở khóa để tính lại.
+- Sao lưu / khôi phục tất cả trong 1 file (jan-education-saoluu-ngày.json):
+  gồm Nihongo, English và các khóa phần mềm. Khôi phục = gộp, không xóa;
+  nhận cả file sao lưu riêng cũ của Nihongo/English.
+File thay đổi: index.html, nihongo.html, english.html, sw.js
+
 == 01/12/2026 (lần 7) – Đợt 4: Đề thi thử JLPT N1 đầy đủ (Đề 1) ==
 - Trang "Thi thử" của Nihongo có thêm "Đề N1 đầy đủ · cấu trúc như đề thật":
   + 言語知識（文字・語彙・文法）・読解 110 phút, 聴解 55 phút (căn cứ jlpt.jp;

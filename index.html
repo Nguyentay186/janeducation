@@ -139,6 +139,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ksp{border:0;background:transparent;cursor:pointer;font-size:15px;padding:0 4px}
 .kqz{max-width:620px}.kask{font-size:24px;font-weight:700;margin:8px 0 12px}.kask rt{font-size:11px}.kopts{display:flex;flex-direction:column;gap:8px}.kopt{font:inherit;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:17px}.kopt rt{font-size:10px}.kopt.right{border-color:#2e8b57;background:rgba(46,139,87,.1)}.kopt.wrong{border-color:var(--shu);background:rgba(217,67,43,.08)}.kwhy{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--card)}.kres{font-size:20px;margin:10px 0}.kres b{font-size:34px}
 .kmail{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.kmail summary{cursor:pointer;display:flex;flex-direction:column;gap:2px}.kmail summary span{font-size:14px}.kmg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.kmg pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6;background:var(--card);border-radius:12px;padding:12px;margin:6px 0 0}.kmh{display:flex;justify-content:space-between;align-items:center}.btn.sm{min-height:34px;padding:4px 12px;font-size:14px}@media(max-width:760px){.kmg{grid-template-columns:1fr}}
+.dash{padding-top:28px;padding-bottom:8px}.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}.dhead h2{margin:0}.dstreak{font-size:14px;color:var(--muted)}.dstreak b{color:var(--ink);font-size:18px}.ddots{display:flex;gap:4px;margin-top:6px}.ddots i{width:14px;height:14px;border-radius:4px;background:var(--line)}.ddots i.on{background:#2e8b57}.ddots i.td{outline:2px solid var(--shu);outline-offset:1px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}.dcard{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}.dch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.dch h3{margin:4px 0 0}.dtag{font-size:12px;font-weight:700;color:var(--shu);text-transform:uppercase;letter-spacing:.04em}.dcd{text-align:right;line-height:1.1}.dcd b{font-size:34px;display:block}.dcd span{font-size:13px;color:var(--muted)}
+.drow{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:14px}.drow .ok{color:#2e8b57;font-weight:700}.dbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.dbar i{display:block;height:100%;background:var(--shu)}
+.dmini{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted)}.dmini b{color:var(--ink)}.dst{font-size:13px;color:#b7791f;margin:0}.dcard .row{gap:8px;flex-wrap:wrap}.dcard .btn{min-height:38px;padding:6px 14px;font-size:15px}
+.dbk{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.dbk summary{cursor:pointer}.dbk .row{gap:8px;flex-wrap:wrap}
+@media(max-width:420px){.drow{grid-template-columns:86px 1fr;}.drow span:last-child{grid-column:1/-1}}
 </style>
 <!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND-->
 </head>
@@ -179,8 +185,8 @@ function setNav(h){document.querySelectorAll('#nav a').forEach(a=>{const on=a.ge
 function viewHome(){
  const cs=COURSES.filter(c=>!c.frame);
  app.innerHTML=`<section class="hero band"><div class="wrap hhome"><img class="hl" src="logo.png" alt="Logo Jan-Education"><div><h1>Jan-education</h1><p class="lead">Học và dạy ngoại ngữ, phần mềm kỹ thuật cho kỹ sư kết cấu thép. Mỗi khóa phần mềm chia 3 cấp Cơ bản – Nâng cao – Chuyên gia, soạn theo tài liệu chính hãng, ghi nguồn từng bài; mỗi bài có ví dụ mẫu và bài tập có hướng dẫn.</p><div class="kpis" id="kp"><div class="kpi"><b>…</b><span>Đang tải</span></div></div></div></div></section>
- <section class="band"><div class="wrap">${S.seenGuide?'':`<div class="gbanner" id="gb"><p>Mới dùng Jan-education? Xem hướng dẫn 3 phút để biết cách học hiệu quả.</p><div class="row"><a class="btn" href="#guide">Xem hướng dẫn</a><button class="btn ghost" id="gbx">Ẩn</button></div></div>`}<h2>Tiến độ học</h2><p class="muted" style="margin:0">Lưu trên trình duyệt của thiết bị này. Bài học tính là xong khi đã làm câu hỏi kiểm tra.</p><div class="pl" id="pl"></div></div></section>`;
- const gx=$('#gbx');if(gx)gx.onclick=()=>{S.seenGuide=1;save();$('#gb').remove()};
+ ${DB.html()}<section class="band"><div class="wrap">${S.seenGuide?'':`<div class="gbanner" id="gb"><p>Mới dùng Jan-education? Xem hướng dẫn 3 phút để biết cách học hiệu quả.</p><div class="row"><a class="btn" href="#guide">Xem hướng dẫn</a><button class="btn ghost" id="gbx">Ẩn</button></div></div>`}<h2>Tiến độ học</h2><p class="muted" style="margin:0">Lưu trên trình duyệt của thiết bị này. Bài học tính là xong khi đã làm câu hỏi kiểm tra.</p><div class="pl" id="pl"></div></div></section>`;
+ DB.bind();const gx=$('#gbx');if(gx)gx.onclick=()=>{S.seenGuide=1;save();$('#gb').remove()};
  Promise.all(cs.map(c=>load(c.id).catch(()=>null))).then(()=>{
   let L=0,LD=0,B=0,BD=0,act=0;const bt=S.bt||{};
   const row=c=>{if(c.frame)return `<div class="pr"><div class="ic">${esc(c.ic)}</div><div><h3>${esc(c.full)}</h3><p>${esc(c.d)}</p></div><div class="bars"><p style="margin:0;font-size:13px;color:var(--muted)">Tiến độ, ôn tập và lịch học theo dõi ngay trong khóa.</p></div><a class="btn ghost go" href="#${c.id}">Mở khóa →</a></div>`;
@@ -207,13 +213,13 @@ function viewGuide(){S.seenGuide=1;save();
  ${sec('fix',8,'Khi gặp lỗi',`<table class="gtab"><tr><th style="width:36%">Hiện tượng</th><th>Cách xử lý</th></tr><tr><td>Trang trống hoặc chưa thấy nội dung mới</td><td>Bấm <b>Ctrl+Shift+R</b> (máy tính) hoặc đóng hẳn app rồi mở lại.</td></tr><tr><td>Báo "Không tải được nội dung"</td><td>Kiểm tra mạng rồi bấm lại khóa học.</td></tr><tr><td>Chuyển thẻ, chuyển bài nhanh</td><td><b>Thẻ từ</b> (Nihongo, English, Ôn tập): vuốt trái/phải để qua thẻ sau/thẻ trước, vuốt lên = Đã nhớ, vuốt xuống = Chưa nhớ. Trên máy tính dùng phím ← → ↑ ↓, phím Space để lật thẻ. <b>Bài học</b> (mọi khóa): nút ← Bài trước / Bài sau → ở đầu và cuối bài, hoặc phím ← →.</td></tr><tr><td>Muốn đọc chậm hơn hoặc đổi giọng</td><td>Trong Nihongo/English bấm nút loa <b>Giọng</b> góc trên bên phải: kéo thanh Tốc độ (0,5×–1,5×) hoặc chọn Rất chậm / Chậm / Vừa / Nhanh, chọn giọng có trên máy, chỉnh cao độ, bấm Nghe thử. Thiết lập được lưu lại và áp dụng cho mọi nút loa.</td></tr><tr><td>Bấm micro không có phản hồi</td><td>Cho phép trình duyệt dùng micro khi được hỏi (biểu tượng ổ khóa cạnh địa chỉ web → Micro → Cho phép). Nhận giọng nói chạy trên Chrome và Edge, cần có mạng; Safari/iPhone có thể không hỗ trợ.</td></tr><tr><td>Không nghe được phát âm</td><td>Bật loa; máy cần có giọng đọc tiếng Anh/Nhật (Windows: Settings → Time & language → Speech).</td></tr><tr><td>Góp ý, báo lỗi nội dung</td><td>Gửi email <a href="mailto:nguyentay.jp@gmail.com">nguyentay.jp@gmail.com</a> kèm ảnh chụp màn hình.</td></tr></table>`)}
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
-function viewFrame(c){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011348" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+function viewFrame(c,sub){
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011407${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 
 /* ---------- KCT: thuật ngữ kết cấu thép Việt – Anh – Nhật ---------- */
 const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM'};
-const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011348';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011407';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
 const say=(t,lang)=>{try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split(' / ')[0]);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const rb=(jp,k)=>jp==='—'?'<span class="muted">—</span>':(k&&k!==jp&&/[\u4e00-\u9fff]/.test(jp)?`<ruby>${esc(jp)}<rt>${esc(k)}</rt></ruby>`:esc(jp));
 let kq='',kg='all',kd='vn-en';
@@ -250,6 +256,52 @@ async function viewKCT(tab){let D;try{D=await ldKCT()}catch(e){throw e}const T=D
  app.innerHTML=head+`<section class="band"><div class="wrap">${tabs}<input id="kq" class="kq" type="search" placeholder="Tìm: dầm, bolt, 溶接, ようせつ, JIS…" value="${esc(kq)}" aria-label="Tìm thuật ngữ">${chips}<p class="muted" id="kres" style="font-size:14px"></p><div id="kl" class="kl"></div>
  <p class="muted" style="font-size:13px;margin-top:20px">Ghi chú tiêu chuẩn chỉ nêu số hiệu để tra cứu, không trích nội dung. Tên tiêu chuẩn: JIS (Nhật), JASS 6 của Kiến trúc học hội Nhật Bản (AIJ), AS/NZS (Úc – New Zealand), CSA (Canada), AWS (Mỹ), ISO. Luôn đối chiếu phiên bản tiêu chuẩn ghi trong hợp đồng/spec của dự án.</p></div></section>`;
  $('#kq').oninput=e=>{kq=e.target.value;list()};app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{kg=x.dataset.g;app.querySelectorAll('[data-g]').forEach(y=>y.classList.toggle('on',y===x));list()});list()}
+
+/* ---------- DB: bảng điều khiển chung + sao lưu chung ---------- */
+const DB=(()=>{
+const KEYS=[['kotonoha-v1','Nihongo'],['janenglish-v1','English'],['janedu-v1','Khóa phần mềm']];
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmtD=s=>s?s.split('-').reverse().map(Number).join('/'):'';
+function streak(set){const d=new Date();if(!set.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function html(){const J=rd('kotonoha-sum'),N=rd('janenglish-sum');const days=new Set([...(J&&J.days||[]),...(N&&N.days||[])]);
+ const st=streak(days);const d=new Date();const dots=[];for(let i=13;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const k=iso(x);dots.push(`<i class="${days.has(k)?'on':''}${i===0?' td':''}" title="${fmtD(k)}"></i>`)}
+ let n30=0;for(let i=0;i<30;i++){const x=new Date(d);x.setDate(d.getDate()-i);if(days.has(iso(x)))n30++}
+ const upd=Math.max(J&&J.at||0,N&&N.at||0);const stale=s=>s&&s.d!==iso(new Date());
+ const jp=J?`<div class="dcard"><div class="dch"><div><span class="dtag">Nihongo</span><h3>JLPT ${esc(J.lv||'N1')} · ${fmtD(J.date)}</h3></div><div class="dcd"><b>${Math.max(0,J.left)}</b><span>ngày nữa</span></div></div>
+  ${stale(J)?'<p class="dst">Số liệu từ lần mở trước — mở Nihongo để tính lại chỉ tiêu hôm nay.</p>':''}
+  ${(J.rows||[]).map(r=>{const ok=r.target&&r.today>=r.target;return `<div class="drow"><span>${esc(r.n)}</span><span class="dbar"><i style="width:${r.tot?Math.round(r.done*100/r.tot):0}%"></i></span><span class="${ok?'ok':''}">Hôm nay ${r.today}/${r.target} ${esc(r.u)}${ok?' ✓':''}</span></div>`}).join('')}
+  <div class="dmini"><span>Ôn tập đến hạn: <b>${J.due}</b></span><span>🗾 ${esc(J.stage)}${J.next?` · còn ${J.nextXp} XP đến ${esc(J.next)}`:''}</span>${J.n1?`<span>Đề N1 gần nhất: <b>${J.n1.t}/180</b> (${J.n1.pass?'Đạt':'chưa đạt'})</span>`:''}</div>
+  <div class="row"><a class="btn" href="#nihongo">Học Nihongo</a>${J.due?'<a class="btn ghost" href="#nihongo/review">Ôn tập ('+J.due+')</a>':''}<a class="btn ghost" href="#nihongo/thithu">Thi thử</a></div></div>`
+  :`<div class="dcard"><span class="dtag">Nihongo</span><h3>JLPT</h3><p class="muted">Chưa có số liệu. Mở Nihongo một lần để bảng này tự cập nhật.</p><a class="btn" href="#nihongo">Mở Nihongo</a></div>`;
+ const en=N?`<div class="dcard"><div class="dch"><div><span class="dtag">English</span><h3>TOEIC · ${fmtD(N.exam)}</h3></div><div class="dcd"><b>${N.left!=null?Math.max(0,N.left):'–'}</b><span>ngày nữa</span></div></div>
+  ${stale(N)?'<p class="dst">Số liệu từ lần mở trước — mở English để cập nhật.</p>':''}
+  <div class="drow"><span>Từ TOEIC (TSL)</span><span class="dbar"><i style="width:${Math.round(N.tslKnown*100/N.tslTot)}%"></i></span><span>${N.tslKnown}/${N.tslTot}${N.daily?' · '+N.daily+' từ/ngày':''}</span></div>
+  <div class="dmini"><span>Ôn từ đến hạn: <b>${N.due}</b></span><span>Sổ lỗi sai: <b>${N.err}</b> câu</span><span>🗽 ${esc(N.jr.name)}${N.jr.next?` · còn ${N.jr.nextPts} điểm đến ${esc(N.jr.next)}`:''}</span>${N.mock?`<span>Thi thử gần nhất: Nghe ${N.mock.L??'–'} · Đọc ${N.mock.R??'–'} /100</span>`:''}</div>
+  <div class="row"><a class="btn" href="#english/homnay">Bài hôm nay</a>${N.err?'<a class="btn ghost" href="#english/loisai">Sổ lỗi sai</a>':''}<a class="btn ghost" href="#english/thithu">Thi thử</a></div></div>`
+  :`<div class="dcard"><span class="dtag">English</span><h3>TOEIC</h3><p class="muted">Chưa có số liệu. Mở English một lần để bảng này tự cập nhật.</p><a class="btn" href="#english">Mở English</a></div>`;
+ return `<section class="band dash"><div class="wrap"><div class="dhead"><h2>Hôm nay học gì</h2><div class="dstreak"><b>🔥 ${st}</b> ngày liên tiếp · ${n30}/30 ngày gần đây<div class="ddots">${dots.join('')}</div></div></div>
+ <div class="dgrid">${jp}${en}</div>
+ <p class="muted" style="font-size:13px;margin:8px 0 0">Chuỗi ngày tính chung cho Nihongo và English. ${upd?'Cập nhật lần cuối '+new Date(upd).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})+'.':''}</p>
+ <details class="dbk"><summary><b>Sao lưu / khôi phục tất cả (1 file)</b></summary><p class="muted" style="font-size:14px">Một file chứa tiến độ của Nihongo, English và các khóa phần mềm. Dùng để chuyển sang máy khác hoặc phòng khi xóa dữ liệu trình duyệt. Khôi phục sẽ <b>gộp</b> với dữ liệu đang có, không xóa gì. Nhận cả file sao lưu riêng cũ của Nihongo/English.</p>
+ <div class="row"><button class="btn" id="dbx">⬇ Tải file sao lưu tất cả</button><button class="btn ghost" id="dbi">⬆ Khôi phục từ file</button><input type="file" id="dbf" accept=".json,application/json" hidden></div><div class="muted" id="dbs" style="font-size:14px;margin-top:6px"></div></details></div></section>`}
+function mergeV(a,b,k){if(b===undefined||b===null)return a;if(a===undefined||a===null)return b;
+ if(k==='srs'){const o=Object.assign({},a);for(const w in b){const x=a[w],y=b[w];if(!x||(y.b>x.b)||(y.b===x.b&&y.d>x.d))o[w]=y}return o}
+ if(Array.isArray(a)&&Array.isArray(b)){if(a.every(x=>typeof x!=='object')&&b.every(x=>typeof x!=='object'))return [...new Set([...a,...b])].sort();return a.length>=b.length?a:b}
+ if(typeof a==='object'&&typeof b==='object'){const o=Object.assign({},a);for(const x in b)o[x]=x in a?mergeV(a[x],b[x],x):b[x];return o}
+ if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);return a}
+function bind(){const s=$('#dbs');if(!s)return;try{const t=localStorage.getItem('janedu-lastbk');if(t)s.textContent='Lần sao lưu tất cả gần nhất: '+t}catch(e){}
+ $('#dbx').onclick=()=>{const parts={};KEYS.forEach(([k])=>{const v=rd(k);if(v)parts[k]=v});const data={app:'jan-education',ver:1,at:new Date().toISOString(),parts};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='jan-education-saoluu-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  const t=new Date().toLocaleString('vi-VN');try{localStorage.setItem('janedu-lastbk',t)}catch(e){}s.textContent='Đã tải file sao lưu ('+Object.keys(parts).map(k=>KEYS.find(x=>x[0]===k)[1]).join(', ')+'). Lần gần nhất: '+t};
+ $('#dbi').onclick=()=>$('#dbf').click();
+ $('#dbf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);let parts={};
+   if(d&&d.parts)parts=d.parts;else if(d&&d.key&&d.state)parts={[d.key]:d.state};else throw 0;
+   const done=[];for(const k in parts){if(!KEYS.some(x=>x[0]===k))continue;const cur=rd(k)||{};localStorage.setItem(k,JSON.stringify(mergeV(cur,parts[k],'')));done.push(KEYS.find(x=>x[0]===k)[1])}
+   if(!done.length)throw 0;if(parts['janedu-v1'])try{Object.assign(S,rd('janedu-v1'))}catch(_){}
+   s.textContent='Đã khôi phục và gộp: '+done.join(', ')+'. Mở từng khóa một lần để bảng "Hôm nay" cập nhật số liệu.'}catch(err){s.textContent='File không đúng định dạng sao lưu của Jan-education / Jan-nihongo / Jan-English.'}};r.readAsText(f);e.target.value=''}}
+return {html,bind};
+})();
 let lvTab={};
 async function viewCourse(id){const C=await load(id);const lt=lvTab[id]||'cb';
  const done=C.lessons.filter(l=>S.les[l.id]).length;
@@ -322,6 +374,7 @@ async function route(){const h=(location.hash||'#home').slice(1);window.scrollTo
  if(h==='guide'){setNav('guide');viewGuide();return}
  if(h==='kct'||h.startsWith('kct-')){setNav('kct');return viewKCT(h.slice(4)||'td')}
  const c=COURSES.find(x=>x.id===h);
+ {const fm=h.match(/^(nihongo|english)\/([a-z0-9-]+)$/);if(fm){setNav(fm[1]);return viewFrame(COURSES.find(x=>x.id===fm[1]),fm[2])}}
  if(c){setNav(h);if(c.frame)return viewFrame(c);try{await load(h)}catch(e){return viewWip(c)}return viewCourse(h)}
  if((m=h.match(/^([a-z0-9]+)-ref$/))){setNav(m[1]);return viewRef(m[1])}
  if((m=h.match(/^([a-z][a-z0-9]*)-\d+$/))){const cc=COURSES.find(x=>x.p===m[1]);if(cc){setNav(cc.id);return viewLesson(cc.id,h)}}

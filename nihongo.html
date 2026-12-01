@@ -1887,7 +1887,7 @@ const STG=[['Sapporo',0],['Matsushima',100],['Tokyo',250],['Núi Phú Sĩ',450],
 const KEY='kotonoha-v1';
 let S={xp:0,days:[],les:{},known:{},rev:{},kk:{},kw:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(window.__sumW)window.__sumW()};
 const app=document.getElementById('app');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
@@ -3062,6 +3062,8 @@ function route(){
   else if(h==='grammar')viewGrammar();else if(/^n[12345]-list$/.test(h)){document.querySelector('#nav a[href="#grammar"]').classList.add('on');viewList(h.slice(0,2).toUpperCase())}else if(h==='vocab')viewVocab();else if(h==='kana')viewKana();else if(h==='review')viewReview();else viewHome();
   window.scrollTo(0,0);
 }
+{let _t=null;window.__sumW=()=>{clearTimeout(_t);_t=setTimeout(()=>{try{const st=MT.stat();const i=JR.cur(),p=JR.P[i],nx=JR.P[i+1];const n1=(S.n1f||[]).slice(-1)[0]||null;
+ localStorage.setItem('kotonoha-sum',JSON.stringify({at:Date.now(),d:today(),xp:S.xp||0,stage:p.vn+' '+p.jp,next:nx?nx.vn:'',nextXp:nx?nx.xp-(S.xp||0):0,due:JX.due().length,streak:streak(),days:(S.days||[]).slice(-120),lv:st.lv,date:S.goal.date,left:st.left,rows:st.rows.map(r=>({n:r.name,done:r.done,tot:r.tot,today:r.today,target:r.target,u:r.unit})),n1}))}catch(e){}},500)};window.__sumW()}
 VS.init('ja');window.addEventListener('hashchange',route);
 route();
 }
