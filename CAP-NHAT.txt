@@ -2,6 +2,23 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 10) – Thuật ngữ KCT: 169 → 286 từ, thêm 4 nhóm ==
+- Mái vòm – SVĐ (27): giàn không gian, nút cầu, vỏ lưới, giàn ống, cắt giao
+  tuyến, nút đúc, mái màng, vòng nén/kéo, mái đóng mở, khán đài, nâng toàn
+  khối, trượt đẩy, tháp chống tạm, hạ kích, gối trượt/cao su…
+- Khí thải – ống khói (30): ống khói, ống gió, đường khói, damper, khớp giãn
+  nở, bảo ôn, lót chịu nhiệt, ăn mòn điểm sương, lọc bụi túi/tĩnh điện, FGD,
+  quạt hút, sàn thao tác, thang lồng, dao động xoáy gió, tháp giải nhiệt…
+- Thiết kế – tải trọng (30): các loại tải, tổ hợp tải, ULS/SLS, ứng suất cho
+  phép, nội lực, độ võng, góc chuyển vị tầng, các dạng oằn, độ mảnh, mỏi,
+  thuyết minh tính toán; số hiệu AS/NZS 1170.x, AS 4100, CSA S16, NBC, AIJ,
+  建築基準法.
+- Bản vẽ – đo đạc (30): ký hiệu hàn (AWS A2.4, ISO 2553, JIS Z 3021), các loại
+  bản vẽ, khung tên, revision, trắc đạc, máy toàn đạc, thủy bình, bật mực,
+  dây dọi, độ chính xác lắp dựng, quét laser 3D.
+- Các từ mới có trong Luyện thẻ và mục Tìm kiếm chung.
+File thay đổi: index.html, kct.js, sw.js
+
 == 01/12/2026 (lần 9) – Đợt 6: Revit + Acrobat chuyên sâu, Tìm kiếm chung, Thống kê tuần ==
 - Revit: 20 → 27 bài (thêm 7 bài kết cấu thép, nguồn Autodesk Revit 2027 Help):
   Beam System (xà gồ/dầm phụ) · Giằng & Beam/Column Joins · Giàn (Truss) ·
