@@ -2,6 +2,31 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 7) – Đợt 4: Đề thi thử JLPT N1 đầy đủ (Đề 1) ==
+- Trang "Thi thử" của Nihongo có thêm "Đề N1 đầy đủ · cấu trúc như đề thật":
+  + 言語知識（文字・語彙・文法）・読解 110 phút, 聴解 55 phút (căn cứ jlpt.jp;
+    聴解 giảm 60 → 55 phút từ kỳ thi 12/2022).
+  + Số câu từng 問題 theo Guidebook chính thức (jlpt.jp):
+    漢字読み 6 · 文脈規定 7 · 言い換え類義 6 · 用法 6 · 文法形式の判断 10 ·
+    文の組み立て 5 · 文章の文法 5 · 内容理解 短文 4 / 中文 9 / 長文 4 ·
+    統合理解 3 · 主張理解 4 · 情報検索 2 (= 71 câu).
+    聴解 theo thông báo 05/08/2022: 課題理解 5 · ポイント理解 6 ·
+    概要理解 5 · 即時応答 11 · 統合理解 3 (= 30 câu).
+  + Báo điểm 3 phần (言語知識 / 読解 / 聴解, mỗi phần 0–60) và kiểm tra điều
+    kiện đỗ N1 của jlpt.jp: tổng ≥ 100/180 và mỗi phần ≥ 19. Điểm = tỉ lệ
+    đúng × 60, chỉ để ước lượng (JLPT thật dùng điểm quy đổi 尺度得点).
+  + Không hiện furigana trong đề. Phần nghe phát 1 lần, có tùy chọn
+    "cho nghe lại"; giọng nam/nữ khác cao độ. Xem lại câu sai kèm giải thích
+    tiếng Việt và script phần nghe.
+- Nội dung mới do Jan-nihongo tự soạn (không chép đề thật):
+  + 文字・語彙・文法: 7 文脈規定, 6 言い換え, 6 用法, 5 文の組み立て,
+    1 bài 文章の文法. 漢字読み và 文法形式 lấy ngẫu nhiên từ kho N1 sẵn có.
+  + 読解: 11 bài mới (4 短文, 3 中文, 1 長文, 1 統合理解 A/B, 1 主張理解,
+    1 情報検索) → tổng N1 hiện có 14 bài đọc (kể cả 3 bài cũ).
+  + 聴解: 30 câu đủ 5 dạng, nhiều tình huống công việc (xuất hàng, lắp thử,
+    an toàn công trường, cẩu).
+File thay đổi: nihongo.html, sw.js
+
 == 01/12/2026 (lần 6) – Đợt 3: Thuật ngữ kết cấu thép Việt – Anh – Nhật + Mẫu email ==
 - Mục mới "Thuật ngữ KCT" trên thanh menu Jan-education (#kct):
   + Từ điển 169 thuật ngữ, 10 nhóm: cấu kiện, vật liệu, bu lông, hàn,
