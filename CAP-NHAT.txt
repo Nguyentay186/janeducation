@@ -2,6 +2,26 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 3) – Trang chủ English: Hành trình nước Mỹ ==
+- Thêm hành trình 10 địa danh Mỹ, đi từ Đông sang Tây:
+  New York (Tượng Nữ thần Tự do) → Washington, D.C. → Thác Niagara →
+  Chicago (Willis Tower) → Núi Rushmore → Yellowstone → Grand Canyon →
+  Yosemite → San Francisco (Cầu Cổng Vàng) → Hawaii
+  (0 / 100 / 250 / 450 / 700 / 1000 / 1400 / 1900 / 2500 / 3200 điểm).
+- Điểm hành trình = 5 × từ đã nhớ + 20 × bài ngữ pháp + 10 × ngày học
+  (English không có XP nên tính từ tiến độ có sẵn).
+- Khung cảnh chặng hiện tại có chuyển động giống bản Nihongo: trời đổi theo
+  giờ, mây trôi, hiệu ứng theo mùa, kèm một câu giới thiệu.
+- Mỗi địa danh có 1 từ khóa tiếng Anh, kèm IPA (US) và nghĩa, bấm để nghe
+  (freedom, monument, waterfall, skyscraper, sculpture, geyser, canyon,
+  cliff, bridge, island).
+- Ô "Kỳ thi TOEIC" chuyển sang cột trái, dưới các nút.
+- Số liệu: Tượng Nữ thần Tự do 1886, cao khoảng 93 m cả bệ; Washington
+  Monument 169 m (1884); Willis Tower 442 m (1974); Rushmore 1927–1941;
+  Yellowstone 1872; Grand Canyon 446 km; Yosemite 1890; Golden Gate 1937,
+  nhịp chính 1.280 m; Hawaii là bang thứ 50 (1959).
+File thay đổi: english.html, sw.js
+
 == 01/12/2026 (lần 2) – Trang chủ Nihongo: Hành trình Nhật Bản ==
 - Thay "cây" bằng hành trình 10 địa danh Bắc → Nam theo XP:
   札幌 → 松島 → 東京 → 富士山 → 名古屋 → 京都 → 奈良 → 大阪 → 宮島 → 沖縄
