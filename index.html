@@ -133,6 +133,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.lesson{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hd{padding-top:6px;padding-bottom:4px;gap:4px}nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:6px 11px;font-size:14px}table.cmd{font-size:14px}table.cmd code{font-size:12px;padding:1px 4px}.panel{padding:14px}}
 .cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.cnav .chip{white-space:nowrap}.cnav .chip:disabled{opacity:.4}.cnh{font-size:12px;opacity:.65;text-align:center;line-height:1.4}#card{touch-action:none;user-select:none}.lnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 16px;flex-wrap:nowrap}.lnav .btn{min-height:38px;padding:6px 14px;font-size:15px}.lnl{font-size:14px;text-align:center}@media(max-width:420px){.cnh{font-size:11px}.lnav .btn{padding:6px 10px;font-size:14px}}
+.tabs a.tab{text-decoration:none;color:var(--ink)}.tabs a.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.kchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.kchip{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.kchip b{font-weight:700;opacity:.6;margin-left:2px}.kchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kq{width:100%;max-width:560px;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.kt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.kvn{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.kg{font-size:11px;color:var(--muted);white-space:nowrap}.ken{font-size:15px}.kjp{font-size:20px}.kjp rt{font-size:10px;color:var(--muted)}.kn{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:4px}
+.ksp{border:0;background:transparent;cursor:pointer;font-size:15px;padding:0 4px}
+.kqz{max-width:620px}.kask{font-size:24px;font-weight:700;margin:8px 0 12px}.kask rt{font-size:11px}.kopts{display:flex;flex-direction:column;gap:8px}.kopt{font:inherit;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:17px}.kopt rt{font-size:10px}.kopt.right{border-color:#2e8b57;background:rgba(46,139,87,.1)}.kopt.wrong{border-color:var(--shu);background:rgba(217,67,43,.08)}.kwhy{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--card)}.kres{font-size:20px;margin:10px 0}.kres b{font-size:34px}
+.kmail{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.kmail summary{cursor:pointer;display:flex;flex-direction:column;gap:2px}.kmail summary span{font-size:14px}.kmg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.kmg pre{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.6;background:var(--card);border-radius:12px;padding:12px;margin:6px 0 0}.kmh{display:flex;justify-content:space-between;align-items:center}.btn.sm{min-height:34px;padding:4px 12px;font-size:14px}@media(max-width:760px){.kmg{grid-template-columns:1fr}}
 </style>
 <!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND-->
 </head>
@@ -160,7 +166,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const KEY='janedu-v1';let S={les:{}};try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const LV={cb:'Cơ bản',nc:'Nâng cao',cg:'Chuyên gia'};
-$('#nav').innerHTML='<a href="#home">Trang chủ</a>'+COURSES.map(c=>`<a href="#${c.id}">${esc(c.n)}</a>`).join('')+'<a href="#guide" class="help">? Hướng dẫn</a>';
+$('#nav').innerHTML='<a href="#home">Trang chủ</a>'+COURSES.map(c=>`<a href="#${c.id}">${esc(c.n)}</a>`).join('')+'<a href="#kct">Thuật ngữ KCT</a><a href="#guide" class="help">? Hướng dẫn</a>';
 const load=id=>new Promise((res,rej)=>{if(window.COURSE[id])return res(window.COURSE[id]);const c=COURSES.find(x=>x.id===id);if(!c||!c.data)return rej();const tryLoad=urls=>{if(!urls.length)return rej();const s=document.createElement('script');s.src=urls[0];s.onload=()=>window.COURSE[id]?res(window.COURSE[id]):tryLoad(urls.slice(1));s.onerror=()=>{s.remove();tryLoad(urls.slice(1))};document.head.appendChild(s)};tryLoad([c.data,'data/'+c.data])});
 function quiz(box,qs,done){let i=0,ok=0;const res=[];
  const draw=()=>{if(i>=qs.length){box.innerHTML=`<div class="score">${ok}/${qs.length}</div><p class="muted">Đúng ${Math.round(ok*100/qs.length)}%.</p><button class="btn" id="qa">Làm lại</button>`;$('#qa').onclick=()=>{i=0;ok=0;res.length=0;qs=shuffle(qs);draw()};done&&done(ok,qs.length);return}
@@ -202,8 +208,48 @@ function viewGuide(){S.seenGuide=1;save();
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
 function viewFrame(c){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202611301644" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011348" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
+
+/* ---------- KCT: thuật ngữ kết cấu thép Việt – Anh – Nhật ---------- */
+const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM'};
+const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011348';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
+const say=(t,lang)=>{try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split(' / ')[0]);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const rb=(jp,k)=>jp==='—'?'<span class="muted">—</span>':(k&&k!==jp&&/[\u4e00-\u9fff]/.test(jp)?`<ruby>${esc(jp)}<rt>${esc(k)}</rt></ruby>`:esc(jp));
+let kq='',kg='all',kd='vn-en';
+async function viewKCT(tab){let D;try{D=await ldKCT()}catch(e){throw e}const T=D.t;
+ const tabs=`<div class="tabs">${[['td','Từ điển'],['luyen','Luyện thẻ'],['mail','Mẫu email']].map(([k,n])=>`<a class="tab${tab===k?' on':''}" href="#kct${k==='td'?'':'-'+k}">${n}</a>`).join('')}</div>`;
+ const head=`<section class="hero band"><div class="wrap"><h1>Thuật ngữ kết cấu thép</h1><p class="lead">${T.length} thuật ngữ Việt – Anh – Nhật cho bản vẽ, chế tạo, hàn, sơn, lắp dựng, QC và xuất khẩu; ghi kèm tiêu chuẩn JIS/JASS 6 (Nhật), AS/NZS (Úc), CSA (Canada). Bấm 🔊 để nghe.</p></div></section>`;
+ const cnt={};T.forEach(x=>cnt[x[0]]=(cnt[x[0]]||0)+1);
+ const chips=`<div class="kchips">${[['all','Tất cả',T.length],...Object.keys(KG).map(k=>[k,KG[k],cnt[k]||0])].map(([k,n,c])=>`<button class="kchip${kg===k?' on':''}" data-g="${k}">${n} <b>${c}</b></button>`).join('')}</div>`;
+ if(tab==='mail'){
+  app.innerHTML=head+`<section class="band"><div class="wrap">${tabs}<p class="muted">6 mẫu email dự án viết sẵn bằng tiếng Anh và tiếng Nhật (kính ngữ cho khách Nhật). Thay phần trong [ ] hoặc 〇〇 rồi bấm Sao chép.</p>
+  ${D.m.map(m=>`<details class="kmail"><summary><b>${esc(m.t)}</b><span class="muted">${esc(m.vn)}</span></summary>
+  <div class="kmg"><div><div class="kmh"><b>English</b><button class="btn ghost sm" data-cp="${m.id}|en">Sao chép</button></div><pre>${esc(m.en)}</pre></div><div><div class="kmh"><b>日本語</b><button class="btn ghost sm" data-cp="${m.id}|jp">Sao chép</button></div><pre lang="ja">${esc(m.jp)}</pre></div></div>
+  <h4>Cụm câu cần nhớ</h4><table class="gtab"><tr><th>English</th><th>日本語</th><th>Tiếng Việt</th></tr>${m.ph.map(p=>`<tr><td>${esc(p[0])}</td><td lang="ja">${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('')}</table></details>`).join('')}</div></section>`;
+  app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const [id,l]=b.dataset.cp.split('|');const m=D.m.find(x=>x.id===id);const t=m[l];const done=()=>{b.textContent='Đã sao chép ✓';setTimeout(()=>b.textContent='Sao chép',1500)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}});return}
+ if(tab==='luyen'){
+  const DIR={'vn-en':['Việt → Anh',1,2],'vn-jp':['Việt → Nhật',1,3],'en-jp':['Anh → Nhật',2,3],'jp-vn':['Nhật → Việt',3,1]};
+  const draw=()=>{const [nm,a,b]=DIR[kd];const pool=T.filter(x=>(kg==='all'||x[0]===kg)&&x[a]!=='—'&&x[b]!=='—');
+   const qs=shuffle(pool).slice(0,10);let i=0,ok=0;
+   app.innerHTML=head+`<section class="band"><div class="wrap">${tabs}<div class="kchips">${Object.entries(DIR).map(([k,v])=>`<button class="kchip${kd===k?' on':''}" data-d="${k}">${v[0]}</button>`).join('')}</div>${chips}<div id="kqz" class="kqz"></div></div></section>`;
+   app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{kd=x.dataset.d;draw()});app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{kg=x.dataset.g;draw()});
+   const box=$('#kqz');const show=v=>b===3?rb(v[3],v[4]):esc(v[b]);const ask=v=>a===3?rb(v[3],v[4]):esc(v[a]);
+   const step=()=>{if(i>=qs.length){box.innerHTML=`<div class="kres"><b>${ok}/${qs.length}</b> câu đúng</div><button class="btn" id="kag">Lượt mới</button>`;$('#kag').onclick=draw;return}
+    const q=qs[i];const others=shuffle(pool.filter(x=>x!==q&&x[b]!==q[b])).slice(0,3);const opts=shuffle([q,...others]);
+    box.innerHTML=`<div class="muted" style="font-size:14px">Câu ${i+1}/${qs.length} · ${KG[q[0]]}</div><div class="kask">${ask(q)} ${a!==1?`<button class="ksp" data-sp="${a===3?'ja':'en'}">🔊</button>`:''}</div><div class="kopts">${opts.map((o,k)=>`<button class="kopt" data-k="${k}"><b>${'ABCD'[k]}</b> ${show(o)}</button>`).join('')}</div><div id="kwhy"></div>`;
+    const sp=box.querySelector('.ksp');if(sp)sp.onclick=()=>say(a===3?q[3]:q[2],a===3?'ja-JP':'en-US');
+    box.querySelectorAll('.kopt').forEach(btn=>btn.onclick=()=>{const o=opts[+btn.dataset.k],r=o===q;if(r)ok++;box.querySelectorAll('.kopt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.k]===q)x.classList.add('right')});if(!r)btn.classList.add('wrong');
+     $('#kwhy').innerHTML=`<div class="kwhy"><b>${esc(q[1])}</b> · ${esc(q[2])} · ${rb(q[3],q[4])}${q[5]?`<div class="muted">${esc(q[5])}</div>`:''}</div><button class="btn" id="knx">${i+1<qs.length?'Câu tiếp':'Xem kết quả'}</button>`;$('#knx').onclick=()=>{i++;step()}})};
+   if(pool.length<4){box.innerHTML='<p class="muted">Nhóm này chưa đủ thuật ngữ cho hướng luyện đã chọn.</p>';return}step()};
+  draw();return}
+ const list=()=>{const s=kq.trim().toLowerCase();const r=T.filter(x=>(kg==='all'||x[0]===kg)&&(!s||x.slice(1).some(v=>v.toLowerCase().includes(s))));
+  $('#kres').textContent=r.length+' thuật ngữ';
+  $('#kl').innerHTML=r.map(x=>{const i=T.indexOf(x);return `<div class="kt"><div class="kvn"><b>${esc(x[1])}</b><span class="kg">${KG[x[0]]}</span></div><div class="ken">${esc(x[2])} <button class="ksp" data-i="${i}" data-l="en">🔊</button></div><div class="kjp" lang="ja">${rb(x[3],x[4])}${x[3]!=='—'?` <button class="ksp" data-i="${i}" data-l="ja">🔊</button>`:''}</div>${x[5]?`<div class="kn">${esc(x[5])}</div>`:''}</div>`}).join('')||'<p class="muted">Không tìm thấy. Thử gõ từ khác (Việt, Anh, Nhật hoặc kana).</p>';
+  $('#kl').querySelectorAll('.ksp').forEach(b=>b.onclick=()=>{const x=T[+b.dataset.i];b.dataset.l==='en'?say(x[2],'en-US'):say(x[4]&&x[4]!=='—'?x[4]:x[3],'ja-JP')})};
+ app.innerHTML=head+`<section class="band"><div class="wrap">${tabs}<input id="kq" class="kq" type="search" placeholder="Tìm: dầm, bolt, 溶接, ようせつ, JIS…" value="${esc(kq)}" aria-label="Tìm thuật ngữ">${chips}<p class="muted" id="kres" style="font-size:14px"></p><div id="kl" class="kl"></div>
+ <p class="muted" style="font-size:13px;margin-top:20px">Ghi chú tiêu chuẩn chỉ nêu số hiệu để tra cứu, không trích nội dung. Tên tiêu chuẩn: JIS (Nhật), JASS 6 của Kiến trúc học hội Nhật Bản (AIJ), AS/NZS (Úc – New Zealand), CSA (Canada), AWS (Mỹ), ISO. Luôn đối chiếu phiên bản tiêu chuẩn ghi trong hợp đồng/spec của dự án.</p></div></section>`;
+ $('#kq').oninput=e=>{kq=e.target.value;list()};app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{kg=x.dataset.g;app.querySelectorAll('[data-g]').forEach(y=>y.classList.toggle('on',y===x));list()});list()}
 let lvTab={};
 async function viewCourse(id){const C=await load(id);const lt=lvTab[id]||'cb';
  const done=C.lessons.filter(l=>S.les[l.id]).length;
@@ -274,6 +320,7 @@ async function route(){const h=(location.hash||'#home').slice(1);window.scrollTo
  try{let m;
  if(h==='home'||!h){setNav('home');viewHome();return}
  if(h==='guide'){setNav('guide');viewGuide();return}
+ if(h==='kct'||h.startsWith('kct-')){setNav('kct');return viewKCT(h.slice(4)||'td')}
  const c=COURSES.find(x=>x.id===h);
  if(c){setNav(h);if(c.frame)return viewFrame(c);try{await load(h)}catch(e){return viewWip(c)}return viewCourse(h)}
  if((m=h.match(/^([a-z0-9]+)-ref$/))){setNav(m[1]);return viewRef(m[1])}

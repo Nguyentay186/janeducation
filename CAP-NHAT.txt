@@ -2,6 +2,66 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 6) – Đợt 3: Thuật ngữ kết cấu thép Việt – Anh – Nhật + Mẫu email ==
+- Mục mới "Thuật ngữ KCT" trên thanh menu Jan-education (#kct):
+  + Từ điển 169 thuật ngữ, 10 nhóm: cấu kiện, vật liệu, bu lông, hàn,
+    chế tạo, sơn – mạ, lắp dựng, kiểm tra – QC, hồ sơ, vận chuyển – thương mại.
+  + Mỗi từ: tiếng Việt – English – 日本語 có furigana, nút nghe (Anh/Nhật).
+  + Ghi số hiệu tiêu chuẩn để tra cứu (không trích nội dung): JIS G 3101/
+    3106/3136, JIS B 1186, JSS II 09, JIS Z 3060/3104/3801, JIS H 8641,
+    JASS 6; AS/NZS 5131, 1554.1, 1252, 4680, 2312, 3678, 3679.1, AS 2207;
+    CSA W59, W47.1, S16, G40.20/G40.21; AWS D1.1; ISO 8501-1, ISO 12944;
+    ASTM F3125, A123; Incoterms 2020.
+  + Tìm bằng tiếng Việt, Anh, Nhật, kana hoặc số hiệu tiêu chuẩn.
+- Luyện thẻ: 10 câu trắc nghiệm mỗi lượt, 4 hướng (Việt→Anh, Việt→Nhật,
+  Anh→Nhật, Nhật→Việt), chọn theo nhóm.
+- Mẫu email: 6 mẫu dự án bằng tiếng Anh và tiếng Nhật (kính ngữ), có nút
+  Sao chép và bảng 3 cụm câu cần nhớ (Anh – Nhật – Việt):
+  RFI · Đệ trình shop drawing · Báo cáo tiến độ tuần · NCR và khắc phục ·
+  Thông báo xuất hàng · Mời chứng kiến lắp thử.
+File thay đổi: index.html, kct.js (file mới), sw.js
+
+== 01/12/2026 (lần 5) – Đợt 2: Part 7 Đề 2 + Sổ lỗi sai + Lịch nhắc học ==
+- Part 7 bộ "Đề 2": 9 bài đơn, 2 bộ 2 đoạn, 3 bộ 3 đoạn = 54 câu (tự soạn,
+  chủ đề công việc: đơn hàng bu lông, diễn tập PCCC, kiểm định, chi phí công
+  tác, giá thép, phòng họp, khóa học hàn AWS D1.1...).
+  Thi thử có ô chọn "Bộ đọc hiểu Part 7: Đề 1 / Đề 2"; lịch sử ghi rõ đề.
+- Sổ lỗi sai (#loisai):
+  + Tự lưu câu sai từ Thi thử, Luyện đề Part 2–7 và bài Ngữ pháp, kèm
+    đoạn văn / lời nghe.
+  + Làm lại 10 câu mỗi lượt (ưu tiên câu cũ); đúng 2 lần liên tiếp thì xóa
+    khỏi sổ, sai lại thì đếm lại. Giữ tối đa 300 câu.
+  + Có nút vào sổ ở trang Ôn tập, trang kết quả thi thử và mục "Hôm nay".
+- Lịch nhắc học: trang "Hôm nay" có nút "Tải lịch nhắc (.ics)", chọn giờ
+  (mặc định 22:00), nhắc mỗi ngày đến ngày thi, báo trước 10 phút. Mở file
+  để thêm vào Lịch iPhone/Android, Outlook, Google Calendar.
+File thay đổi: english.html, sw.js
+
+== 01/12/2026 (lần 4) – Đợt 1: Thi thử TOEIC 200 câu + Kế hoạch 49 ngày ==
+- Mục mới "Thi thử" (#thithu) trên Jan-English, đúng cấu trúc TOEIC L&R
+  (căn cứ: ETS, IIBC): Nghe 100 câu / 45 phút, Đọc 100 câu / 75 phút.
+  P1 6 · P2 25 · P3 39 · P4 30 · P5 30 · P6 16 · P7 54 câu.
+  + Phần Nghe: mỗi bài phát 1 lần, không quay lại; Part 1–2 chỉ nghe.
+    Có tùy chọn "cho nghe lại" để luyện tập.
+  + Phần Đọc: đi lại tự do, có bảng câu hỏi; hết giờ tự nộp.
+  + 3 kiểu: Đề đầy đủ / Chỉ Nghe / Chỉ Đọc. Kết quả theo từng Part,
+    xem lại câu sai kèm giải thích và lời nghe. Lưu lịch sử 20 lần.
+  + Chấm theo số câu đúng, KHÔNG quy đổi ra thang 990 (ETS không công bố
+    bảng quy đổi chính thức).
+- Nội dung mới (tự soạn theo dạng đề):
+  + Part 1: 6 tranh tự vẽ (cẩu dầm, xem bản vẽ, pallet, văn phòng, hàn,
+    xe chở ống).
+  + Part 3: +7 hội thoại (tổng 13); Part 4: +4 bài nói (tổng 10).
+  + Part 7: +3 bài đơn, 2 bộ 2 đoạn, 3 bộ 3 đoạn (tổng 54 câu).
+  Các bài mới cũng có trong mục Luyện đề theo Part.
+- Trang "Hôm nay": thẻ Kế hoạch TOEIC.
+  + Đếm ngược ngày thi; số từ TSL mỗi ngày = từ chưa nhớ ÷ số ngày còn lại.
+  + 3 giai đoạn (đề xuất): trên 21 ngày nền tảng / 8–21 ngày luyện theo
+    Part / 7 ngày cuối nước rút. Thêm việc mỗi ngày: Part 5 (10 câu),
+    Nghe (Part 2 hoặc 3/4), Part 7 từ giai đoạn 2; Chủ nhật thi thử 1 phần;
+    đề đầy đủ vào ngày còn 7 và còn 3 ngày.
+File thay đổi: english.html, sw.js
+
 == 01/12/2026 (lần 3) – Trang chủ English: Hành trình nước Mỹ ==
 - Thêm hành trình 10 địa danh Mỹ, đi từ Đông sang Tây:
   New York (Tượng Nữ thần Tự do) → Washington, D.C. → Thác Niagara →
