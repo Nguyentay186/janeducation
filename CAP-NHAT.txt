@@ -2,6 +2,23 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 11) – Thuật ngữ KCT: 286 → 2.511 từ, thêm 3 nhóm ==
+- Nền tảng: từ điển mở JMdict (EDRDG, giấy phép CC BY-SA 4.0). Lấy từ tiếng
+  Nhật + cách đọc + nghĩa tiếng Anh từ JMdict; nghĩa tiếng Việt do Jan-
+  education viết. Đã lọc thủ công 5.916 mục ứng viên theo từ khóa ngành, bỏ
+  nghĩa lạc ngành (họp hội, hội họa, y khoa, tin học, âm nhạc…), giữ 2.225
+  mục mới, không trùng từ Nhật với 286 từ cũ.
+- Không dùng dữ liệu Mazii/ELSA (bản Pro chỉ cho dùng cá nhân, không cho
+  đăng lại). Anh tra chéo thuật ngữ trong Mazii/ELSA khi cần.
+- Nhóm mới: Xây dựng – nền móng (365), Cơ khí – máy móc (161), Điện (185).
+  Các nhóm cũ tăng: Hồ sơ 329, Khí thải – ống khói 231, Vật liệu 201,
+  Chế tạo 186, Thiết kế – tải trọng 160, Mái vòm – SVĐ 123…
+- Danh sách hiện 200 từ đầu, bấm "Xem thêm" để hiện tiếp (giữ trang nhanh
+  trên điện thoại). Mục từ JMdict ghi "Nguồn JP/EN: JMdict"; cuối trang có
+  dòng ghi công EDRDG theo đúng yêu cầu giấy phép.
+- Từ mới có ngay trong Luyện thẻ và mục 🔍 Tìm.
+File thay đổi: index.html, kct.js, sw.js
+
 == 01/12/2026 (lần 10) – Thuật ngữ KCT: 169 → 286 từ, thêm 4 nhóm ==
 - Mái vòm – SVĐ (27): giàn không gian, nút cầu, vỏ lưới, giàn ống, cắt giao
   tuyến, nút đúc, mái màng, vòng nén/kéo, mái đóng mở, khán đài, nâng toàn

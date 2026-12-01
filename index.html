@@ -216,18 +216,18 @@ function viewGuide(){S.seenGuide=1;save();
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
 function viewFrame(c,sub){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011428${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011527${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 
 /* ---------- KCT: thuật ngữ kết cấu thép Việt – Anh – Nhật ---------- */
-const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM','mai-vom':'Mái vòm – SVĐ','khi-thai':'Khí thải – ống khói','tai-trong':'Thiết kế – tải trọng','ban-ve':'Bản vẽ – đo đạc'};
-const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011428';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
+const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM','mai-vom':'Mái vòm – SVĐ','khi-thai':'Khí thải – ống khói','tai-trong':'Thiết kế – tải trọng','ban-ve':'Bản vẽ – đo đạc','xay-dung':'Xây dựng – nền móng','co-khi':'Cơ khí – máy móc','dien':'Điện'};
+const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011527';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
 const say=(t,lang)=>{try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split(' / ')[0]);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const rb=(jp,k)=>jp==='—'?'<span class="muted">—</span>':(k&&k!==jp&&/[\u4e00-\u9fff]/.test(jp)?`<ruby>${esc(jp)}<rt>${esc(k)}</rt></ruby>`:esc(jp));
-let kq='',kg='all',kd='vn-en';
+let kq='',kg='all',kd='vn-en',kn=200;
 async function viewKCT(tab){let D;try{D=await ldKCT()}catch(e){throw e}const T=D.t;
  const tabs=`<div class="tabs">${[['td','Từ điển'],['luyen','Luyện thẻ'],['mail','Mẫu email']].map(([k,n])=>`<a class="tab${tab===k?' on':''}" href="#kct${k==='td'?'':'-'+k}">${n}</a>`).join('')}</div>`;
- const head=`<section class="hero band"><div class="wrap"><h1>Thuật ngữ kết cấu thép</h1><p class="lead">${T.length} thuật ngữ Việt – Anh – Nhật cho bản vẽ, chế tạo, hàn, sơn, lắp dựng, QC, xuất khẩu, mái vòm sân vận động, hệ thống khí thải, thiết kế – tải trọng và đo đạc; ghi kèm tiêu chuẩn JIS/JASS 6 (Nhật), AS/NZS (Úc), CSA (Canada). Bấm 🔊 để nghe.</p></div></section>`;
+ const head=`<section class="hero band"><div class="wrap"><h1>Thuật ngữ kết cấu thép</h1><p class="lead">${T.length} thuật ngữ Việt – Anh – Nhật cho bản vẽ, chế tạo, hàn, sơn, lắp dựng, QC, xuất khẩu, mái vòm sân vận động, hệ thống khí thải – đường ống, thiết kế – tải trọng, đo đạc, xây dựng – nền móng, cơ khí và điện; ghi kèm tiêu chuẩn JIS/JASS 6 (Nhật), AS/NZS (Úc), CSA (Canada). Bấm 🔊 để nghe.</p></div></section>`;
  const cnt={};T.forEach(x=>cnt[x[0]]=(cnt[x[0]]||0)+1);
  const chips=`<div class="kchips">${[['all','Tất cả',T.length],...Object.keys(KG).map(k=>[k,KG[k],cnt[k]||0])].map(([k,n,c])=>`<button class="kchip${kg===k?' on':''}" data-g="${k}">${n} <b>${c}</b></button>`).join('')}</div>`;
  if(tab==='mail'){
@@ -251,13 +251,15 @@ async function viewKCT(tab){let D;try{D=await ldKCT()}catch(e){throw e}const T=D
      $('#kwhy').innerHTML=`<div class="kwhy"><b>${esc(q[1])}</b> · ${esc(q[2])} · ${rb(q[3],q[4])}${q[5]?`<div class="muted">${esc(q[5])}</div>`:''}</div><button class="btn" id="knx">${i+1<qs.length?'Câu tiếp':'Xem kết quả'}</button>`;$('#knx').onclick=()=>{i++;step()}})};
    if(pool.length<4){box.innerHTML='<p class="muted">Nhóm này chưa đủ thuật ngữ cho hướng luyện đã chọn.</p>';return}step()};
   draw();return}
- const list=()=>{const s=kq.trim().toLowerCase();const r=T.filter(x=>(kg==='all'||x[0]===kg)&&(!s||x.slice(1).some(v=>v.toLowerCase().includes(s))));
-  $('#kres').textContent=r.length+' thuật ngữ';
-  $('#kl').innerHTML=r.map(x=>{const i=T.indexOf(x);return `<div class="kt"><div class="kvn"><b>${esc(x[1])}</b><span class="kg">${KG[x[0]]}</span></div><div class="ken">${esc(x[2])} <button class="ksp" data-i="${i}" data-l="en">🔊</button></div><div class="kjp" lang="ja">${rb(x[3],x[4])}${x[3]!=='—'?` <button class="ksp" data-i="${i}" data-l="ja">🔊</button>`:''}</div>${x[5]?`<div class="kn">${esc(x[5])}</div>`:''}</div>`}).join('')||'<p class="muted">Không tìm thấy. Thử gõ từ khác (Việt, Anh, Nhật hoặc kana).</p>';
+ const IX=new Map(T.map((x,i)=>[x,i]));const list=()=>{const s=kq.trim().toLowerCase();const r=T.filter(x=>(kg==='all'||x[0]===kg)&&(!s||x.slice(1).some(v=>v.toLowerCase().includes(s))));
+  $('#kres').textContent=r.length+' thuật ngữ'+(r.length>kn?` · đang hiện ${kn} đầu tiên`:'');
+  $('#kl').innerHTML=r.slice(0,kn).map(x=>{const i=IX.get(x);return `<div class="kt"><div class="kvn"><b>${esc(x[1])}</b><span class="kg">${KG[x[0]]}</span></div><div class="ken">${esc(x[2])} <button class="ksp" data-i="${i}" data-l="en">🔊</button></div><div class="kjp" lang="ja">${rb(x[3],x[4])}${x[3]!=='—'?` <button class="ksp" data-i="${i}" data-l="ja">🔊</button>`:''}</div>${x[5]?`<div class="kn">${x[5]==='JMdict'?'Nguồn JP/EN: JMdict':esc(x[5])}</div>`:''}</div>`}).join('')+(r.length>kn?`<p style="text-align:center"><button class="btn ghost" id="kmore">Xem thêm ${Math.min(200,r.length-kn)} thuật ngữ</button></p>`:'')||'<p class="muted">Không tìm thấy. Thử gõ từ khác (Việt, Anh, Nhật hoặc kana).</p>';
+  const mb=$('#kmore');if(mb)mb.onclick=()=>{kn+=200;list()};
   $('#kl').querySelectorAll('.ksp').forEach(b=>b.onclick=()=>{const x=T[+b.dataset.i];b.dataset.l==='en'?say(x[2],'en-US'):say(x[4]&&x[4]!=='—'?x[4]:x[3],'ja-JP')})};
  app.innerHTML=head+`<section class="band"><div class="wrap">${tabs}<input id="kq" class="kq" type="search" placeholder="Tìm: dầm, bolt, 溶接, ようせつ, JIS…" value="${esc(kq)}" aria-label="Tìm thuật ngữ">${chips}<p class="muted" id="kres" style="font-size:14px"></p><div id="kl" class="kl"></div>
- <p class="muted" style="font-size:13px;margin-top:20px">Ghi chú tiêu chuẩn chỉ nêu số hiệu để tra cứu, không trích nội dung. Tên tiêu chuẩn: JIS (Nhật), JASS 6 của Kiến trúc học hội Nhật Bản (AIJ), AS/NZS (Úc – New Zealand), CSA (Canada), AWS (Mỹ), ISO. Luôn đối chiếu phiên bản tiêu chuẩn ghi trong hợp đồng/spec của dự án.</p></div></section>`;
- $('#kq').oninput=e=>{kq=e.target.value;list()};app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{kg=x.dataset.g;app.querySelectorAll('[data-g]').forEach(y=>y.classList.toggle('on',y===x));list()});list()}
+ <p class="muted" style="font-size:13px;margin-top:20px">Ghi chú tiêu chuẩn chỉ nêu số hiệu để tra cứu, không trích nội dung. Tên tiêu chuẩn: JIS (Nhật), JASS 6 của Kiến trúc học hội Nhật Bản (AIJ), AS/NZS (Úc – New Zealand), CSA (Canada), AWS (Mỹ), ISO. Luôn đối chiếu phiên bản tiêu chuẩn ghi trong hợp đồng/spec của dự án.</p>
+ <p class="muted" style="font-size:13px">Các mục ghi “Nguồn JP/EN: JMdict”: từ tiếng Nhật, cách đọc và nghĩa tiếng Anh lấy từ từ điển mở JMdict. This publication has included material from the JMdict (EDICT, etc.) dictionary files in accordance with the licence provisions of the Electronic Dictionaries Research Group. See <a href="https://www.edrdg.org/" target="_blank" rel="noopener">https://www.edrdg.org/</a>. Dữ liệu dùng theo giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; nghĩa tiếng Việt do Jan-education biên soạn. Thuật ngữ ngành nên đối chiếu thêm với bản vẽ/spec của dự án.</p></div></section>`;
+ $('#kq').oninput=e=>{kq=e.target.value;kn=200;list()};app.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{kg=x.dataset.g;kn=200;app.querySelectorAll('[data-g]').forEach(y=>y.classList.toggle('on',y===x));list()});list()}
 
 /* ---------- DB: bảng điều khiển chung + sao lưu chung ---------- */
 const DB=(()=>{
@@ -308,7 +310,7 @@ return {html,bind};
 /* ---------- Tìm kiếm chung ---------- */
 let sq='';
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
-const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v=202612011428';s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v=202612011527';s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
 async function viewSearch(){
  app.innerHTML=`<section class="hero band"><div class="wrap"><h1>Tìm kiếm chung</h1><p class="lead">Gõ một từ (Việt, Anh, Nhật, kana hoặc tên lệnh) để tìm cùng lúc trong bài học phần mềm, thuật ngữ kết cấu thép, từ vựng tiếng Nhật và tiếng Anh.</p><input id="sq" class="kq" type="search" placeholder="Ví dụ: bu lông, beam system, 溶接, ようせつ, Bates…" value="${esc(sq)}" aria-label="Tìm kiếm" style="margin-top:10px"></div></section><section class="band"><div class="wrap" id="sr"><p class="muted">Đang tải dữ liệu…</p></div></section>`;
  const inp=$('#sq');inp.focus();
