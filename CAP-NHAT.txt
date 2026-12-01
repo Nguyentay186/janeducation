@@ -2,6 +2,32 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 2) – Trang chủ Nihongo: Hành trình Nhật Bản ==
+- Thay "cây" bằng hành trình 10 địa danh Bắc → Nam theo XP:
+  札幌 → 松島 → 東京 → 富士山 → 名古屋 → 京都 → 奈良 → 大阪 → 宮島 → 沖縄
+  (0 / 100 / 250 / 450 / 700 / 1000 / 1400 / 1900 / 2500 / 3200 XP).
+- Khung cảnh chặng hiện tại có chuyển động: bầu trời đổi theo giờ
+  (bình minh / ngày / hoàng hôn / đêm), mây trôi, hiệu ứng theo mùa
+  (tuyết T12–T2, hoa anh đào T3–T5, lá đỏ T9–T11), kèm một câu giới thiệu.
+- Dải "Hành trình Bắc → Nam" trải đều 10 địa danh; bấm từng nơi để xem
+  giới thiệu; chặng hiện tại đánh dấu 現在地.
+- Hình địa danh do Jan-nihongo tự vẽ (SVG), số liệu giới thiệu: Phú Sĩ
+  3.776 m, Skytree 634 m, Đại Phật Nara khoảng 15 m…
+File thay đổi: nihongo.html, sw.js
+
+== 01/12/2026 – Mục tiêu JLPT N1 ==
+- Nihongo › Trang chủ: khung "Mục tiêu JLPT N1 · 4/7/2027":
+  + Đếm ngược số ngày tới ngày thi.
+  + Chỉ tiêu mỗi ngày cho Từ vựng N1 (2.775 từ), Hán tự N1 (1.232 chữ),
+    Ngữ pháp N1 (43 bài) = phần còn lại ÷ số ngày học mới; tự tính lại
+    mỗi ngày. "Hôm nay x / y" đếm số đã đánh dấu nhớ / đã làm trong ngày.
+  + Chừa 5 tuần cuối để ôn và thi thử (đổi được 0–8 tuần).
+  + Bấm từng dòng để vào thẳng bộ từ / Kanji N1 / bài ngữ pháp kế tiếp.
+  + Cài đặt: đổi cấp độ (N1–N5), ngày thi, số tuần ôn cuối.
+- Ngày 4/7/2027 là Chủ nhật đầu tháng 7 theo lịch thường lệ, chưa phải
+  lịch chính thức; sửa trong Cài đặt khi Ban tổ chức JLPT công bố.
+File thay đổi: nihongo.html, sw.js
+
 == 30/11/2026 (lần 7) – Qua lại, lên xuống ==
 - Thẻ từ (Nihongo, English, Ôn tập thông minh):
   + Vuốt trái = thẻ sau, vuốt phải = thẻ trước, vuốt lên = Đã nhớ,

@@ -160,6 +160,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #vsp .vsn{font-size:13px;opacity:.75;margin:10px 0 0;line-height:1.5}
 @media(max-width:560px){.vsb span{display:none}.vsb{padding:6px 9px;order:1}.hd>nav{order:2;flex-basis:100%}}
 .cnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.cnav .chip{white-space:nowrap}.cnav .chip:disabled{opacity:.4}.cnh{font-size:12px;opacity:.65;text-align:center;line-height:1.4}#card{touch-action:none;user-select:none}.lnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 16px;flex-wrap:nowrap}.lnav .btn{min-height:38px;padding:6px 14px;font-size:15px}.lnl{font-size:14px;text-align:center}@media(max-width:420px){.cnh{font-size:11px}.lnav .btn{padding:6px 10px;font-size:14px}}
+.mtb{padding-top:28px;padding-bottom:0}.mt{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--card)}
+.mth{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.mtc{text-align:right;line-height:1}.mtc b{display:block;font-size:44px;color:var(--shu)}.mtc span{font-size:13px;color:var(--muted)}
+.mtr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.3fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.mtn{display:flex;flex-direction:column}.mtn span{font-size:13px}.mtbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.mtbar i{display:block;height:100%;background:var(--shu)}
+.mtt{font-size:14px;text-align:right}.mtt.ok{color:var(--ok);font-weight:700}
+.mts{margin-top:14px;font-size:15px}.mts summary{cursor:pointer;font-weight:700}.mtf{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.mtf label{display:flex;flex-direction:column;gap:4px;font-size:13px}.mtf select,.mtf input{min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:inherit;font:inherit}
+@media(max-width:560px){.mtr{grid-template-columns:1fr 1fr}.mtbar{grid-column:1/3;grid-row:2}.mtc b{font-size:36px}}
+.jrp{display:flex;flex-direction:column;gap:10px;flex:1;width:100%}.jrh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.jrh h3{font-size:24px;margin:2px 0 0}.jrl{font-size:13px;color:#cfe2d4}.jrx{font-weight:800;white-space:nowrap}
+.jrs{position:relative;width:100%;min-height:250px;flex:1;border-radius:16px;overflow:hidden;background:linear-gradient(var(--s1),var(--s2));transition:background 1s}
+.jrsvg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(88%,340px);height:auto;animation:jrin .9s ease both}
+@keyframes jrin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.jrw{position:absolute;left:14px;top:12px;font-size:15px;font-weight:700;color:#1d2a22;background:rgba(255,255,255,.75);padding:2px 10px;border-radius:999px}.jrs.night .jrw{color:#fff;background:rgba(0,0,0,.35)}
+.jrs .sun,.jrs .moon{position:absolute;right:18%;top:16%;width:42px;height:42px;border-radius:50%;background:#fff3b0;box-shadow:0 0 40px 12px rgba(255,236,150,.55);animation:jrsun 6s ease-in-out infinite alternate}.jrs.dusk .sun{background:#ffd08a}.jrs .moon{background:#f2f0e6;box-shadow:0 0 30px 6px rgba(255,255,255,.25)}
+@keyframes jrsun{to{transform:translateY(-6px)}}
+.jrs .cl{position:absolute;height:14px;border-radius:999px;background:rgba(255,255,255,.85);animation:jrcl linear infinite}.jrs.night .cl{background:rgba(255,255,255,.18)}.jrs .cl::before{content:"";position:absolute;left:22%;top:-9px;width:46%;height:20px;border-radius:50%;background:inherit}
+.jrs .c1{width:80px;top:18%;animation-duration:38s;animation-delay:-10s}.jrs .c2{width:56px;top:32%;animation-duration:52s;animation-delay:-30s}.jrs .c3{width:100px;top:8%;animation-duration:66s;animation-delay:-45s}
+@keyframes jrcl{from{left:-120px}to{left:110%}}
+.jrs .pt{position:absolute;top:-10px;border-radius:50%;animation:jrfall linear infinite;pointer-events:none}.pt.snow{background:#fff}.pt.sakura{background:#f7b8c8;border-radius:60% 0 60% 0}.pt.momiji{background:#e3672f;border-radius:20% 60%}
+@keyframes jrfall{to{transform:translate(30px,280px) rotate(300deg)}}
+.jrf{margin:0;font-size:14px;color:#e3efe6;line-height:1.5}
+.jrr{padding:20px max(5vw,16px) 6px;background:var(--card);border-bottom:1px solid var(--line)}.jrrw{max-width:1240px;margin:0 auto}.jrrh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}.jrrh span{font-size:13px;color:var(--muted)}
+.jrline{display:grid;grid-template-columns:repeat(10,minmax(86px,1fr));gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;position:relative}
+.jrline::before{content:"";position:absolute;left:4%;right:4%;top:50px;border-top:2px dashed var(--line);z-index:0}
+.jrst{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px 8px;border:1px solid transparent;border-radius:14px;background:transparent;color:inherit;cursor:pointer;scroll-snap-align:start;font:inherit}
+.jrst svg{width:72px;height:60px;transition:transform .3s}.jrst:hover svg{transform:translateY(-4px)}.jrst span{font-size:17px;font-weight:700}.jrst small{font-size:12px;color:var(--muted)}.jrst em{font-style:normal;font-size:11px;color:var(--muted)}
+.jrst:not(.on){opacity:.7}.jrst.cur{border-color:var(--shu);background:var(--bg)}.jrst.cur svg{animation:jrbob 2.2s ease-in-out infinite}.jrst.sel{border-color:var(--line);background:var(--bg)}
+.jrst.cur::after{content:"現在地";position:absolute;top:-8px;right:4px;font-size:10px;font-weight:700;background:var(--shu);color:#fff;padding:1px 6px;border-radius:999px}
+@keyframes jrbob{50%{transform:translateY(-5px)}}
+.jrinfo{margin:4px 0 8px;font-size:14px;color:var(--muted);min-height:2.6em}
+@media(prefers-reduced-motion:reduce){.jrs *,.jrst svg{animation:none!important}}
 </style>
 <style>:root{--bg:light-dark(#ffffff,#0b1426);--ink:light-dark(#0d1f3c,#eef2f8);--muted:light-dark(#5a6680,#a3aec4);--card:light-dark(#f4f6fa,#142240);--line:light-dark(#dde3ec,#26355a);--band:light-dark(#0d1f3c,#0b1830);--band2:light-dark(#0a1830,#08122a);--shu:#e01b24;--shu-ink:light-dark(#c4141c,#ff6b70)}.logo img{height:44px}@media(max-width:600px){.logo img{height:32px}}header{position:sticky;top:0;z-index:5;background:#fff;color:#0d1f3c;border-bottom:3px solid #e01b24;box-shadow:0 2px 10px rgba(13,31,60,.08)}.logo{display:flex;align-items:center}.logo img{display:block;width:auto}nav a{color:#0d1f3c!important}nav a:hover{background:#fdecec}nav a.on{background:#e01b24!important;color:#fff!important}.fubtn{border-color:#0d1f3c33!important;color:#0d1f3c!important}</style><!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);const a=document.createElement("meta");a.name="apple-mobile-web-app-capable";a.content="yes";document.head.appendChild(a);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND--></head>
 <body>
@@ -1847,7 +1877,7 @@ const H='あいうえお かきくけこ さしすせそ たちつてと なに�
 const K='アイウエオ カキクケコ サシスセソ タチツテト ナニヌネノ ハヒフヘホ マミムメモ ヤ_ユ_ヨ ラリルレロ ワ___ヲ ン____';
 const R='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya _ yu _ yo ra ri ru re ro wa _ _ _ wo n _ _ _ _'.split(' ');
 const kana=s=>s.replace(/ /g,'').split('');
-const STG=[['Hạt giống',0],['Nảy mầm',100],['Thân non',300],['Phân cành',600],['Ra lá',1000],['Nở hoa',1500]];
+const STG=[['Sapporo',0],['Matsushima',100],['Tokyo',250],['Núi Phú Sĩ',450],['Nagoya',700],['Kyoto',1000],['Nara',1400],['Osaka',1900],['Miyajima',2500],['Okinawa',3200]];
 const KEY='kotonoha-v1';
 let S={xp:0,days:[],les:{},known:{},rev:{},kk:{},kw:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
@@ -1858,7 +1888,7 @@ const today=()=>iso(new Date());
 const toastEl=document.getElementById('toast');
 let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1600)};
-const addXP=(n,msg)=>{const before=stage().i;S.xp+=n;if(!S.days.includes(today()))S.days.push(today());save();const after=stage().i;toast(after>before?'Cây đã lên giai đoạn: '+STG[after][0]+'!':(msg||'+'+n+' XP'))};
+const addXP=(n,msg)=>{const before=stage().i;S.xp+=n;if(!S.days.includes(today()))S.days.push(today());save();const after=stage().i;toast(after>before?'Đã đến chặng mới: '+STG[after][0]+'!':(msg||'+'+n+' XP'))};
 const stage=()=>{let i=0;STG.forEach((s,j)=>{if(S.xp>=s[1])i=j});const nx=STG[i+1];return{i,name:STG[i][0],next:nx,pct:nx?Math.round((S.xp-STG[i][1])/(nx[1]-STG[i][1])*100):100}};
 const streak=()=>{let n=0;const d=new Date();if(!S.days.includes(iso(d)))d.setDate(d.getDate()-1);while(S.days.includes(iso(d))){n++;d.setDate(d.getDate()-1)}return n};
 /* NAV: qua–lại–lên–xuống (thẻ) và Bài trước / Bài sau */
@@ -2347,18 +2377,13 @@ function viewHome(){
   const week=['T2','T3','T4','T5','T6','T7','CN'].map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=iso(d);return '<div class="day'+(S.days.includes(k)?' on':'')+(k===today()?' today':'')+'" title="'+k+'">'+l+'</div>'}).join('');
   const nw=allWords().length,nk=Object.keys(S.known).length,nd=Object.keys(S.les).length;
   app.innerHTML=`<section class="band hero"><div class="wrap hgrid">
-  <div><h1>Học tiếng Nhật từng chặng, mỗi chữ là một chiếc lá.</h1>
-  <p class="lead">Ngữ pháp theo cấp JLPT từ N5 đến N1, thẻ từ vựng có nghĩa tiếng Việt và phát âm, bảng kana để luyện mặt chữ. Học xong mỗi bài, cây của bạn lớn thêm.</p>
+  <div><h1>Học tiếng Nhật từng chặng, đi khắp nước Nhật.</h1>
+  <p class="lead">Ngữ pháp theo cấp JLPT từ N5 đến N1, thẻ từ vựng có nghĩa tiếng Việt và phát âm, bảng kana để luyện mặt chữ. Mỗi bài học, mỗi từ nhớ cho thêm XP để bạn đi tiếp hành trình 10 địa danh từ Sapporo đến Okinawa.</p>
   <div class="stats"><div class="stat"><b>${nd}/${G.length}</b><span>bài ngữ pháp đã xong</span></div><div class="stat"><b>${nk}/${nw}</b><span>từ đã nhớ</span></div><div class="stat"><b>${sk}</b><span>ngày học liên tiếp</span></div></div>
   <div class="next"><a class="btn" href="#${nl.id}">${S.les[nl.id]?'Ôn lại':'Học tiếp'}: ${nl.lv} · <span class="jp">${nl.t}</span></a><small>${S.xp===0?'Bài đầu tiên chỉ mất khoảng 5 phút.':'Mỗi câu đúng +10 XP, mỗi từ nhớ +5 XP.'}</small></div></div>
-  <div class="tree"><div class="trow"><h3>${st.name}</h3><span>${S.xp} XP</span></div>
-  <div class="fig"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Cây ở giai đoạn ${st.name}">${treeSVG(st.i)}</svg></div>
-  <div class="meter"><i style="width:${st.pct}%"></i></div>
-  <div class="trow" style="font-size:14px;color:#cfe2d4"><span>${st.next?'Còn '+(st.next[1]-S.xp)+' XP để đến '+st.next[0]:'Cây đã nở hoa. お疲れさまでした！'}</span><span>${st.pct}%</span></div>
-  <div class="steps">${STG.map((s,i)=>'<span class="'+(i<=st.i?'on':'')+'">'+s[0]+'</span>').join('')}</div>
-  <div class="week"><span style="margin-right:4px">Tuần này</span>${week}</div></div>
+  <div class="tree jrbox">${JR.panel()}<div class="week"><span style="margin-right:4px">Tuần này</span>${week}</div></div>
   </div></section>
-  <section class="band"><div class="wrap"><h2>Chọn nội dung học</h2><p class="muted" style="margin:0 0 20px">Ba nhánh học, cùng góp XP cho một cây.</p>
+  ${JR.route()}${MT.card()}<section class="band"><div class="wrap"><h2>Chọn nội dung học</h2><p class="muted" style="margin:0 0 20px">Ba nhánh học, cùng góp XP cho một cây.</p>
   <div class="paths">
   <a class="path" href="#grammar"><span class="glyph">文</span><h3>Ngữ pháp theo JLPT</h3><p>${G.length} bài từ N5 đến N1. Mỗi bài có công thức, giải thích ngắn bằng tiếng Việt, ví dụ, rồi 6 câu kiểm tra ở ba mức Dễ, Vừa, Khó.</p><span class="go">Vào lộ trình ngữ pháp</span></a>
   <a class="path" href="#vocab"><span class="glyph">語</span><h3>Từ vựng theo chủ đề</h3><p>${V.length} chủ đề, ${nw} từ, có cả xây dựng và kết cấu thép. Thẻ lật có kanji, cách đọc, nghĩa, câu ví dụ và nút phát âm.</p><span class="go">Mở thẻ từ</span></a>
@@ -2480,6 +2505,84 @@ function viewList(lv){
   ${LIST.map((m,i)=>'<tr style="border-top:1px solid var(--line)"><td style="text-align:right;padding:8px;color:var(--muted)">'+(i+1)+'</td><td class="jp" style="padding:8px">'+m+'</td><td style="padding:8px">'+((where[i+1]||[]).map(g=>'<a href="#'+g.id+'">'+g.lv+' · Bài '+num(g)+'</a>').join(', ')||'<span style="color:var(--shu-ink)">Chưa có</span>')+'</td></tr>').join('')}
   </tbody></table></div></div></section>`;
 }
+/* JR: Hành trình Nhật Bản – trang chủ */
+const JR=(()=>{
+const P=[
+{k:'sapporo',jp:'札幌',vn:'Sapporo',r:'Hokkaidō',xp:0,f:'Tháp đồng hồ 時計台 xây năm 1878; mỗi tháng 2 có Lễ hội tuyết さっぽろ雪まつり.',w:'雪まつり'},
+{k:'matsushima',jp:'松島',vn:'Matsushima',r:'Miyagi',xp:100,f:'Một trong Tam cảnh Nhật Bản 日本三景, vịnh có hơn 260 hòn đảo phủ thông.',w:'日本三景'},
+{k:'tokyo',jp:'東京',vn:'Tokyo',r:'Kantō',xp:250,f:'Tháp truyền hình 東京スカイツリー cao 634 m, khánh thành năm 2012.',w:'首都'},
+{k:'fuji',jp:'富士山',vn:'Núi Phú Sĩ',r:'Yamanashi · Shizuoka',xp:450,f:'Cao 3.776 m, ngọn núi cao nhất Nhật Bản; Di sản văn hóa thế giới UNESCO năm 2013.',w:'日本一の山'},
+{k:'nagoya',jp:'名古屋',vn:'Nagoya',r:'Aichi',xp:700,f:'Thành Nagoya nổi tiếng với cặp cá kim 金鯱 (kinshachi) trên nóc mái.',w:'金鯱'},
+{k:'kyoto',jp:'京都',vn:'Kyoto',r:'Kansai',xp:1000,f:'Kinh đô hơn 1.000 năm (794–1868); đền Fushimi Inari có hàng nghìn cổng torii đỏ 千本鳥居.',w:'千本鳥居'},
+{k:'nara',jp:'奈良',vn:'Nara',r:'Kansai',xp:1400,f:'Chùa Tōdai-ji có tượng Đại Phật bằng đồng cao khoảng 15 m; hươu thả tự do trong công viên Nara.',w:'大仏'},
+{k:'osaka',jp:'大阪',vn:'Osaka',r:'Kansai',xp:1900,f:'Thành Osaka do Toyotomi Hideyoshi khởi công năm 1583; Osaka được gọi là “bếp của thiên hạ” 天下の台所.',w:'天下の台所'},
+{k:'miyajima',jp:'宮島',vn:'Miyajima',r:'Hiroshima',xp:2500,f:'Đền Itsukushima với cổng torii lớn như nổi trên mặt nước khi triều lên; Di sản thế giới năm 1996.',w:'厳島神社'},
+{k:'okinawa',jp:'沖縄',vn:'Okinawa',r:'Ryūkyū',xp:3200,f:'Thành Shuri 首里城 là cung điện của Vương quốc Lưu Cầu 琉球王国 xưa.',w:'首里城'}];
+/* ---- vẽ địa danh: khung 120×100, mặt đất y=96 ---- */
+const D={
+sapporo:c=>`<rect x="44" y="52" width="32" height="44" fill="${c.w}"/><polygon points="40,54 60,40 80,54" fill="${c.r}"/><rect x="51" y="24" width="18" height="18" fill="${c.w}"/><polygon points="49,26 60,12 71,26" fill="${c.r}"/><circle cx="60" cy="33" r="6" fill="#fff" stroke="${c.d}" stroke-width="1.5"/><path d="M60 33V29M60 33h3" stroke="${c.d}" stroke-width="1.2"/><rect x="50" y="66" width="7" height="10" fill="${c.d}" opacity=".5"/><rect x="63" y="66" width="7" height="10" fill="${c.d}" opacity=".5"/><rect x="56" y="82" width="8" height="14" fill="${c.d}" opacity=".6"/>`,
+matsushima:c=>`<path d="M4 90 Q60 80 116 90 V96 H4Z" fill="${c.s}"/><ellipse cx="32" cy="88" rx="20" ry="7" fill="${c.g}"/><ellipse cx="82" cy="89" rx="24" ry="8" fill="${c.g}"/>${[[26,70],[36,64],[76,66],[88,60],[96,70]].map(([x,y])=>`<rect x="${x-1.5}" y="${y+6}" width="3" height="${86-y}" fill="${c.d}"/><path d="M${x-12} ${y+8} Q${x} ${y-6} ${x+12} ${y+8}Z" fill="${c.t}"/><path d="M${x-9} ${y+1} Q${x} ${y-9} ${x+9} ${y+1}Z" fill="${c.t}"/>`).join('')}`,
+tokyo:c=>`<polygon points="56,96 60,6 64,96" fill="${c.m}"/><rect x="53" y="40" width="14" height="6" rx="2" fill="${c.w}"/><rect x="54.5" y="58" width="11" height="5" rx="2" fill="${c.w}"/><rect x="59.3" y="2" width="1.4" height="8" fill="${c.d}"/>${[[18,60,16],[34,70,14],[78,66,16],[96,56,14]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${96-y}" fill="${c.b}"/>${Array.from({length:Math.floor((96-y)/9)},(_,i)=>`<rect x="${x+3}" y="${y+4+i*9}" width="${w-6}" height="3" fill="${c.wd}"/>`).join('')}`).join('')}`,
+fuji:c=>`<polygon points="4,96 60,20 116,96" fill="${c.m}"/><polygon points="44,42 60,20 76,42 70,38 65,44 60,38 55,44 50,38" fill="#fff"/><path d="M0 96 Q30 84 60 92 T120 90 V96Z" fill="${c.g}"/>`,
+nagoya:c=>`<rect x="30" y="74" width="60" height="22" fill="${c.st}"/><rect x="36" y="58" width="48" height="16" fill="${c.w}"/><polygon points="30,60 60,48 90,60" fill="${c.rf}"/><rect x="42" y="40" width="36" height="14" fill="${c.w}"/><polygon points="36,42 60,30 84,42" fill="${c.rf}"/><rect x="48" y="24" width="24" height="10" fill="${c.w}"/><polygon points="44,26 60,16 76,26" fill="${c.rf}"/><path d="M45 18 q3 -6 5 0" stroke="#e5b53b" stroke-width="3" fill="none"/><path d="M70 18 q3 -6 5 0" stroke="#e5b53b" stroke-width="3" fill="none"/>`,
+kyoto:c=>[0,1,2,3].map(i=>{const s=1-i*.18,x=60-38*s+i*14,y=96-60*s;return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="8" y="10" width="5" height="60" fill="${c.r}"/><rect x="63" y="10" width="5" height="60" fill="${c.r}"/><rect x="0" y="2" width="76" height="7" rx="2" fill="${c.r}"/><rect x="4" y="16" width="68" height="5" fill="${c.r}"/><rect x="-2" y="0" width="80" height="3" fill="${c.d}"/></g>`}).reverse().join(''),
+nara:c=>`<rect x="22" y="64" width="76" height="32" fill="${c.w}"/><polygon points="12,66 60,40 108,66" fill="${c.rf}"/><path d="M12 66 Q14 60 20 62M108 66 Q106 60 100 62" stroke="${c.rf}" stroke-width="3" fill="none"/><path d="M46 46 l-4 -6M74 46 l4 -6" stroke="#e5b53b" stroke-width="3"/>${[30,44,58,72,86].map(x=>`<rect x="${x}" y="70" width="4" height="26" fill="${c.r}"/>`).join('')}<g transform="translate(96 74)"><ellipse cx="8" cy="12" rx="9" ry="5" fill="#b7814f"/><rect x="2" y="15" width="2" height="7" fill="#7a5232"/><rect x="12" y="15" width="2" height="7" fill="#7a5232"/><circle cx="17" cy="6" r="3.5" fill="#b7814f"/><path d="M16 3 l-2 -5M18 3 l2 -5" stroke="#7a5232" stroke-width="1.2"/></g>`,
+osaka:c=>`<polygon points="22,96 30,72 90,72 98,96" fill="${c.st}"/><rect x="38" y="56" width="44" height="16" fill="${c.w}"/><polygon points="32,58 60,46 88,58" fill="#2f7d6d"/><rect x="44" y="38" width="32" height="12" fill="${c.w}"/><polygon points="38,40 60,28 82,40" fill="#2f7d6d"/><rect x="50" y="20" width="20" height="10" fill="#1c1c1c"/><polygon points="46,22 60,12 74,22" fill="#2f7d6d"/><rect x="54" y="23" width="12" height="3" fill="#e5b53b"/><rect x="44" y="60" width="32" height="3" fill="#e5b53b"/>`,
+miyajima:c=>`<rect x="0" y="70" width="120" height="26" fill="${c.s}"/><path d="M0 80 Q20 76 40 80 T80 80 T120 80" stroke="#fff" stroke-opacity=".5" fill="none"/><rect x="34" y="26" width="7" height="58" fill="${c.r}"/><rect x="79" y="26" width="7" height="58" fill="${c.r}"/><path d="M20 22 Q60 12 100 22 L100 28 Q60 18 20 28Z" fill="${c.r}"/><rect x="24" y="14" width="72" height="5" rx="2" fill="${c.d}"/><rect x="28" y="36" width="64" height="5" fill="${c.r}"/><ellipse cx="60" cy="88" rx="38" ry="3" fill="${c.r}" opacity=".35"/>`,
+okinawa:c=>`<rect x="18" y="80" width="84" height="16" fill="#d8c7a5"/><rect x="24" y="56" width="72" height="24" fill="${c.r}"/><polygon points="14,58 60,34 106,58" fill="${c.r2}"/><polygon points="40,46 60,30 80,46" fill="${c.r2}"/><path d="M52 40 q8 -10 16 0" fill="#e5b53b"/>${[32,48,64,80].map(x=>`<rect x="${x}" y="62" width="8" height="18" fill="#7c1d16"/>`).join('')}<g><rect x="104" y="60" width="2.5" height="36" fill="#7a5232"/>${[-40,-10,20,50,80].map(a=>`<path d="M105 60 l${Math.cos(a*Math.PI/180)*14} ${Math.sin(a*Math.PI/180)*8-4}" stroke="#3f8f4a" stroke-width="3"/>`).join('')}</g>`};
+const COL=on=>on?{w:'#f6f1e6',r:'#d9432b',r2:'#b3352a',d:'#3a2a22',g:'#6aa55a',t:'#2f6d3e',s:'#4d9cc9',m:'#5677a8',b:'#7f93b5',wd:'#cfe0f4',st:'#9a8f86',rf:'#3d4f63'}:{w:'#c9d3cc',r:'#93a59a',r2:'#86988d',d:'#6d7f74',g:'#a9b8ae',t:'#8fa396',s:'#a9bcc4',m:'#9fb0a6',b:'#b0bdb5',wd:'#d6dfd9',st:'#a7b2ab',rf:'#8e9e95'};
+const icon=(k,on)=>D[k](COL(on));
+function cur(){let i=0;P.forEach((p,j)=>{if(S.xp>=p.xp)i=j});return i}
+function sky(){const h=new Date().getHours();return h<5||h>=19?['#1b2a4a','#33466e','night']:h<8?['#f7b98b','#f6dcc0','dawn']:h<16?['#7cc3e8','#d7eefa','day']:['#f08a5d','#f9c98b','dusk']}
+function season(){const m=new Date().getMonth()+1;return m>=3&&m<=5?'sakura':m>=6&&m<=8?'summer':m>=9&&m<=11?'momiji':'snow'}
+function particles(){const s=season();if(s==='summer')return '';const n=s==='snow'?26:18;let o='';for(let i=0;i<n;i++){const x=(i*37)%100,d=6+(i*13)%9,dl=-(i*1.7)%9,sz=s==='snow'?2+(i%3):5+(i%3);o+=`<i class="pt ${s}" style="left:${x}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`}return o}
+function panel(){const i=cur(),p=P[i],nx=P[i+1],[s1,s2,tod]=sky();const pct=nx?Math.round((S.xp-p.xp)*100/(nx.xp-p.xp)):100;
+ return `<div class="jrp"><div class="jrh"><div><div class="jrl">Chặng ${i+1}/${P.length} · ${p.r}</div><h3><span class="jp">${p.jp}</span> ${p.vn}</h3></div><span class="jrx">${S.xp} XP</span></div>
+ <div class="jrs ${tod}" style="--s1:${s1};--s2:${s2}">${tod==='night'?'<i class="moon"></i>':'<i class="sun"></i>'}<i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i>${particles()}
+ <svg viewBox="0 0 120 100" class="jrsvg" role="img" aria-label="${p.vn}">${icon(p.k,true)}</svg><span class="jrw jp">${p.w}</span></div>
+ <p class="jrf">${p.f}</p>
+ <div class="meter"><i style="width:${pct}%"></i></div>
+ <div class="trow" style="font-size:14px;color:#cfe2d4"><span>${nx?'Còn '+(nx.xp-S.xp)+' XP để đến '+nx.vn+' '+nx.jp:'Đã đi hết hành trình. お疲れさまでした！'}</span><span>${pct}%</span></div></div>`}
+function route(){const i=cur();return `<section class="jrr" aria-label="Hành trình Nhật Bản"><div class="jrrw"><div class="jrrh"><b>Hành trình Bắc → Nam</b><span>Mỗi XP đưa bạn đi tiếp; bấm một địa danh để xem giới thiệu.</span></div>
+ <div class="jrline">${P.map((p,j)=>`<button class="jrst${j<=i?' on':''}${j===i?' cur':''}" data-jr="${j}" title="${p.vn} – ${p.f.replace(/"/g,'')}"><svg viewBox="0 0 120 100" aria-hidden="true">${icon(p.k,j<=i)}</svg><span class="jp">${p.jp}</span><small>${p.vn}</small><em>${p.xp} XP</em></button>`).join('')}</div>
+ <p class="jrinfo" id="jrinfo">📍 ${P[i].vn}: ${P[i].f}</p></div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jr]');if(!b)return;const p=P[+b.dataset.jr];const el=document.getElementById('jrinfo');if(el)el.textContent=(S.xp>=p.xp?'📍 ':'🔒 ')+p.vn+' '+p.jp+': '+p.f+(S.xp>=p.xp?'':' (mở khi đạt '+p.xp+' XP)');document.querySelectorAll('.jrst.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+return {P,cur,panel,route};
+})();
+
+/* MT: mục tiêu JLPT – đếm ngược & chỉ tiêu mỗi ngày */
+const MT=(()=>{
+const DEF={lv:'N1',date:'2027-07-04',buf:35};
+const fix=()=>{if(!S.goal||typeof S.goal!=='object')S.goal=Object.assign({},DEF);for(const k in DEF)if(S.goal[k]==null)S.goal[k]=DEF[k]};
+const dnum=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const fmt=s=>{const [y,m,d]=s.split('-');return +d+'/'+ +m+'/'+y};
+function stat(){fix();const lv=S.goal.lv,n=+lv.slice(1);
+ const decks=V.filter(t=>t.lv===lv&&/^tv-/.test(t.id));const words=decks.flatMap(t=>t.w.map(w=>w[0]));
+ const kan=KJ.filter(x=>x[1]===n).map(x=>x[0]);const gl=G.filter(g=>g.lv===lv);
+ const vD=words.filter(w=>S.known[w]).length,kD=kan.filter(c=>S.kk&&S.kk[c]).length,gD=gl.filter(g=>S.les[g.id]!=null).length;
+ const t=today();if(!S.gd||S.gd.d!==t||S.gd.lv!==lv){S.gd={d:t,lv,v:vD,k:kD,g:gD};save()}
+ const left=dnum(S.goal.date)-dnum(t),learn=Math.max(1,left-S.goal.buf);
+ const nd=decks.find(d=>d.w.some(w=>!S.known[w[0]])),ng=gl.find(g=>S.les[g.id]==null);
+ const row=(name,done,tot,start,link,unit)=>({name,done,tot,today:Math.max(0,done-start),target:tot>start?Math.ceil((tot-start)/learn):0,link,unit});
+ return {lv,left,learn,rows:[row('Từ vựng',vD,words.length,S.gd.v,nd?'#'+nd.id:'#vocab','từ'),row('Hán tự',kD,kan.length,S.gd.k,'#kanji','chữ'),row('Ngữ pháp',gD,gl.length,S.gd.g,ng?'#'+ng.id:'#grammar','bài')]}}
+function card(){const s=stat();const g=S.goal;const review=s.left<=g.buf&&s.left>0;
+ return `<section class="band mtb"><div class="wrap"><div class="mt">
+ <div class="mth"><div><div class="muted" style="font-size:14px">Mục tiêu</div><h2 style="margin:2px 0 0">JLPT ${s.lv} · ${fmt(g.date)}</h2></div>
+ <div class="mtc"><b>${s.left>0?s.left:0}</b><span>${s.left>0?'ngày nữa':'đã đến ngày thi'}</span></div></div>
+ <p class="muted" style="margin:6px 0 14px;font-size:14px">${s.left<=0?'Đặt ngày thi mới ở phần Cài đặt bên dưới.':review?'Đang trong giai đoạn ôn tập cuối: ưu tiên Thi thử và Ôn tập thông minh.':`Học mới đến hết ${s.learn} ngày tới, chừa ${Math.round(g.buf/7)} tuần cuối để ôn và thi thử. Chỉ tiêu tự tính lại mỗi ngày theo phần còn lại.`}</p>
+ ${s.rows.map(r=>{const p=r.tot?Math.round(r.done*100/r.tot):0,ok=r.today>=r.target;return `<a class="mtr" href="${r.link}" data-mt="${r.name}"><div class="mtn"><b>${r.name}</b><span class="muted">${r.done}/${r.tot} ${r.unit}</span></div><div class="mtbar"><i style="width:${p}%"></i></div><div class="mtt${ok?' ok':''}">Hôm nay <b>${r.today}</b> / ${r.target} ${r.unit}${ok&&r.target?' ✓':''}</div></a>`}).join('')}
+ <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn ghost" href="#review">Ôn tập${typeof JX!=='undefined'&&JX.due().length?' ('+JX.due().length+')':''}</a><a class="btn ghost" href="#thithu">Thi thử ${s.lv}</a></div>
+ <details class="mts"><summary>Cài đặt mục tiêu</summary><div class="mtf">
+ <label>Cấp độ <select data-mtk="lv">${['N1','N2','N3','N4','N5'].map(l=>`<option${l===g.lv?' selected':''}>${l}</option>`).join('')}</select></label>
+ <label>Ngày thi <input type="date" data-mtk="date" value="${g.date}"></label>
+ <label>Chừa ôn cuối <select data-mtk="buf">${[0,14,21,28,35,42,56].map(d=>`<option value="${d}"${d===g.buf?' selected':''}>${d?d/7+' tuần':'Không'}</option>`).join('')}</select></label></div>
+ <p class="muted" style="font-size:13px;margin:8px 0 0">Ngày mặc định 4/7/2027 là Chủ nhật đầu tháng 7 theo lịch thi thường lệ; sửa lại khi Ban tổ chức JLPT công bố lịch chính thức. "Hôm nay" đếm số từ, chữ, bài bạn đánh dấu đã nhớ / đã làm kiểm tra trong ngày.</p></details>
+ </div></div></section>`}
+document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.mtk;if(!k)return;fix();let v=e.target.value;if(k==='buf')v=+v;if(k==='date'&&!/^\d{4}-\d\d-\d\d$/.test(v))return;S.goal[k]=v;if(k==='lv')S.gd=null;save();if(typeof viewHome==='function'&&(location.hash||'#home')==='#home')viewHome()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-mt="Hán tự"]');if(a){try{kLv=S.goal.lv;kGrp=0;kSel=null}catch(_){}}},true);
+return {card,stat};
+})();
+
 /* BK: sao lưu / khôi phục tiến độ bằng file */
 const BK=(()=>{
 function mergeV(a,b,k){
