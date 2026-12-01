@@ -1504,6 +1504,7 @@ function route0(){stopV();const h=(location.hash||'#home').slice(1);window.scrol
  else if(['p3','p4','p6','p7'].includes(h)){setNav('test');viewPList(h)}
  else{const V={grammar:viewGrammar,vocab:viewVocab,test:viewTest,talk:viewTalkList,mail:viewMailList,review:viewReview}[h];setNav(V?h:'home');(V||viewHome)()}}
 {let _t=null;window.__sumW=()=>{clearTimeout(_t);_t=setTimeout(()=>{try{const t=today();const left=S.exam?Math.ceil((new Date(S.exam+'T00:00')-new Date(t+'T00:00'))/864e5):null;const tk=TSL.filter(x=>S.known[x[0]]).length;const i=JR.cur(),p=JR.P[i],nx=JR.P[i+1];const m=(S.tmock||[]).slice(-1)[0]||null;
+ try{const L=JSON.parse(localStorage.getItem('janenglish-log')||'{}');L[t]=JR.pts();const ks=Object.keys(L).sort();while(ks.length>200)delete L[ks.shift()];localStorage.setItem('janenglish-log',JSON.stringify(L))}catch(_){}
  localStorage.setItem('janenglish-sum',JSON.stringify({at:Date.now(),d:t,exam:S.exam||null,left,tslKnown:tk,tslTot:TSL.length,daily:left>0?Math.ceil((TSL.length-tk)/left):null,due:EX.due().length,err:ERR.n(),streak:streak(),days:(S.days||[]).slice(-120),jr:{name:p.en+' – '+p.vn,pts:JR.pts(),next:nx?nx.en:'',nextPts:nx?nx.xp-JR.pts():0},mock:m}))}catch(e){}},500)};window.__sumW()}
 VS.init('en');addEventListener('hashchange',route);route();
 }

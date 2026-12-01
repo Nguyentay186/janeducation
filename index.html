@@ -145,6 +145,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dmini{display:flex;flex-direction:column;gap:3px;font-size:14px;color:var(--muted)}.dmini b{color:var(--ink)}.dst{font-size:13px;color:#b7791f;margin:0}.dcard .row{gap:8px;flex-wrap:wrap}.dcard .btn{min-height:38px;padding:6px 14px;font-size:15px}
 .dbk{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.dbk summary{cursor:pointer}.dbk .row{gap:8px;flex-wrap:wrap}
 @media(max-width:420px){.drow{grid-template-columns:86px 1fr;}.drow span:last-child{grid-column:1/-1}}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin:8px 0 18px}.sres{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;text-decoration:none;color:var(--ink);font-size:15px}.sres span{font-size:13px;color:var(--muted)}.sres:hover{border-color:var(--shu)}
+.sgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:10px 0}.sch{border:1px solid var(--line);border-radius:16px;padding:14px}.sch h3{margin:0 0 10px;font-size:16px}.scol{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end}.sc{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px}.sc b{font-size:13px}.sc span{color:var(--muted)}.sc.cur span{color:var(--shu);font-weight:700}.sb{height:90px;width:100%;max-width:28px;background:var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}.sb i{display:block;width:100%;border-radius:6px 6px 0 0}
 </style>
 <!--PWA--><script>if(location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent")){[["manifest","manifest.webmanifest"],["apple-touch-icon","app-180.png"]].forEach(([r,u])=>{const l=document.createElement("link");l.rel=r;l.href=u;document.head.appendChild(l)});const m=document.createElement("meta");m.name="theme-color";m.content="#0d1f3c";document.head.appendChild(m);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script><!--PWAEND-->
 </head>
@@ -157,11 +159,11 @@ const COURSES=[
 {id:'nihongo',n:'Nihongo',full:'Jan - Nihongo',ic:'あ',d:'Tiếng Nhật JLPT N5–N1: ngữ pháp, từ vựng, Kanji, Kaiwa, Ôn tập thông minh, Sổ tay, Thi thử.',frame:'nihongo.html'},
 {id:'english',n:'English',full:'Jan - English',ic:'EN',d:'TOEIC, tiếng Anh kết cấu thép, Phát âm 23 kỹ năng, Bài hôm nay, Sổ tay.',frame:'english.html'},
 {id:'autocad',n:'AutoCAD',full:'Jan - AutoCAD',ic:'AC',p:'ac',d:'Vẽ 2D, bản vẽ shop, tiêu chuẩn CAD, tự động hóa; Smart Blocks, Markup, Mechanical toolset, 3D.',data:'autocad.js'},
-{id:'revit',n:'Revit',full:'Jan - Revit',ic:'RV',p:'rv',d:'Mô hình BIM kết cấu, bản vẽ, thống kê, phối hợp.',data:'revit.js'},
+{id:'revit',n:'Revit',full:'Jan - Revit',ic:'RV',p:'rv',d:'27 bài BIM kết cấu thép: hệ dầm, giằng, giàn, tab Steel, tự động hóa liên kết, Advance Steel.',data:'revit.js'},
 {id:'civil3d',n:'Civil 3D',full:'Jan - Civil 3D',ic:'C3D',p:'c3',d:'Địa hình, tuyến, trắc dọc, san nền, khối lượng.',data:'civil3d.js'},
 {id:'solidworks',n:'SolidWorks',full:'Jan - SolidWorks',ic:'SW',p:'sw',d:'Chi tiết, lắp ráp, bản vẽ, sheet metal, weldments.',data:'solidworks.js'},
 {id:'excel',n:'Excel',full:'Jan - Excel',ic:'XL',p:'xl',d:'21 bài: nhập liệu, hàm, Table, Pivot, Power Query, Goal Seek, LAMBDA, macro cho bóc tách và báo giá.',data:'excel.js'},
-{id:'acrobat',n:'Acrobat',full:'Jan - Adobe Acrobat',ic:'PDF',p:'pdf',d:'Bản vẽ PDF: ghép, so sánh, đo, ghi chú, ký, bảo mật.',data:'acrobat.js'},
+{id:'acrobat',n:'Acrobat',full:'Jan - Adobe Acrobat',ic:'PDF',p:'pdf',d:'18 bài bản vẽ, hồ sơ PDF: sửa, xuất Excel, đo, so sánh, Bates, redact, layer, nén, tự động hóa.',data:'acrobat.js'},
 {id:'msproject',n:'MS Project',full:'Jan - MS Project',ic:'PJ',p:'pj',d:'19 bài: lập tiến độ, đường găng, tài nguyên, baseline, chi phí, earned value, nhiều dự án.',data:'msproject.js'}
 ];
 window.COURSE={};
@@ -170,9 +172,9 @@ const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const KEY='janedu-v1';let S={les:{}};try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));const L=JSON.parse(localStorage.getItem('janedu-log')||'{}');const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');L[k]=Object.keys(S.les||{}).length+Object.keys(S.bt||{}).length;localStorage.setItem('janedu-log',JSON.stringify(L))}catch(e){}};
 const LV={cb:'Cơ bản',nc:'Nâng cao',cg:'Chuyên gia'};
-$('#nav').innerHTML='<a href="#home">Trang chủ</a>'+COURSES.map(c=>`<a href="#${c.id}">${esc(c.n)}</a>`).join('')+'<a href="#kct">Thuật ngữ KCT</a><a href="#guide" class="help">? Hướng dẫn</a>';
+$('#nav').innerHTML='<a href="#home">Trang chủ</a>'+COURSES.map(c=>`<a href="#${c.id}">${esc(c.n)}</a>`).join('')+'<a href="#kct">Thuật ngữ KCT</a><a href="#timkiem">🔍 Tìm</a><a href="#thongke">Thống kê</a><a href="#guide" class="help">? Hướng dẫn</a>';
 const load=id=>new Promise((res,rej)=>{if(window.COURSE[id])return res(window.COURSE[id]);const c=COURSES.find(x=>x.id===id);if(!c||!c.data)return rej();const tryLoad=urls=>{if(!urls.length)return rej();const s=document.createElement('script');s.src=urls[0];s.onload=()=>window.COURSE[id]?res(window.COURSE[id]):tryLoad(urls.slice(1));s.onerror=()=>{s.remove();tryLoad(urls.slice(1))};document.head.appendChild(s)};tryLoad([c.data,'data/'+c.data])});
 function quiz(box,qs,done){let i=0,ok=0;const res=[];
  const draw=()=>{if(i>=qs.length){box.innerHTML=`<div class="score">${ok}/${qs.length}</div><p class="muted">Đúng ${Math.round(ok*100/qs.length)}%.</p><button class="btn" id="qa">Làm lại</button>`;$('#qa').onclick=()=>{i=0;ok=0;res.length=0;qs=shuffle(qs);draw()};done&&done(ok,qs.length);return}
@@ -214,12 +216,12 @@ function viewGuide(){S.seenGuide=1;save();
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
 function viewFrame(c,sub){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011407${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612011422${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 
 /* ---------- KCT: thuật ngữ kết cấu thép Việt – Anh – Nhật ---------- */
 const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM'};
-const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011407';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612011422';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
 const say=(t,lang)=>{try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split(' / ')[0]);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const rb=(jp,k)=>jp==='—'?'<span class="muted">—</span>':(k&&k!==jp&&/[\u4e00-\u9fff]/.test(jp)?`<ruby>${esc(jp)}<rt>${esc(k)}</rt></ruby>`:esc(jp));
 let kq='',kg='all',kd='vn-en';
@@ -302,6 +304,51 @@ function bind(){const s=$('#dbs');if(!s)return;try{const t=localStorage.getItem(
    s.textContent='Đã khôi phục và gộp: '+done.join(', ')+'. Mở từng khóa một lần để bảng "Hôm nay" cập nhật số liệu.'}catch(err){s.textContent='File không đúng định dạng sao lưu của Jan-education / Jan-nihongo / Jan-English.'}};r.readAsText(f);e.target.value=''}}
 return {html,bind};
 })();
+
+/* ---------- Tìm kiếm chung ---------- */
+let sq='';
+const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v=202612011422';s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
+async function viewSearch(){
+ app.innerHTML=`<section class="hero band"><div class="wrap"><h1>Tìm kiếm chung</h1><p class="lead">Gõ một từ (Việt, Anh, Nhật, kana hoặc tên lệnh) để tìm cùng lúc trong bài học phần mềm, thuật ngữ kết cấu thép, từ vựng tiếng Nhật và tiếng Anh.</p><input id="sq" class="kq" type="search" placeholder="Ví dụ: bu lông, beam system, 溶接, ようせつ, Bates…" value="${esc(sq)}" aria-label="Tìm kiếm" style="margin-top:10px"></div></section><section class="band"><div class="wrap" id="sr"><p class="muted">Đang tải dữ liệu…</p></div></section>`;
+ const inp=$('#sq');inp.focus();
+ let SI=null,KC=null;const cs=COURSES.filter(c=>c.data);
+ await Promise.all([ldSI().then(d=>SI=d).catch(()=>null),ldKCT().then(d=>KC=d).catch(()=>null),...cs.map(c=>load(c.id).catch(()=>null))]);
+ const run=()=>{sq=inp.value;const q=nz(sq.trim());const box=$('#sr');if(!box)return;if(q.length<1){box.innerHTML='<p class="muted">Nhập từ cần tìm.</p>';return}
+  const hit=(...f)=>f.some(x=>nz(x).includes(q));const G=[];
+  const les=[];cs.forEach(c=>{const C=window.COURSE[c.id];if(!C)return;C.lessons.forEach((l,i)=>{if(hit(l.t,l.goal,l.ex,...(l.cmds||[]).map(x=>x.join(' '))))les.push(`<a class="sres" href="#${l.id}"><b>${esc(c.n)} · Bài ${i+1}</b> ${esc(l.t)}<span>${esc(l.goal||'')}</span></a>`)})});
+  G.push(['Bài học phần mềm',les]);
+  if(KC){const t=KC.t.filter(x=>hit(x[1],x[2],x[3],x[4],x[5])).map(x=>`<a class="sres" href="#kct" data-kq="${esc(x[2])}"><b>${esc(x[1])}</b> ${esc(x[2])} · <span lang="ja">${esc(x[3])}${x[4]&&x[4]!==x[3]&&x[4]!=='—'?'（'+esc(x[4])+'）':''}</span><span>${esc(x[5]||'')}</span></a>`);G.push(['Thuật ngữ kết cấu thép',t])}
+  if(SI){const j=SI.j.filter(x=>hit(x[0],x[1],x[2])).map(x=>`<a class="sres" href="#nihongo/${esc(x[3])}"><b lang="ja">${esc(x[0])}</b>${x[1]?' <span lang="ja">'+esc(x[1])+'</span>':''} — ${esc(x[2])}<span>${esc(x[4])}</span></a>`);G.push(['Từ vựng tiếng Nhật',j]);
+   const e=SI.e.filter(x=>hit(x[0],x[2])).map(x=>`<a class="sres" href="#english/${esc(x[3])}"><b>${esc(x[0])}</b> /${esc(x[1])}/ — ${esc(x[2])}<span>${esc(x[4])}</span></a>`);G.push(['Từ vựng tiếng Anh',e])}
+  const tot=G.reduce((s,g)=>s+g[1].length,0);
+  box.innerHTML=`<p class="muted">${tot} kết quả cho “${esc(sq.trim())}”.</p>`+G.filter(g=>g[1].length).map(([n,a])=>`<h3>${n} <span class="muted" style="font-weight:400">(${a.length})</span></h3><div class="sgrid">${a.slice(0,30).join('')}</div>${a.length>30?`<p class="muted" style="font-size:13px">Hiện 30/${a.length} — gõ cụ thể hơn để thu hẹp.</p>`:''}`).join('');
+  box.querySelectorAll('[data-kq]').forEach(a=>a.onclick=()=>{kq=a.dataset.kq;kg='all'})};
+ let tm=null;inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,200)};run()}
+/* ---------- Thống kê tuần ---------- */
+function viewStats(){const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const J=rd('kotonoha-sum'),N=rd('janenglish-sum');const dJ=new Set(J&&J.days||[]),dN=new Set(N&&N.days||[]);
+ const LJ=rd('kotonoha-log')||{},LN=rd('janenglish-log')||{},LE=rd('janedu-log')||{};
+ const at=(L,d)=>{let v=null;for(const k of Object.keys(L).sort()){if(k<=d)v=L[k];else break}return v};
+ const delta=(L,s,e)=>{const end=at(L,e);if(end==null)return null;let base=at(L,iso(new Date(new Date(s+'T00:00')-864e5)));if(base==null){const ks=Object.keys(L).sort().filter(k=>k>=s&&k<=e);if(!ks.length)return null;base=L[ks[0]]}return Math.max(0,end-base)};
+ const now=new Date();const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));const W=[];
+ for(let w=7;w>=0;w--){const s=new Date(mon);s.setDate(mon.getDate()-7*w);const e=new Date(s);e.setDate(s.getDate()+6);const S0=iso(s),E0=iso(e);let a=0,b=0,u=0;for(let i=0;i<7;i++){const x=new Date(s);x.setDate(s.getDate()+i);const k=iso(x);const p=dJ.has(k),q=dN.has(k);if(p)a++;if(q)b++;if(p||q)u++}
+  W.push({lb:s.getDate()+'/'+(s.getMonth()+1),cur:w===0,u,a,b,xj:delta(LJ,S0,E0),xe:delta(LN,S0,E0),xs:delta(LE,S0,E0)})}
+ const mx=k=>Math.max(1,...W.map(w=>w[k]||0));const bar=(v,m,c)=>`<div class="sb"><i style="height:${v==null?0:Math.round(v*100/m)}%;background:${c}"></i></div>`;
+ const chart=(k,name,c,unit)=>`<div class="sch"><h3>${name}</h3><div class="scol">${W.map(w=>`<div class="sc${w.cur?' cur':''}"><b>${w[k]==null?'–':w[k]}</b>${bar(w[k],mx(k),c)}<span>${w.lb}</span></div>`).join('')}</div><p class="muted" style="font-size:12px;margin:4px 0 0">${unit}</p></div>`;
+ const K=rd('kotonoha-v1')||{},E=rd('janenglish-v1')||{};const n1=(K.n1f||[]).slice(-6).reverse(),tm=(E.tmock||[]).slice(-6).reverse();
+ app.innerHTML=`<section class="hero band"><div class="wrap"><h1>Thống kê 8 tuần</h1><p class="lead">Tuần tính từ thứ Hai. Số liệu lấy từ Nihongo, English và các khóa phần mềm trên thiết bị này.</p></div></section>
+ <section class="band"><div class="wrap"><div class="sgrid2">
+ ${chart('u','Số ngày có học (Nihongo hoặc English)','var(--shu)','ngày / 7')}
+ ${chart('xj','XP Nihongo tăng thêm','#2e8b57','XP')}
+ ${chart('xe','Điểm hành trình English tăng thêm','#2f6fb5','điểm = 5×từ + 20×bài ngữ pháp + 10×ngày')}
+ ${chart('xs','Bài học + bài tập phần mềm hoàn thành','#b7791f','bài')}
+ </div>
+ <p class="muted" style="font-size:13px">XP, điểm và số bài theo tuần được ghi từ ngày cài bản cập nhật này (01/12/2026) mỗi khi anh học; tuần chưa có dữ liệu hiển thị “–”. Số ngày học lấy từ lịch sử có sẵn của Nihongo và English.</p>
+ <div class="sgrid2"><div class="sch"><h3>Thi thử JLPT N1 gần đây</h3>${n1.length?`<table class="gtab"><tr><th>Ngày</th><th>言語知識</th><th>読解</th><th>聴解</th><th>Tổng</th></tr>${n1.map(r=>`<tr><td>${r.d}</td><td>${r.G}</td><td>${r.R}</td><td>${r.L}</td><td><b>${r.t}</b>/180 ${r.pass?'✓':''}</td></tr>`).join('')}</table>`:'<p class="muted">Chưa làm đề N1 đầy đủ.</p>'}</div>
+ <div class="sch"><h3>Thi thử TOEIC gần đây</h3>${tm.length?`<table class="gtab"><tr><th>Ngày</th><th>Loại</th><th>Nghe</th><th>Đọc</th></tr>${tm.map(r=>`<tr><td>${r.d}</td><td>${{F:'Đầy đủ',L:'Nghe',R:'Đọc'}[r.m]||''}</td><td>${r.L==null?'–':r.L+'/100'}</td><td>${r.R==null?'–':r.R+'/100'}</td></tr>`).join('')}</table>`:'<p class="muted">Chưa làm đề TOEIC.</p>'}</div></div>
+ </div></section>`}
 let lvTab={};
 async function viewCourse(id){const C=await load(id);const lt=lvTab[id]||'cb';
  const done=C.lessons.filter(l=>S.les[l.id]).length;
@@ -372,6 +419,8 @@ async function route(){const h=(location.hash||'#home').slice(1);window.scrollTo
  try{let m;
  if(h==='home'||!h){setNav('home');viewHome();return}
  if(h==='guide'){setNav('guide');viewGuide();return}
+ if(h==='timkiem'){setNav('timkiem');return viewSearch()}
+ if(h==='thongke'){setNav('thongke');return viewStats()}
  if(h==='kct'||h.startsWith('kct-')){setNav('kct');return viewKCT(h.slice(4)||'td')}
  const c=COURSES.find(x=>x.id===h);
  {const fm=h.match(/^(nihongo|english)\/([a-z0-9-]+)$/);if(fm){setNav(fm[1]);return viewFrame(COURSES.find(x=>x.id===fm[1]),fm[2])}}

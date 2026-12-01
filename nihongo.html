@@ -3063,6 +3063,7 @@ function route(){
   window.scrollTo(0,0);
 }
 {let _t=null;window.__sumW=()=>{clearTimeout(_t);_t=setTimeout(()=>{try{const st=MT.stat();const i=JR.cur(),p=JR.P[i],nx=JR.P[i+1];const n1=(S.n1f||[]).slice(-1)[0]||null;
+ try{const L=JSON.parse(localStorage.getItem('kotonoha-log')||'{}');L[today()]=S.xp||0;const ks=Object.keys(L).sort();while(ks.length>200)delete L[ks.shift()];localStorage.setItem('kotonoha-log',JSON.stringify(L))}catch(_){}
  localStorage.setItem('kotonoha-sum',JSON.stringify({at:Date.now(),d:today(),xp:S.xp||0,stage:p.vn+' '+p.jp,next:nx?nx.vn:'',nextXp:nx?nx.xp-(S.xp||0):0,due:JX.due().length,streak:streak(),days:(S.days||[]).slice(-120),lv:st.lv,date:S.goal.date,left:st.left,rows:st.rows.map(r=>({n:r.name,done:r.done,tot:r.tot,today:r.today,target:r.target,u:r.unit})),n1}))}catch(e){}},500)};window.__sumW()}
 VS.init('ja');window.addEventListener('hashchange',route);
 route();

@@ -2,6 +2,27 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 01/12/2026 (lần 9) – Đợt 6: Revit + Acrobat chuyên sâu, Tìm kiếm chung, Thống kê tuần ==
+- Revit: 20 → 27 bài (thêm 7 bài kết cấu thép, nguồn Autodesk Revit 2027 Help):
+  Beam System (xà gồ/dầm phụ) · Giằng & Beam/Column Joins · Giàn (Truss) ·
+  Tab Steel: bản mã, bu lông, neo, hàn, đinh chống cắt · Cắt khoét: Shorten,
+  Cope, Corner Cut, Contour Cut · Connection Automation (Dynamo Player) ·
+  Chuyển sang Advance Steel (.smlx, đồng bộ).
+- Acrobat: 10 → 18 bài (nguồn helpx.adobe.com): Sửa chữ & hình · Xuất Word/
+  Excel · Bookmark · Số trang, Bates, watermark · Redact xóa thông tin mật ·
+  Layer bản vẽ CAD · Giảm dung lượng (PDF Optimizer) · Guided actions.
+  Mỗi bài mới đủ: bảng lệnh, các bước, lưu ý, ví dụ mẫu, 3 bài tập có
+  hướng dẫn, 4 câu kiểm tra, link tài liệu gốc.
+- Mục "🔍 Tìm" (#timkiem): một ô tìm cùng lúc trong bài học phần mềm,
+  169 thuật ngữ KCT, 8.117 từ tiếng Nhật N5–N1, 1.659 từ tiếng Anh; bấm kết
+  quả mở thẳng bộ từ/bài học. Tìm được cả khi gõ tiếng Việt không dấu.
+- Mục "Thống kê" (#thongke): 8 tuần gần nhất — số ngày học, XP Nihongo,
+  điểm hành trình English, bài + bài tập phần mềm tăng thêm; lịch sử thi thử
+  N1 và TOEIC. XP/điểm/bài theo tuần bắt đầu ghi từ bản này.
+- Civil 3D, SolidWorks giữ nguyên 15 bài (chưa mở rộng đợt này).
+File thay đổi: index.html, revit.js, acrobat.js, si.js (file mới),
+nihongo.html, english.html, sw.js
+
 == 01/12/2026 (lần 8) – Đợt 5: Bảng "Hôm nay học gì" + Sao lưu chung ==
 - Trang chủ Jan-education có bảng "Hôm nay học gì":
   + Thẻ Nihongo: đếm ngược JLPT, chỉ tiêu hôm nay (từ vựng, Hán tự, ngữ pháp),
