@@ -2,6 +2,15 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 22) – Nihongo/Kanji: từ ví dụ có nghĩa tiếng Việt ==
+- Mỗi từ ví dụ trong trang Kanji giờ hiện thêm nghĩa tiếng Việt dưới âm Hán
+  Việt (vd 次第 – THỨ ĐỆ – tùy thuộc; ngay khi; 落第 – LẠC ĐỆ – thi trượt).
+- Nghĩa lấy từ danh sách từ vựng JLPT có sẵn trong app (2.503/2.564 từ khớp);
+  51 từ còn lại Jan bổ sung nghĩa thủ công.
+- Sửa dữ liệu ví dụ sai: 愛憎 đọc あいぞう (trước ghi あいにく), 旧事 đọc
+  きゅうじ (trước ghi くじ); bỏ 2 ví dụ không phải từ thật (伊井, 藍褸).
+- SW jed-v32. File đổi: nihongo.html, sw.js, CAP-NHAT.txt
+
 == 02/12/2026 (lần 21) – English: sửa nút "← Quay lại" không bấm được ==
 - Lỗi: ở chế độ học thẻ (vd TOEIC 5), nút "← Quay lại" trỏ về đúng địa chỉ
   trang đang mở nên trình duyệt không chuyển trang.
