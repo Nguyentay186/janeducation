@@ -2,6 +2,20 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 16) – Revit & Civil 3D: mục "Công trình dự án" ==
+- Revit (#revit): 3 công trình thực tế (Bệnh viện Itami, SVĐ Trống Đồng, cầu đi
+  bộ qua sông Sài Gòn) nhìn theo góc BIM – Level/Grid/Workset, Truss + Array
+  Radial + Material Takeoff, Dynamo → IFC → Advance Steel (.smlx); kèm 4 loại
+  công trình thường gặp: khung cổng, nhà thép nhiều tầng sàn deck, giàn vòm,
+  liên kết dầm – cột/chân cột.
+- Civil 3D (#civil3d): cầu đi bộ (tuyến + trắc dọc qua khung tĩnh không
+  80×10 m), SVĐ Trống Đồng (khu sân ~73,3 ha, trục đường 120 m: san nền,
+  corridor, đào đắp), Bệnh viện Itami (khu đất ~30.000 m², bãi xe: san nền +
+  Pipe Network); kèm 2 loại thường gặp: bề mặt TIN, Assembly mặt cắt ngang.
+- Mỗi mục: sơ đồ tự vẽ, bài tập gợi ý, lệnh chính, link bài học, nguồn số liệu.
+- Sửa nhỏ: nét vẽ sơ đồ không còn bị tô đen nền.
+File thay đổi: index.html, revit.js, civil3d.js, sw.js
+
 == 02/12/2026 (lần 15) – AutoCAD: thêm 3 "Công trình thực tế" ==
 - Trang #autocad, mục Công trình dự án, thêm nhóm "Công trình thực tế":
   1) Bệnh viện Itami (Hyogo, Nhật): 3 khối cách chấn – Tây 8F+B1 (cột BTCT,
