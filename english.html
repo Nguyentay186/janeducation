@@ -1019,7 +1019,7 @@ function vocabQuiz(d,mode){const pool=d.w;const qs=shuffle(pool).slice(0,10).map
 function deckAfter(d){const L=d.g?TPD.filter(x=>x.g===d.g):TSLD;const k=L.indexOf(d);return k>=0?L[k+1]:null}
 function goDeck(nx,mode){window._autoQ=mode;location.hash='#'+nx.id}
 function viewCards(title,list,back){let i=0,flip=false;list=shuffle(list);const cdk=[...TSLD,...TPD].find(x=>'#'+x.id===back),cnx=cdk?deckAfter(cdk):null;
- const draw=()=>{if(!list.length){app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← Quay lại</a><h2>${esc(title)}</h2><p class="muted">Không còn thẻ nào.</p></div></section>`;return}
+ const draw=()=>{if(!list.length){app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← Quay lại</a><h2>${esc(title)}</h2><p class="muted">Bạn đã nhớ hết các từ trong lượt này 🎉</p><div class="row"><a class="btn" href="${back}">Quay lại bộ từ</a>${cnx?`<button class="btn ghost" id="cnx">${esc(cnx.t)} →</button>`:''}</div></div></section>`;if(cnx)$('#cnx').onclick=()=>goDeck(cnx,'cards');return}
   if(i>=list.length){const n=list.filter(w=>S.known[w.w]).length;app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← Quay lại</a><h2>Xong lượt này</h2><p>${n}/${list.length} từ đã nhớ.</p><div class="row"><button class="btn" id="again">Học lại từ chưa nhớ</button><a class="btn ghost" href="${back}">Quay lại</a>${cnx?`<button class="btn ghost" id="cnx">${esc(cnx.t)} →</button>`:''}</div></div></section>`;$('#again').onclick=()=>{list=list.filter(w=>!S.known[w.w]);i=0;flip=false;draw()};if(cnx)$('#cnx').onclick=()=>goDeck(cnx,'cards');return}
   const w=list[i];
   app.innerHTML=`<section class="band"><div class="wrap cardbox"><a class="back" href="${back}">← ${esc(title)}</a><div class="row" style="justify-content:space-between;margin:6px 0 10px"><span class="muted">${i+1}/${list.length}</span><span class="muted" style="font-size:14px">Bấm thẻ để lật</span></div>
@@ -1514,7 +1514,7 @@ function route0(){stopV();const h=(location.hash||'#home').slice(1);window.scrol
 {let _t=null;window.__sumW=()=>{clearTimeout(_t);_t=setTimeout(()=>{try{const t=today();const left=S.exam?Math.ceil((new Date(S.exam+'T00:00')-new Date(t+'T00:00'))/864e5):null;const tk=TSL.filter(x=>S.known[x[0]]).length;const i=JR.cur(),p=JR.P[i],nx=JR.P[i+1];const m=(S.tmock||[]).slice(-1)[0]||null;
  try{const L=JSON.parse(localStorage.getItem('janenglish-log')||'{}');L[t]=JR.pts();const ks=Object.keys(L).sort();while(ks.length>200)delete L[ks.shift()];localStorage.setItem('janenglish-log',JSON.stringify(L))}catch(_){}
  localStorage.setItem('janenglish-sum',JSON.stringify({at:Date.now(),d:t,exam:S.exam||null,left,tslKnown:tk,tslTot:TSL.length,daily:left>0?Math.ceil((TSL.length-tk)/left):null,due:EX.due().length,err:ERR.n(),streak:streak(),days:(S.days||[]).slice(-120),jr:{name:p.en+' – '+p.vn,pts:JR.pts(),next:nx?nx.en:'',nextPts:nx?nx.xp-JR.pts():0},mock:m}))}catch(e){}},500)};window.__sumW()}
-VS.init('en');addEventListener('hashchange',route);route();
+VS.init('en');addEventListener('hashchange',route);document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;if(a.getAttribute('href')===(location.hash||'#home')){e.preventDefault();try{stopV()}catch(x){}route();scrollTo(0,0)}});route();
 }
 </script>
 </body>
