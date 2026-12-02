@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 19) – Sửa lỗi Ôn tập (Nihongo) không hiện furigana ==
+- Lỗi: thẻ Ôn tập lật ra vẫn không có chữ hiragana trên kanji với các câu/cụm
+  lưu từ Kaiwa (vd その旨を記載いたします) vì mục đó không có sẵn cách đọc.
+- Sửa: mặt sau thẻ tự gắn furigana lên kanji (旨→むね, 記載→きさい). Nút
+  振り仮名 bật/tắt vẫn điều khiển. Mặt trước giữ không furigana để tự kiểm tra.
+- SW jed-v29. File đổi: nihongo.html, sw.js, CAP-NHAT.txt
+
 == 02/12/2026 (lần 18) – Thuật ngữ KCT: 9.999 từ ==
 - Tăng từ 5.140 lên đúng 9.999 thuật ngữ. 4.859 từ mới lấy từ danh sách từ
   thông dụng của JMdict (cột Nhật – kana – nghĩa Anh; giấy phép CC BY-SA 4.0,
