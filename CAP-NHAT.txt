@@ -2,6 +2,31 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 15) – AutoCAD: thêm 3 "Công trình thực tế" ==
+- Trang #autocad, mục Công trình dự án, thêm nhóm "Công trình thực tế":
+  1) Bệnh viện Itami (Hyogo, Nhật): 3 khối cách chấn – Tây 8F+B1 (cột BTCT,
+     dầm thép), liên kết 3F (thép), Đông 4F (thép); ~56.800 m², 602 giường.
+     Nguồn: tờ giới thiệu của Bệnh viện thành phố Itami (hosp.itami.hyogo.jp).
+  2) Sân vận động VinFast – Trống Đồng (Hà Nội): 135.000 chỗ, Ø ~315 m, thép
+     ~73.000 t (mái ~40.000 t), siêu trụ ~80 m. Nguồn: Đại biểu Nhân dân,
+     CafeF, Tiền Phong (10–11/2026).
+  3) Cầu đi bộ qua sông Sài Gòn (Nutifood tài trợ): dài ~720 m, rộng 6–11 m,
+     tĩnh không 80×10 m, vòm thép không gian lá dừa nước; Đại Dũng sản xuất,
+     lắp vòm nhịp chính, hợp long 10/2026. Nguồn: KTSG, Nhà Đầu tư, CafeF.
+- Mỗi mục: sơ đồ Jan tự vẽ (không dùng ảnh báo chí), mô tả, bài tập gợi ý
+  vẽ lại trong AutoCAD, lệnh chính, link bài học, danh sách nguồn số liệu.
+File thay đổi: index.html, autocad.js, sw.js
+
+== 02/12/2026 (lần 14) – AutoCAD: mục "Công trình dự án" trên trang khóa học ==
+- Trang chủ khóa AutoCAD (#autocad) thêm 8 hình công trình kết cấu thép, vẽ kiểu
+  bản vẽ CAD (nền xanh, nét đường, kích thước, trục): mái vòm sân vận động, khán
+  đài & mái công xôn, hệ thống xử lý khí thải nóng, ống khói thép, xưởng khung
+  cổng, dầm hộp cầu thép, bin – phễu chứa, giá đỡ pin mặt trời.
+- Mỗi hình kèm mô tả cách dựng trong AutoCAD, lệnh chính và link tới bài học
+  liên quan. Hình là sơ đồ minh họa Jan tự vẽ (SVG), không theo tỉ lệ, không dùng
+  ảnh hay số liệu của dự án thật.
+File thay đổi: index.html, autocad.js, sw.js
+
 == 02/12/2026 (lần 13) – Hai giọng đọc cho hội thoại (Nihongo + English) ==
 - Bảng "Giọng" (nút loa trên thanh đầu trang) nay có 2 ô chọn:
   Giọng 1 – giọng chính; Giọng 2 – người thứ hai trong hội thoại.
