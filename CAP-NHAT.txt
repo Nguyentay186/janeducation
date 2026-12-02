@@ -2,6 +2,29 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 18) – Thuật ngữ KCT: 9.999 từ ==
+- Tăng từ 5.140 lên đúng 9.999 thuật ngữ. 4.859 từ mới lấy từ danh sách từ
+  thông dụng của JMdict (cột Nhật – kana – nghĩa Anh; giấy phép CC BY-SA 4.0,
+  đã ghi nguồn trên trang). Nghĩa tiếng Việt do Jan biên soạn từng từ; bỏ các
+  từ ngoài công việc (cảm xúc, món ăn, chính trị, quân sự, tôn giáo…).
+- 4.607 từ vào nhóm mới "Từ vựng công việc chung" (email, hồ sơ, họp, hiện
+  trường). 252 từ có nghĩa ngành rõ ràng xếp thẳng vào nhóm chuyên môn
+  (an toàn 40, vật liệu 28, xây dựng 23, bản vẽ 23, kiểm tra 20, hồ sơ 18…).
+- Nhóm chuyên môn cũ giữ nguyên; từ chung xếp cuối danh sách "Tất cả".
+- kct.js tăng lên ~0,98 MB (tải 1 lần, sau đó app chạy offline). SW jed-v28.
+- File đổi: index.html, kct.js, sw.js, CAP-NHAT.txt
+
+== 02/12/2026 (lần 17) – Thuật ngữ KCT: bộ từ theo công trình ==
+- Trang #kct thêm hàng nút "Theo công trình": Bệnh viện Itami (33 từ), SVĐ
+  Trống Đồng (33 từ), Cầu đi bộ qua sông Sài Gòn (29 từ). Bấm vào hiện sơ đồ
+  công trình + mô tả + đúng bộ từ đó; tab Luyện thẻ cũng luyện riêng bộ từ này.
+- Thêm 28 thuật ngữ ngành còn thiếu (nghĩa Việt – Anh – Nhật do Jan biên soạn):
+  免震層, 積層ゴム支承, 免震装置, 免震構造, 鉄骨梁, RC柱, 合成スラブ, 建入れ直し,
+  仮ボルト, 製品検査, 施工図, 大スパン, 斜材, 地組, 大ブロック工法, キャンバー,
+  アーチリブ, 支承, 送り出し工法, 一括架設, 台船, 閉合, 航路限界, 場所打ち杭,
+  風洞実験, 床版, 伸縮装置, 杭. Tổng: 5.140 thuật ngữ.
+File thay đổi: index.html, kct.js, sw.js
+
 == 02/12/2026 (lần 16) – Revit & Civil 3D: mục "Công trình dự án" ==
 - Revit (#revit): 3 công trình thực tế (Bệnh viện Itami, SVĐ Trống Đồng, cầu đi
   bộ qua sông Sài Gòn) nhìn theo góc BIM – Level/Grid/Workset, Truss + Array
