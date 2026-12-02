@@ -2,6 +2,25 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 23) – Thuật ngữ KCT: Mẫu email tăng từ 6 lên 30 ==
+- Thêm 24 mẫu email Anh – Nhật, chia 7 giai đoạn dự án, có nút lọc:
+  Đấu thầu – báo giá (4): xác nhận dự thầu, gửi báo giá, điều kiện/loại trừ,
+    xin gia hạn nộp thầu.
+  Bản vẽ – kỹ thuật (6): RFI, đệ trình shop drawing, mời họp kick-off, biên
+    bản họp, gửi lại bản vẽ theo góp ý, đề xuất vật liệu thay thế.
+  Vật tư (2): gửi mill certificate, báo chậm vật tư + phương án.
+  Chế tạo – QC (7): WPS/PQR + chứng chỉ thợ hàn, ITP, báo cáo NDT/kích thước,
+    báo cáo sơn + mẫu màu, NCR, mời chứng kiến lắp thử, báo cáo tiến độ.
+  Đóng gói – giao hàng (4): packing list, báo giao hàng, báo giao chậm,
+    bộ chứng từ xuất khẩu.
+  Lắp dựng – hiện trường (3): biện pháp lắp dựng, phản hồi hàng hư hỏng,
+    đề nghị nghiệm thu.
+  Hợp đồng – thanh toán – hoàn công (4): phát sinh (VO), đề nghị thanh toán,
+    nhắc thanh toán quá hạn, hồ sơ hoàn công và bàn giao.
+- Mỗi mẫu có bản tiếng Anh, bản tiếng Nhật kính ngữ và 3 cụm câu cần nhớ.
+  Số liệu trong mẫu là ví dụ minh họa, thay bằng số liệu thật của dự án.
+- SW jed-v33. File đổi: index.html, kct.js, sw.js, CAP-NHAT.txt
+
 == 02/12/2026 (lần 22) – Nihongo/Kanji: từ ví dụ có nghĩa tiếng Việt ==
 - Mỗi từ ví dụ trong trang Kanji giờ hiện thêm nghĩa tiếng Việt dưới âm Hán
   Việt (vd 次第 – THỨ ĐỆ – tùy thuộc; ngay khi; 落第 – LẠC ĐỆ – thi trượt).
