@@ -844,9 +844,11 @@ return {set,bar,lnav};
 /* VS: chỉnh tốc độ & giọng đọc */
 const VS=(()=>{
 let LANG='ja';
-const fix=()=>{if(!S.tts||typeof S.tts!=='object')S.tts={};if(typeof S.tts.rate!=='number')S.tts.rate=(typeof S.rate==='number'?S.rate:0.9);if(typeof S.tts.pitch!=='number')S.tts.pitch=1;if(typeof S.tts.voice!=='string')S.tts.voice=''};
+const fix=()=>{if(!S.tts||typeof S.tts!=='object')S.tts={};if(typeof S.tts.rate!=='number')S.tts.rate=(typeof S.rate==='number'?S.rate:0.9);if(typeof S.tts.pitch!=='number')S.tts.pitch=1;if(typeof S.tts.voice!=='string')S.tts.voice='';if(typeof S.tts.voice2!=='string')S.tts.voice2=''};
 const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(LANG))}catch(e){return[]}};
 const voice=()=>{fix();if(!S.tts.voice)return null;return voices().find(v=>v.voiceURI===S.tts.voice||v.name===S.tts.voice)||null};
+const voice2=()=>{fix();if(!S.tts.voice2)return null;return voices().find(v=>v.voiceURI===S.tts.voice2||v.name===S.tts.voice2)||null};
+const apply2=u=>{fix();u.rate=S.tts.rate;const v=voice2()||voice();if(v){u.voice=v;u.lang=v.lang}return u};
 const rate=()=>{fix();return S.tts.rate};
 const pitch=()=>{fix();return S.tts.pitch};
 const apply=u=>{fix();u.rate=S.tts.rate;const v=voice();if(v){u.voice=v;u.lang=v.lang}return u};
@@ -858,8 +860,11 @@ function panel(){fix();let p=document.getElementById('vsp');if(p){p.remove();ret
  <label class="vsl">Tốc độ: <b id="vsr">${S.tts.rate.toFixed(2)}×</b></label>
  <input type="range" id="vsrate" min="0.5" max="1.5" step="0.05" value="${S.tts.rate}" aria-label="Tốc độ đọc">
  <div class="vspre">${PRE.map(([v,n])=>`<button data-r="${v}" class="${Math.abs(S.tts.rate-v)<.01?'on':''}">${n}</button>`).join('')}</div>
- <label class="vsl" for="vsv">Giọng (${vs.length} giọng ${LANG==='ja'?'tiếng Nhật':'tiếng Anh'} trên máy này)</label>
+ <label class="vsl" for="vsv">Giọng 1 – giọng chính (${vs.length} giọng ${LANG==='ja'?'tiếng Nhật':'tiếng Anh'} trên máy này)</label>
  <select id="vsv"><option value="">Tự động (mặc định)</option>${vs.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${(S.tts.voice===v.voiceURI||S.tts.voice===v.name)?' selected':''}>${v.name.replace(/</g,'&lt;')} · ${v.lang}${v.localService?'':' (mạng)'}</option>`).join('')}</select>
+ <label class="vsl" for="vsv2">Giọng 2 – người thứ hai trong hội thoại</label>
+ <select id="vsv2"><option value="">Giống giọng 1</option>${vs.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}"${(S.tts.voice2===v.voiceURI||S.tts.voice2===v.name)?' selected':''}>${v.name.replace(/</g,'&lt;')} · ${v.lang}${v.localService?'':' (mạng)'}</option>`).join('')}</select>
+ <div style="display:flex;gap:6px;margin-top:6px"><button class="btn ghost" id="vst1" style="flex:1">▶ Giọng 1</button><button class="btn ghost" id="vst2" style="flex:1">▶ Giọng 2</button></div>
  <label class="vsl">Cao độ: <b id="vsq">${S.tts.pitch.toFixed(1)}</b></label>
  <input type="range" id="vspitch" min="0.6" max="1.4" step="0.1" value="${S.tts.pitch}" aria-label="Cao độ giọng">
  <button class="btn" id="vst" style="width:100%;margin-top:10px">▶ Nghe thử</button>
@@ -868,7 +873,10 @@ function panel(){fix();let p=document.getElementById('vsp');if(p){p.remove();ret
  const rr=p.querySelector('#vsrate');const setR=v=>{S.tts.rate=Math.round(v*100)/100;S.rate=S.tts.rate;rr.value=S.tts.rate;p.querySelector('#vsr').textContent=S.tts.rate.toFixed(2)+'×';p.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.r-S.tts.rate)<.01));save()};
  rr.oninput=()=>setR(+rr.value);p.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setR(+b.dataset.r));
  const pp=p.querySelector('#vspitch');pp.oninput=()=>{S.tts.pitch=+pp.value;p.querySelector('#vsq').textContent=S.tts.pitch.toFixed(1);save()};
- p.querySelector('#vsv').onchange=e=>{S.tts.voice=e.target.value;save()};
+ p.querySelector('#vsv').onchange=e=>{S.tts.voice=e.target.value;save()};p.querySelector('#vsv2').onchange=e=>{S.tts.voice2=e.target.value;save()};
+ const tst=(f,txt)=>{try{speechSynthesis.cancel();const u=f(new SpeechSynthesisUtterance(txt));if(!u.voice)u.lang=LANG==='ja'?'ja-JP':'en-US';u.pitch=S.tts.pitch;speechSynthesis.speak(u)}catch(e){toast('Trình duyệt chưa hỗ trợ phát âm')}};
+ p.querySelector('#vst1').onclick=()=>tst(apply,LANG==='ja'?'こんにちは。設計担当の田中です。':'Hi, this is the project engineer speaking.');
+ p.querySelector('#vst2').onclick=()=>tst(apply2,LANG==='ja'?'はい、図面を確認しました。':'Thanks, I have checked the drawings.');
  p.querySelector('#vst').onclick=()=>{try{speechSynthesis.cancel();const u=apply(new SpeechSynthesisUtterance(sample));if(!voice())u.lang=LANG==='ja'?'ja-JP':'en-US';u.pitch=S.tts.pitch;speechSynthesis.speak(u)}catch(e){toast('Trình duyệt chưa hỗ trợ phát âm')}};
  p.querySelector('.vsx').onclick=()=>p.remove()}
 function init(lang){LANG=lang;fix();const hd=document.querySelector('header .hd');if(!hd||document.getElementById('vsb'))return;
@@ -876,10 +884,10 @@ function init(lang){LANG=lang;fix();const hd=document.querySelector('header .hd'
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span>'+'Giọng'+'</span>';
  b.onclick=panel;hd.appendChild(b);
  try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{const o=document.getElementById('vsp');if(o){o.remove();panel()}})}catch(e){}}
-return {init,apply,rate,pitch,voice,panel};
+return {init,apply,apply2,rate,pitch,voice,voice2,panel};
 })();
 
-const speak=(t,acc,alt,onend)=>{if(!('speechSynthesis'in window)){toast('Trình duyệt không hỗ trợ đọc');onend&&onend();return}const u=new SpeechSynthesisUtterance(t);const cv=VS.voice();const v=(cv&&!alt)?cv:pickV(acc||'US',alt);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=VS.rate();u.pitch=VS.pitch();if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)};
+const speak=(t,acc,alt,onend)=>{if(!('speechSynthesis'in window)){toast('Trình duyệt không hỗ trợ đọc');onend&&onend();return}const u=new SpeechSynthesisUtterance(t);const cv=VS.voice(),c2=VS.voice2();const v=(alt&&c2)?c2:(cv&&!alt)?cv:pickV(acc||'US',alt);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=VS.rate();u.pitch=VS.pitch();if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)};
 const stopV=()=>{try{speechSynthesis.cancel()}catch(e){}};
 const playSeq=(items,onLine,done)=>{stopV();let i=0;let alive=true;const next=()=>{if(!alive)return;if(i>=items.length){onLine&&onLine(-1);done&&done();return}const it=items[i];onLine&&onLine(i);i++;speak(it.t,it.acc,it.alt,()=>setTimeout(next,it.gap||350))};next();return()=>{alive=false;stopV();onLine&&onLine(-1)}};
 const rateCtl=()=>`<label>Tốc độ đọc <select id="rate">${[[0.75,'Chậm'],[0.95,'Vừa'],[1.1,'Nhanh']].map(([v,n])=>`<option value="${v}"${Math.abs(S.rate-v)<.01?' selected':''}>${n}</option>`).join('')}</select></label>`;

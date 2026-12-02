@@ -2,6 +2,17 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 13) – Hai giọng đọc cho hội thoại (Nihongo + English) ==
+- Bảng "Giọng" (nút loa trên thanh đầu trang) nay có 2 ô chọn:
+  Giọng 1 – giọng chính; Giọng 2 – người thứ hai trong hội thoại.
+  Có nút nghe thử riêng ▶ Giọng 1 / ▶ Giọng 2. Lựa chọn được lưu trên máy.
+- Nihongo: hội thoại công việc đọc người A bằng giọng 1, người B bằng giọng 2;
+  đề thi thử N1 phần Nghe: giọng nữ (F) dùng giọng 1, giọng nam (M) dùng giọng 2.
+  Nếu để "Giống giọng 1" thì app vẫn đổi cao độ như cũ để phân biệt hai người.
+- English: các đoạn hội thoại/nghe có 2 người dùng giọng 2 cho người thứ hai.
+- Danh sách giọng lấy từ máy/trình duyệt (Edge, Chrome có giọng Natural/Online).
+File thay đổi: nihongo.html, english.html, sw.js
+
 == 01/12/2026 (lần 12) – Thuật ngữ KCT: 2.511 → 5.112 từ, thêm 3 nhóm ==
 - Quét thêm JMdict với bộ từ khóa mới, lọc tay khoảng 6.000 mục ứng viên,
   giữ 2.601 mục mới; không trùng từ Nhật với các từ đã có. Nghĩa tiếng Việt
