@@ -2,6 +2,15 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 02/12/2026 (lần 20) – Nihongo: kanji hiển thị phông Mincho (明朝) ==
+- Kanji/từ hiển thị to (thẻ từ vựng, N1, Ôn tập, trang Kanji, ô kanji, câu
+  hỏi kanji) đổi từ phông tròn Zen Maru Gothic sang Noto Serif JP (Mincho),
+  nét chặn – móc – hất đúng dạng chữ in như đề JLPT. Không có mạng thì dùng
+  Yu Mincho / MS Mincho sẵn trong Windows.
+- Dữ liệu chữ giữ nguyên (vd 呆気ない – あっけない đúng theo JMdict).
+- Phần câu ví dụ, kana và giao diện giữ phông cũ.
+- SW jed-v30. File đổi: nihongo.html, sw.js, CAP-NHAT.txt
+
 == 02/12/2026 (lần 19) – Sửa lỗi Ôn tập (Nihongo) không hiện furigana ==
 - Lỗi: thẻ Ôn tập lật ra vẫn không có chữ hiragana trên kanji với các câu/cụm
   lưu từ Kaiwa (vd その旨を記載いたします) vì mục đó không có sẵn cách đọc.
