@@ -2,6 +2,38 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 07/12/2026 (lần 25) – Nhóm B ==
+- Thuật ngữ KCT: thêm câu ví dụ Anh – Nhật – Việt cho 162 thuật ngữ chuyên
+  ngành hay dùng (bấm "Câu ví dụ" dưới thuật ngữ). Câu viết theo ngữ cảnh
+  email, bản vẽ, QC, giao hàng, lắp dựng; Jan biên soạn.
+- Excel: thêm bài 22 "Tổng hợp báo cáo Tekla theo lô bằng Power Query và
+  Pivot" (nối với khóa Tekla mới).
+- Rà lại: lộ trình N1 (đếm ngược 4/7/2027 – ghi rõ là ngày dự kiến, chưa
+  có lịch chính thức trên jlpt.jp; chỉ tiêu mỗi ngày; thi thử N1 đầy đủ) và
+  TOEIC (ngày thi 19/1/2027; thi thử 200 câu theo cấu trúc ETS; luyện đủ
+  Part 1–7) đã có sẵn trong Nihongo/English nên không làm lại.
+- SW jed-v35. File đổi: index.html, kct.js, excel.js, sw.js, CAP-NHAT.txt
+
+== 07/12/2026 (lần 24) – Thêm 4 khóa mới (nhóm A) ==
+- Tekla Structures (12 bài): giao diện – phím tắt, lưới, dựng cấu kiện,
+  chọn/hiển thị, component liên kết End plate (144) & base plate, Clash
+  Check Manager, đánh số, bản vẽ, báo cáo, NC DSTV + DXF, IFC, quy trình
+  trọn gói. Nguồn: support.tekla.com (bản 2025–2026). Có bảng 32 phím tắt.
+- Quy trình dự án KCT xuất khẩu (9 bài): đấu thầu → khởi động → bản vẽ →
+  vật tư → chế tạo/QC → đóng gói/xuất hàng → lắp dựng → phát sinh/thanh
+  toán/hoàn công. Mỗi bài: bảng việc – người làm – căn cứ, gắn mẫu email.
+- Tiêu chuẩn Nhật – Úc – Canada (7 bài): bản đồ tiêu chuẩn, chứng nhận nhà
+  chế tạo (grade S/H/M/R/J – CC1–CC4 + ISO 3834 – CSA W47.1 Div.1/2/3),
+  hàn, dung sai (JASS 6 管理/限界, 書類検査1), bu lông, sơn (AS 4312
+  C1–C5), hồ sơ chất lượng. Nguồn: MLIT, 日建連 Q&A, ASI, Standards
+  Australia, CWB, CISC, CSA. Không chép số dung sai có bản quyền.
+- Sản phẩm DDC (4 bài, có hình SVG tự vẽ): mái sân vận động (FIFA), giàn
+  ống + lắp thử, hệ thống xử lý khí thải (US EPA), ống khói thép (ASME
+  STS-1, CICIND). Không dùng dữ liệu nội bộ dự án.
+- Bảng bài học hỗ trợ bảng so sánh 4 cột và hình minh họa trong bài.
+- SW jed-v34. File đổi: index.html, sw.js, CAP-NHAT.txt
+  File MỚI: tekla.js, quytrinh.js, tieuchuan.js, sanpham.js
+
 == 02/12/2026 (lần 23) – Thuật ngữ KCT: Mẫu email tăng từ 6 lên 30 ==
 - Thêm 24 mẫu email Anh – Nhật, chia 7 giai đoạn dự án, có nút lọc:
   Đấu thầu – báo giá (4): xác nhận dự thầu, gửi báo giá, điều kiện/loại trừ,
