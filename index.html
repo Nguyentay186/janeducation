@@ -166,8 +166,8 @@ const COURSES=[
 {id:'revit',n:'Revit',full:'Jan - Revit',ic:'RV',p:'rv',d:'30 bài BIM kết cấu thép: hệ dầm, giằng, giàn, tab Steel, revision, design options, assembly & bản vẽ cấu kiện, Advance Steel.',data:'revit.js'},
 {id:'solidworks',n:'SolidWorks',full:'Jan - SolidWorks',ic:'SW',p:'sw',d:'23 bài: chi tiết, lắp ráp, kiểm tra va chạm, weldments, ống cuốn, côn vuông–tròn, bảng lỗ/hàn, DXF, ống khí thải.',data:'solidworks.js'},
 {id:'civil3d',n:'Civil 3D',full:'Jan - Civil 3D',ic:'C3D',p:'c3',d:'20 bài: địa hình, tuyến, san nền, khối lượng, chia lô, ống PCCC, tối ưu san nền, LandXML.',data:'civil3d.js'},
-{id:'msproject',n:'MS Project',full:'Jan - MS Project',ic:'PJ',p:'pj',d:'19 bài: lập tiến độ, đường găng, tài nguyên, baseline, chi phí, earned value, nhiều dự án.',data:'msproject.js'},
-{id:'excel',n:'Excel',full:'Jan - Excel',ic:'XL',p:'xl',d:'22 bài: nhập liệu, hàm, Table, Pivot, Power Query, Goal Seek, LAMBDA, macro cho bóc tách và báo giá.',data:'excel.js'},
+{id:'msproject',n:'MS Project',full:'Jan - MS Project',ic:'PJ',p:'pj',d:'24 bài: lập tiến độ, nhập từ Excel, đường găng, tài nguyên, baseline, đường tiến độ, đèn báo trễ, dashboard, earned value.',data:'msproject.js'},
+{id:'excel',n:'Excel',full:'Jan - Excel',ic:'XL',p:'xl',d:'27 bài: số cây theo chiều dài thương mại, dọn dữ liệu, Pivot, Power Query, độ nhạy giá, dò lỗi công thức, Solver tối ưu cắt thép.',data:'excel.js'},
 {id:'acrobat',n:'Acrobat',full:'Jan - Adobe Acrobat',ic:'PDF',p:'pdf',d:'18 bài bản vẽ, hồ sơ PDF: sửa, xuất Excel, đo, so sánh, Bates, redact, layer, nén, tự động hóa.',data:'acrobat.js'}
 ];
 window.COURSE={};
@@ -220,12 +220,12 @@ function viewGuide(){S.seenGuide=1;save();
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
 function viewFrame(c,sub){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612080857${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612080911${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 
 /* ---------- KCT: thuật ngữ kết cấu thép Việt – Anh – Nhật ---------- */
 const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM','mai-vom':'Mái vòm – SVĐ','khi-thai':'Khí thải – ống khói','tai-trong':'Thiết kế – tải trọng','ban-ve':'Bản vẽ – đo đạc','xay-dung':'Xây dựng – nền móng','co-khi':'Cơ khí – máy móc','dien':'Điện','an-toan':'An toàn lao động','dung-cu':'Dụng cụ – thiết bị đo','do-luong':'Đo lường – hình học','chung':'Từ vựng công việc chung'};
-const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612080857';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612080911';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
 const say=(t,lang)=>{try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split(' / ')[0]);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const rb=(jp,k)=>jp==='—'?'<span class="muted">—</span>':(k&&k!==jp&&/[\u4e00-\u9fff]/.test(jp)?`<ruby>${esc(jp)}<rt>${esc(k)}</rt></ruby>`:esc(jp));
 let kq='',kg='all',kd='vn-en',kn=200;
@@ -316,7 +316,7 @@ return {html,bind};
 /* ---------- Tìm kiếm chung ---------- */
 let sq='';
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
-const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v=202612080857';s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v=202612080911';s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
 async function viewSearch(){
  app.innerHTML=`<section class="hero band"><div class="wrap"><h1>Tìm kiếm chung</h1><p class="lead">Gõ một từ (Việt, Anh, Nhật, kana hoặc tên lệnh) để tìm cùng lúc trong bài học phần mềm, thuật ngữ kết cấu thép, từ vựng tiếng Nhật và tiếng Anh.</p><input id="sq" class="kq" type="search" placeholder="Ví dụ: bu lông, beam system, 溶接, ようせつ, Bates…" value="${esc(sq)}" aria-label="Tìm kiếm" style="margin-top:10px"></div></section><section class="band"><div class="wrap" id="sr"><p class="muted">Đang tải dữ liệu…</p></div></section>`;
  const inp=$('#sq');inp.focus();

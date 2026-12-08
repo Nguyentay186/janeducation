@@ -2,6 +2,22 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 08/12/2026 (lần 30) – Nhóm 3: MS Project & Excel mở rộng ==
+- MS Project 19 → 24 bài (+5), nguồn Microsoft Support: Nhập danh sách việc
+  từ Excel (Import Wizard, Save Map) & xuất ra Excel; Manual/Auto Scheduled &
+  Task Inspector; Trường tùy chỉnh có công thức + đèn xanh/vàng/đỏ (Finish
+  Variance tính theo phút: 1 ngày = 480 phút); Progress Lines; Báo cáo dựng
+  sẵn (Project Overview, Burndown, Late/Slipping Tasks, Milestone).
+- Excel 22 → 27 bài (+5), nguồn Microsoft Support: Làm tròn kỹ thuật – số cây
+  thép theo chiều dài thương mại (ROUNDUP, CEILING.MATH, MROUND, INT; ví dụ
+  40 đoạn 2,35 m cần 20 cây 6 m chứ không phải 16); Dọn dữ liệu (Paste
+  Special, Remove Duplicates); Dò lỗi công thức (Trace, Evaluate, Watch
+  Window); Data Table độ nhạy giá (đơn giá là giả định ví dụ); Solver tối ưu
+  cắt thép cây (ví dụ 11 cây thay vì 13, đã kiểm bằng cận dưới 121,8/12 →
+  11 và giải lại bằng code).
+- Thẻ môn trên trang chủ cập nhật số bài. SW jed-v40.
+- File đổi: index.html, msproject.js, excel.js, sw.js, CAP-NHAT.txt
+
 == 08/12/2026 (lần 29) – Nhóm 2: SolidWorks, Civil 3D, Revit mở rộng ==
 - SolidWorks 15 → 23 bài (+8), nguồn help.solidworks.com:
   Interference Detection; Weldments nâng cao (Trim/Extend, End Cap,
