@@ -2,6 +2,25 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 08/12/2026 (lần 29) – Nhóm 2: SolidWorks, Civil 3D, Revit mở rộng ==
+- SolidWorks 15 → 23 bài (+8), nguồn help.solidworks.com:
+  Interference Detection; Weldments nâng cao (Trim/Extend, End Cap,
+  Gusset, Fillet Bead); Sheet metal ống cuốn & côn (Base Flange cung hở,
+  Insert Bends); Lofted Bends côn vuông–tròn ống gió; Hole Table + ký hiệu
+  hàn + Weld Table; Pack and Go; SimulationXpress (kiểm tra sơ bộ, có ghi
+  giới hạn); Ứng dụng ống khói/ống gió khí thải → phôi DXF.
+- Civil 3D 15 → 20 bài (+5), nguồn Civil 3D 2027 Help: Parcels & bảng diện
+  tích; Nhãn bề mặt (cao độ, độ dốc, lưới); Pressure Network (ống PCCC);
+  Grading Optimization; Trao đổi dữ liệu LandXML / Export Civil 3D Drawing.
+- Revit 27 → 30 bài (+3), nguồn Revit 2027 Help: Revision (đám mây, bảng,
+  phát hành); Design Options (2 phương án cho báo giá); Assembly & bản vẽ
+  chế tạo cấu kiện.
+- Mọi phép tính trong ví dụ có ghi cách tính (chu vi phôi ống theo K-Factor,
+  khối lượng bản mã 7,85 kg/dm³, diện tích lô, độ dốc...).
+- AutoCAD giữ 37 bài (đã đủ sâu).
+- Thẻ môn trên trang chủ cập nhật số bài. SW jed-v39.
+- File đổi: index.html, solidworks.js, civil3d.js, revit.js, sw.js, CAP-NHAT.txt
+
 == 08/12/2026 (lần 28) – Nhóm 1 / Nihongo: Đề thi thử N1 số 2 ==
 - Thi thử N1 đầy đủ có thêm ĐỀ 2 (chọn "Làm Đề 1" / "Làm Đề 2"), cùng cấu
   trúc với Đề 1 (theo Guidebook jlpt.jp, 聴解 theo thông báo 12/2022):
