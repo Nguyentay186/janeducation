@@ -2,6 +2,40 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 08/12/2026 (lần 28) – Nhóm 1 / Nihongo: Đề thi thử N1 số 2 ==
+- Thi thử N1 đầy đủ có thêm ĐỀ 2 (chọn "Làm Đề 1" / "Làm Đề 2"), cùng cấu
+  trúc với Đề 1 (theo Guidebook jlpt.jp, 聴解 theo thông báo 12/2022):
+  文脈規定 7 · 言い換え 6 · 用法 6 · 組み立て 5 · 文章の文法 5 ·
+  短文 4 · 中文 3×3 · 長文 4 · 統合理解 3 · 主張理解 4 · 情報検索 2 ·
+  課題理解 5 · ポイント理解 6 · 概要理解 5 · 即時応答 11 · 統合理解 2 bài.
+  漢字読み và 文法形式 vẫn lấy ngẫu nhiên từ kho. Tổng 101 câu/đề.
+- Nội dung Jan tự soạn (không chép đề thật, không chép Mazii); bối cảnh
+  có xưởng KCT: kiểm tra bu lông, quy trình hàn, biến dạng hàn, robot hàn.
+- Lịch sử điểm ghi rõ Đề 1/Đề 2.
+- Bài đọc ngắn cho đề luyện nhanh: N2 3→6 bài, N1 3→6 bài.
+- Sửa furigana 聴解 (trước hiện sai "と") + thêm cách đọc tên các 問題.
+- SW jed-v38. File đổi: nihongo.html, sw.js, CAP-NHAT.txt
+
+== 08/12/2026 (lần 27) – Nhóm 1 / English: mở rộng luyện đề TOEIC ==
+- Part 5: +91 câu (ngữ pháp + từ vựng: dạng từ, thì, giới từ, liên từ,
+  đại từ quan hệ, giả định, đảo ngữ, so sánh, collocation công việc).
+- Part 2: +40 câu hỏi – đáp (Wh-, Yes/No, câu hỏi phủ định, câu hỏi đuôi,
+  lựa chọn, đề nghị, câu trần thuật; có bẫy từ đồng âm).
+- Part 3: +6 hội thoại (18 câu); Part 4: +6 bài nói (18 câu);
+  Part 6: +4 đoạn (16 câu); Part 7: +5 bài đọc (17 câu).
+- Bối cảnh: nhà máy, giao hàng, kiểm tra, cẩu, an toàn, báo giá – gắn công
+  việc KCT. Câu hỏi Jan soạn theo dạng đề, không phải đề thật.
+- SW jed-v37. File đổi: english.html, sw.js, CAP-NHAT.txt
+
+== 08/12/2026 (lần 26) – Tập trung 3 nhóm chính ==
+- Gỡ khỏi menu và trang chủ: Tekla, Quy trình dự án, Tiêu chuẩn, Sản phẩm
+  (theo yêu cầu). Địa chỉ cũ của các khóa này tự chuyển về Trang chủ.
+- Sắp lại menu theo 3 nhóm: (1) Nihongo, English · (2) AutoCAD, Revit,
+  SolidWorks, Civil 3D · (3) MS Project, Excel · sau đó Acrobat,
+  Thuật ngữ KCT, Tìm, Thống kê.
+- SW jed-v36 (bỏ tekla.js, quytrinh.js, tieuchuan.js, sanpham.js khỏi bộ
+  nhớ offline). File đổi: index.html, sw.js, CAP-NHAT.txt
+
 == 07/12/2026 (lần 25) – Nhóm B ==
 - Thuật ngữ KCT: thêm câu ví dụ Anh – Nhật – Việt cho 162 thuật ngữ chuyên
   ngành hay dùng (bấm "Câu ví dụ" dưới thuật ngữ). Câu viết theo ngữ cảnh
