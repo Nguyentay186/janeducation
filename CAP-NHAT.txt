@@ -2,6 +2,12 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 38) – Hình minh họa đợt 3 + dự án Acrobat ==
+- MS Project: 7 hình (bài lịch 6 ngày, FS + lag, đường găng, Work = Duration × Units, quá tải tài nguyên, baseline, Earned Value).
+- Excel: 7 hình (tham chiếu $H$1, số cây thép theo chiều dài thương mại, XLOOKUP, SUMIFS ma trận, PivotTable, Power Query, tô màu cả dòng).
+- Acrobat: 6 hình (Combine, đặt tỉ lệ đo, bookmark, Compare, Bates, Redact) + mục "Dự án tổng hợp" 4 luồng hồ sơ.
+- Số trên hình lấy đúng ví dụ trong bài (ví dụ: 12 × 36,7 × 1,03 = 453,612 kg; 40 đoạn 2,35 m → 20 cây; SPI 0,75, CPI 1,0 theo ví dụ của Microsoft).
+
 == 10/12/2026 (lần 37) – Giai đoạn 4: giảm dung lượng tải ==
 - Trang chủ không còn tải 7 file khóa phần mềm (~800 KB) chỉ để đếm tiến độ; danh sách bài được tóm tắt sẵn trong index.html (179 mã bài).
 - Mỗi file lớn (7 khóa phần mềm, kct.js, si.js, nihongo.html, english.html) có mã phiên bản theo nội dung file (?v=mã).
