@@ -2,6 +2,14 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 39) – Hình minh họa đợt 4: đủ 100% MS Project, Excel, Acrobat ==
+- MS Project 24/24 bài có hình, Excel 27/27, Acrobat 18/18 (thêm 49 hình).
+- Số trên hình đều lấy từ ví dụ trong bài, đã kiểm lại, ví dụ:
+  Total Cost 2 × 10 × 8 × 80.000 + 5.000.000 = 17.800.000 đ; Finish Variance 2 ngày (bỏ 17–18/01 cuối tuần);
+  tháng 12/2026: NETWORKDAYS.INTL kiểu 11 = 27, kiểu 1 = 23, WORKDAY.INTL(01/12;20;11) = 24/12;
+  Goal Seek 437.000.000 ÷ 12.500 = 34.960 đ/kg; Solver K1×1 + K2×3 + K3×2 + K4×5 = 11 cây.
+- Hình nào có thời lượng/tỉ lệ chỉ để minh họa thì chú thích ghi rõ.
+
 == 10/12/2026 (lần 38) – Hình minh họa đợt 3 + dự án Acrobat ==
 - MS Project: 7 hình (bài lịch 6 ngày, FS + lag, đường găng, Work = Duration × Units, quá tải tài nguyên, baseline, Earned Value).
 - Excel: 7 hình (tham chiếu $H$1, số cây thép theo chiều dài thương mại, XLOOKUP, SUMIFS ma trận, PivotTable, Power Query, tô màu cả dòng).
