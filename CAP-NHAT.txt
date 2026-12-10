@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 43) – Kiểm toàn bộ link Autodesk ==
+- Kiểm đủ 152 link help.autodesk.com (AutoCAD, Mechanical toolset, AutoLISP, Revit, Civil 3D) bằng trình duyệt: 149 mở đúng trang.
+- Sửa 2 link AutoCAD báo "Page Not Found" ở bản 2027:
+  Markup Import and Markup Assist → GUID-1D3A5B3E-3C07-4D33-A11D-56F07D266606; Trace → About Trace GUID-5D5E0BA1-10E7-4662-8118-E046EC579B08.
+- Link Civil 3D 2024 "New in Grading Optimization" giữ nguyên: đối chiếu với cổng tìm kiếm tài liệu chính thức của Autodesk là trang còn tồn tại.
+- Đã mở trang GitHub thật: hình minh họa, dự án Acrobat, file .xlsx tải được (HTTP 200).
+
 == 10/12/2026 (lần 42) – Bảng tra cứu SolidWorks, Excel ==
 - SolidWorks: bảng tra từ 28 dòng (chỉ phím tắt) thành 69 lệnh + 28 phím tắt.
 - Excel: bảng tra từ 28 dòng thành 89 lệnh/hàm + 28 phím tắt.
