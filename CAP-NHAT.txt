@@ -2,6 +2,21 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 31) – Giai đoạn 0: dọn nền & sửa lỗi ==
+- Sửa: si.js (chỉ mục từ vựng cho Tìm kiếm chung) chưa nằm trong danh sách
+  lưu offline của service worker → đã thêm. SW jed-v41.
+- Sửa: gõ địa chỉ Tra cứu (#môn-ref) cho môn không có trang tra cứu gây lỗi
+  → nay tự quay về trang môn.
+- Dựng lại si.js từ Nihongo/English mới nhất (8117 từ Nhật, 1659 từ Anh — không
+  đổi).
+- Gỡ khỏi GitHub 4 file của các môn đã bỏ: tekla.js, quytrinh.js, sanpham.js,
+  tieuchuan.js (file trên máy vẫn giữ).
+- Thêm bộ test tổng (179 bài phần mềm, trang tra cứu, dự án, KCT, tìm kiếm,
+  thống kê, Nihongo, English) chạy trước mỗi lần đẩy: 0 lỗi.
+- Kiểm tra link nguồn: CHƯA làm được do môi trường làm việc bị chặn truy cập
+  các trang help (cần mở quyền mạng).
+- File đổi: index.html, sw.js, si.js, CAP-NHAT.txt
+
 == 08/12/2026 (lần 30) – Nhóm 3: MS Project & Excel mở rộng ==
 - MS Project 19 → 24 bài (+5), nguồn Microsoft Support: Nhập danh sách việc
   từ Excel (Import Wizard, Save Map) & xuất ra Excel; Manual/Auto Scheduled &
