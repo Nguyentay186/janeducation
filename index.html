@@ -171,6 +171,7 @@ const COURSES=[
 {id:'acrobat',n:'Acrobat',full:'Jan - Adobe Acrobat',ic:'PDF',p:'pdf',d:'18 bài bản vẽ, hồ sơ PDF: sửa, xuất Excel, đo, so sánh, Bates, redact, layer, nén, tự động hóa.',data:'acrobat.js'}
 ];
 window.COURSE={};
+const HV=/*__HV__*/{"autocad.js":"65522c0695","revit.js":"e0c375afcb","solidworks.js":"7248f4e415","civil3d.js":"e5e04463a1","msproject.js":"240dc485d7","excel.js":"89d802d303","acrobat.js":"dab87b2204","kct.js":"a8e939220a","si.js":"313b33ce04","nihongo.html":"b30b1740ea","english.html":"2b7b9c27e6"},SUM=/*__SUM__*/{"autocad":["ac-1","ac-2","ac-3","ac-4","ac-5","ac-6","ac-7","ac-8","ac-9","ac-10","ac-11","ac-12","ac-13","ac-14","ac-15","ac-16","ac-17","ac-18","ac-19","ac-20","ac-21","ac-22","ac-23","ac-24","ac-25","ac-26","ac-27","ac-28","ac-29","ac-30","ac-31","ac-32","ac-33","ac-34","ac-35","ac-36","ac-37"],"revit":["rv-1","rv-2","rv-3","rv-4","rv-5","rv-6","rv-7","rv-8","rv-21","rv-22","rv-23","rv-9","rv-10","rv-11","rv-12","rv-28","rv-29","rv-13","rv-14","rv-15","rv-24","rv-25","rv-26","rv-30","rv-16","rv-17","rv-18","rv-19","rv-27","rv-20"],"solidworks":["sw-1","sw-2","sw-3","sw-4","sw-5","sw-6","sw-7","sw-8","sw-19","sw-9","sw-10","sw-16","sw-11","sw-17","sw-18","sw-12","sw-13","sw-14","sw-20","sw-21","sw-22","sw-15","sw-23"],"civil3d":["c3-1","c3-2","c3-3","c3-4","c3-5","c3-6","c3-7","c3-8","c3-9","c3-10","c3-11","c3-16","c3-17","c3-12","c3-13","c3-18","c3-14","c3-19","c3-15","c3-20"],"msproject":["pj-1","pj-2","pj-3","pj-4","pj-5","pj-13","pj-14","pj-15","pj-20","pj-21","pj-6","pj-16","pj-7","pj-8","pj-9","pj-17","pj-18","pj-22","pj-10","pj-11","pj-23","pj-24","pj-19","pj-12"],"excel":["xl-1","xl-16","xl-2","xl-23","xl-3","xl-4","xl-24","xl-5","xl-6","xl-17","xl-18","xl-7","xl-8","xl-9","xl-10","xl-11","xl-19","xl-25","xl-26","xl-12","xl-13","xl-20","xl-14","xl-21","xl-27","xl-15","xl-22"],"acrobat":["pdf-1","pdf-2","pdf-3","pdf-4","pdf-11","pdf-12","pdf-13","pdf-5","pdf-6","pdf-7","pdf-14","pdf-15","pdf-16","pdf-8","pdf-9","pdf-10","pdf-17","pdf-18"]};
 {
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -179,7 +180,7 @@ const KEY='janedu-v1';let S={les:{}};try{const d=JSON.parse(localStorage.getItem
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));const L=JSON.parse(localStorage.getItem('janedu-log')||'{}');const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');L[k]=Object.keys(S.les||{}).length+Object.keys(S.bt||{}).length;localStorage.setItem('janedu-log',JSON.stringify(L))}catch(e){}};
 const LV={cb:'Cơ bản',nc:'Nâng cao',cg:'Chuyên gia'};
 $('#nav').innerHTML='<a href="#home">Trang chủ</a>'+COURSES.map(c=>`<a href="#${c.id}">${esc(c.n)}</a>`).join('')+'<a href="#kct">Thuật ngữ KCT</a><a href="#timkiem">🔍 Tìm</a><a href="#thongke">Thống kê</a><a href="#guide" class="help">? Hướng dẫn</a>';
-const load=id=>new Promise((res,rej)=>{if(window.COURSE[id])return res(window.COURSE[id]);const c=COURSES.find(x=>x.id===id);if(!c||!c.data)return rej();const tryLoad=urls=>{if(!urls.length)return rej();const s=document.createElement('script');s.src=urls[0];s.onload=()=>window.COURSE[id]?res(window.COURSE[id]):tryLoad(urls.slice(1));s.onerror=()=>{s.remove();tryLoad(urls.slice(1))};document.head.appendChild(s)};tryLoad([c.data,'data/'+c.data])});
+const load=id=>new Promise((res,rej)=>{if(window.COURSE[id])return res(window.COURSE[id]);const c=COURSES.find(x=>x.id===id);if(!c||!c.data)return rej();const tryLoad=urls=>{if(!urls.length)return rej();const s=document.createElement('script');s.src=urls[0]+(HV[c.data]?'?v='+HV[c.data]:'');s.onload=()=>window.COURSE[id]?res(window.COURSE[id]):tryLoad(urls.slice(1));s.onerror=()=>{s.remove();tryLoad(urls.slice(1))};document.head.appendChild(s)};tryLoad([c.data,'data/'+c.data])});
 function quiz(box,qs,done){let i=0,ok=0;const res=[];
  const draw=()=>{if(i>=qs.length){box.innerHTML=`<div class="score">${ok}/${qs.length}</div><p class="muted">Đúng ${Math.round(ok*100/qs.length)}%.</p><button class="btn" id="qa">Làm lại</button>`;$('#qa').onclick=()=>{i=0;ok=0;res.length=0;qs=shuffle(qs);draw()};done&&done(ok,qs.length);return}
   const q=qs[i],o=shuffle(q.o);
@@ -193,16 +194,16 @@ function viewHome(){
  app.innerHTML=`<section class="hero band"><div class="wrap hhome"><img class="hl" src="logo.png" alt="Logo Jan-Education"><div><h1>Jan-education</h1><p class="lead">Học và dạy ngoại ngữ, phần mềm kỹ thuật cho kỹ sư kết cấu thép. Mỗi khóa phần mềm chia 3 cấp Cơ bản – Nâng cao – Chuyên gia, soạn theo tài liệu chính hãng, ghi nguồn từng bài; mỗi bài có ví dụ mẫu và bài tập có hướng dẫn.</p><div class="kpis" id="kp"><div class="kpi"><b>…</b><span>Đang tải</span></div></div></div></div></section>
  ${DB.html()}<section class="band"><div class="wrap">${S.seenGuide?'':`<div class="gbanner" id="gb"><p>Mới dùng Jan-education? Xem hướng dẫn 3 phút để biết cách học hiệu quả.</p><div class="row"><a class="btn" href="#guide">Xem hướng dẫn</a><button class="btn ghost" id="gbx">Ẩn</button></div></div>`}<h2>Tiến độ học</h2><p class="muted" style="margin:0">Lưu trên trình duyệt của thiết bị này. Bài học tính là xong khi đã làm câu hỏi kiểm tra.</p><div class="pl" id="pl"></div></div></section>`;
  DB.bind();const gx=$('#gbx');if(gx)gx.onclick=()=>{S.seenGuide=1;save();$('#gb').remove()};
- Promise.all(cs.map(c=>load(c.id).catch(()=>null))).then(()=>{
+ (()=>{
   let L=0,LD=0,B=0,BD=0,act=0;const bt=S.bt||{};
   const row=c=>{if(c.frame)return `<div class="pr"><div class="ic">${esc(c.ic)}</div><div><h3>${esc(c.full)}</h3><p>${esc(c.d)}</p></div><div class="bars"><p style="margin:0;font-size:13px;color:var(--muted)">Tiến độ, ôn tập và lịch học theo dõi ngay trong khóa.</p></div><a class="btn ghost go" href="#${c.id}">Mở khóa →</a></div>`;
-   const C=window.COURSE[c.id];if(!C)return '';
+   const C=SUM[c.id]?{lessons:SUM[c.id].map(id=>({id}))}:window.COURSE[c.id];if(!C)return '';
    const n=C.lessons.length,d=C.lessons.filter(l=>S.les[l.id]).length,nb=n*3,db=C.lessons.reduce((s,l)=>s+[0,1,2].filter(k=>bt[l.id+'#'+k]).length,0);
    L+=n;LD+=d;B+=nb;BD+=db;if(d||db)act++;
    const nx=C.lessons.find(l=>!S.les[l.id]);const p1=Math.round(d*100/n),p2=Math.round(db*100/nb);
    return `<div class="pr"><div class="ic">${esc(c.ic)}</div><div><h3>${esc(c.full)}</h3><p>${esc(c.d)}</p></div><div class="bars"><div class="bar"><span>Bài học</span><div class="tr"><i style="width:${p1}%"></i></div><b>${d}/${n}</b></div><div class="bar"><span>Bài tập</span><div class="tr"><i style="width:${p2}%"></i></div><b>${db}/${nb}</b></div></div><a class="btn go${d?'':' ghost'}" href="#${nx?nx.id:c.id}">${d?(nx?'Học tiếp →':'Ôn lại →'):'Bắt đầu →'}</a></div>`};
   $('#pl').innerHTML=COURSES.map(row).join('');
-  $('#kp').innerHTML=`<div class="kpi"><b>${COURSES.length}</b><span>khóa học</span></div><div class="kpi"><b>${LD}/${L}</b><span>bài học đã xong</span></div><div class="kpi"><b>${BD}/${B}</b><span>bài tập đã làm</span></div><div class="kpi"><b>${act}</b><span>khóa đang học</span></div>`})}
+  $('#kp').innerHTML=`<div class="kpi"><b>${COURSES.length}</b><span>khóa học</span></div><div class="kpi"><b>${LD}/${L}</b><span>bài học đã xong</span></div><div class="kpi"><b>${BD}/${B}</b><span>bài tập đã làm</span></div><div class="kpi"><b>${act}</b><span>khóa đang học</span></div>`})()}
 function viewGuide(){S.seenGuide=1;save();
  const sec=(id,n,title,body)=>`<div class="gsec" id="g-${id}"><h2><span class="n">${n}</span>${title}</h2>${body}</div>`;
  const steps=a=>`<div class="gsteps">${a.map(([b,p])=>`<div class="gstep"><b>${b}</b><p>${p}</p></div>`).join('')}</div>`;
@@ -220,12 +221,12 @@ function viewGuide(){S.seenGuide=1;save();
  <p style="margin-top:30px"><a class="btn" href="#home">Về Trang chủ, bắt đầu học →</a></p></div></section>`;
  app.querySelectorAll('[data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById('g-'+a.dataset.g);if(el)el.scrollIntoView({behavior:'smooth'})})}
 function viewFrame(c,sub){
- document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=202612101021${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
+ document.body.classList.add('fr');app.innerHTML=`<div class="frame"><iframe src="${c.frame}?v=${HV[c.frame]||''}${sub?'#'+esc(sub):''}" title="${esc(c.full)}" loading="eager" allow="microphone; autoplay"></iframe></div>`;
  const fit=()=>{const h=document.querySelector('header').offsetHeight;const f=app.querySelector('.frame');if(f)f.style.height=(innerHeight-h)+'px'};fit();window.onresize=fit}
 
 /* ---------- KCT: thuật ngữ kết cấu thép Việt – Anh – Nhật ---------- */
 const KG={'cau-kien':'Cấu kiện','vat-lieu':'Vật liệu','bu-long':'Bu lông','han':'Hàn','che-tao':'Chế tạo','son-ma':'Sơn – mạ','lap-dung':'Lắp dựng','kiem-tra':'Kiểm tra – QC','ho-so':'Hồ sơ','van-chuyen':'Vận chuyển – TM','mai-vom':'Mái vòm – SVĐ','khi-thai':'Khí thải – ống khói','tai-trong':'Thiết kế – tải trọng','ban-ve':'Bản vẽ – đo đạc','xay-dung':'Xây dựng – nền móng','co-khi':'Cơ khí – máy móc','dien':'Điện','an-toan':'An toàn lao động','dung-cu':'Dụng cụ – thiết bị đo','do-luong':'Đo lường – hình học','chung':'Từ vựng công việc chung'};
-const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v=202612101021';s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldKCT=()=>new Promise((res,rej)=>{if(window.KCT)return res(window.KCT);const s=document.createElement('script');s.src='kct.js?v='+(HV['kct.js']||'');s.onload=()=>window.KCT?res(window.KCT):rej();s.onerror=rej;document.head.appendChild(s)});
 const say=(t,lang)=>{try{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').split(' / ')[0]);u.lang=lang;const v=speechSynthesis.getVoices().find(x=>x.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 const rb=(jp,k)=>jp==='—'?'<span class="muted">—</span>':(k&&k!==jp&&/[\u4e00-\u9fff]/.test(jp)?`<ruby>${esc(jp)}<rt>${esc(k)}</rt></ruby>`:esc(jp));
 let kq='',kg='all',kd='vn-en',kn=200;
@@ -316,7 +317,7 @@ return {html,bind};
 /* ---------- Tìm kiếm chung ---------- */
 let sq='';
 const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
-const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v=202612101021';s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
+const ldSI=()=>new Promise((res,rej)=>{if(window.SI)return res(window.SI);const s=document.createElement('script');s.src='si.js?v='+(HV['si.js']||'');s.onload=()=>window.SI?res(window.SI):rej();s.onerror=rej;document.head.appendChild(s)});
 async function viewSearch(){
  app.innerHTML=`<section class="hero band"><div class="wrap"><h1>Tìm kiếm chung</h1><p class="lead">Gõ một từ (Việt, Anh, Nhật, kana hoặc tên lệnh) để tìm cùng lúc trong bài học phần mềm, thuật ngữ kết cấu thép, từ vựng tiếng Nhật và tiếng Anh.</p><input id="sq" class="kq" type="search" placeholder="Ví dụ: bu lông, beam system, 溶接, ようせつ, Bates…" value="${esc(sq)}" aria-label="Tìm kiếm" style="margin-top:10px"></div></section><section class="band"><div class="wrap" id="sr"><p class="muted">Đang tải dữ liệu…</p></div></section>`;
  const inp=$('#sq');inp.focus();

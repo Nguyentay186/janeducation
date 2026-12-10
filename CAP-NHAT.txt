@@ -2,6 +2,15 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 37) – Giai đoạn 4: giảm dung lượng tải ==
+- Trang chủ không còn tải 7 file khóa phần mềm (~800 KB) chỉ để đếm tiến độ; danh sách bài được tóm tắt sẵn trong index.html (179 mã bài).
+- Mỗi file lớn (7 khóa phần mềm, kct.js, si.js, nihongo.html, english.html) có mã phiên bản theo nội dung file (?v=mã).
+  Khi cập nhật, máy chỉ tải lại file nào thật sự thay đổi; trước đây mỗi lần cập nhật tải lại toàn bộ ~5,3 MB (nén ~1,6 MB).
+  Đã kiểm: đổi 1 file revit.js → máy chỉ tải lại revit.js + các file khung nhỏ; ngoại tuyến vẫn mở được Revit, Excel, Nihongo.
+- File có mã phiên bản được lấy thẳng từ bộ nhớ máy (nhanh hơn, không chờ mạng).
+- Bảng "Hôm nay học gì", thống kê 8 tuần và Sao lưu / khôi phục tất cả (1 file) đã có từ trước, giữ nguyên.
+- Bước dựng mới: python3 stamp.py chạy sau cùng (sinh mã phiên bản, tóm tắt khóa học và sw.js).
+
 == 10/12/2026 (lần 36) – Giai đoạn 3, đợt 2 ==
 - AutoCAD: thêm 12 hình minh họa tự vẽ cho bài 3, 4, 7, 10, 12, 15, 17, 18, 21, 22, 35, 37.
 - Revit: thêm 8 hình minh họa (tổng 11 bài có hình).

@@ -1,4 +1,11 @@
-const C='jed-v46';const A=['./','./index.html','./autocad.js','./revit.js','./civil3d.js','./solidworks.js','./excel.js','./acrobat.js','./msproject.js','./kct.js','./si.js','./nihongo.html','./english.html','./logo.png','./manifest.webmanifest','./app-192.png','./app-512.png','./app-180.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
+const C='jed-e4bd0e3b';const A=["./", "./index.html", "./logo.png", "./manifest.webmanifest", "./app-192.png", "./app-512.png", "./app-180.png", "./autocad.js?v=65522c0695", "./revit.js?v=e0c375afcb", "./solidworks.js?v=7248f4e415", "./civil3d.js?v=e5e04463a1", "./msproject.js?v=240dc485d7", "./excel.js?v=89d802d303", "./acrobat.js?v=dab87b2204", "./kct.js?v=a8e939220a", "./si.js?v=313b33ce04", "./nihongo.html?v=b30b1740ea", "./english.html?v=2b7b9c27e6"];
+// File có ?v=mã nội dung: nếu bản cũ trong máy cùng mã thì dùng lại, không tải lại
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);const ks=(await caches.keys()).filter(k=>k!==C);
+ for(const u of A){let r=null;if(u.includes('?v='))for(const k of ks){r=await (await caches.open(k)).match(u);if(r)break}
+  if(r)await c.put(u,r);else await c.add(new Request(u,{cache:'no-cache'}))}
+ await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&new URL(e.request.url).origin===location.origin){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);
+ const net=()=>fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&u.origin===location.origin){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r});
+ if(u.origin===location.origin&&u.searchParams.has('v')){e.respondWith(caches.match(e.request).then(r=>r||net()).catch(()=>caches.match(e.request,{ignoreSearch:true})));return}
+ e.respondWith(net().catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))))});
