@@ -2,6 +2,20 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 33) – Kiểm tra link nguồn ==
+- Tổng 327 link nguồn trong 7 môn phần mềm.
+- Microsoft (support.microsoft.com, 80 link): 78 sống, 2 chết → đã thay bằng
+  trang hiện hành: "Create and format tables" và "Create a drop-down list"
+  (môn Excel).
+- SOLIDWORKS (57 link): mở bằng trình duyệt, đều ra đúng trang SOLIDWORKS
+  Design Help (một số link trỏ về trang chào chung — giữ, kiểm lại sau).
+- Autodesk (151 link): trang help Autodesk tải nội dung bằng script từ máy chủ
+  khác nên không kiểm tự động được; kiểm mẫu bằng WebFetch: link Revit
+  "Synchronize with the Central Model" mở đúng bài. Phần lớn link Autodesk lấy
+  trực tiếp từ công cụ tra cứu Autodesk Help nên đã đúng khi soạn.
+- Adobe, báo chí: chưa mở quyền mạng, chưa kiểm.
+- SW jed-v43. File đổi: excel.js, sw.js, CAP-NHAT.txt
+
 == 10/12/2026 (lần 32) – Giai đoạn 1: English, ôn TOEIC 19/1/2027 ==
 - Part 1 (mô tả tranh): 6 → 20 câu. 14 tranh SVG Jan tự vẽ (không dùng ảnh
   báo chí): khiêng ống, hàn, họp, ghế xếp chồng, tàu container, nghe điện
