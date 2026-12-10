@@ -2,6 +2,12 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 42) – Bảng tra cứu SolidWorks, Excel ==
+- SolidWorks: bảng tra từ 28 dòng (chỉ phím tắt) thành 69 lệnh + 28 phím tắt.
+- Excel: bảng tra từ 28 dòng thành 89 lệnh/hàm + 28 phím tắt.
+- Lệnh lấy từ bảng lệnh của từng bài (ghi "bài N"); phím tắt giữ nguyên theo trang chính thức
+  SOLIDWORKS "Selected Keyboard Shortcuts" và Microsoft "Keyboard shortcuts in Excel"; phần Luyện nhớ hỏi theo bảng lệnh.
+
 == 10/12/2026 (lần 41) – Hình minh họa đợt 6: đủ 179/179 bài ==
 - Revit 30/30 (thêm 19), AutoCAD 37/37 (thêm 25). Tất cả 7 khóa phần mềm: mỗi bài có 1 hình tự vẽ.
 - Số trên hình theo ví dụ trong bài, ví dụ: 6 × 3 = 18 cột/móng; chuỗi kích thước 6000 × 5;
