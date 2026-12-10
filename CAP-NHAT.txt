@@ -2,6 +2,20 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 34) – Giai đoạn 2: Nihongo, đề thi thử N1 số 3 ==
+- Thi thử N1 đầy đủ có thêm ĐỀ 3 (nút "Làm Đề 3"), cùng cấu trúc Đề 1–2:
+  101 câu (71 言語知識・読解 + 30 聴解), báo điểm 3 phần, mức sàn 19, tổng 100.
+- Nội dung Jan tự soạn, không chép đề thật/Mazii. Chủ đề: 報連相, タイパ,
+  段取り (xưởng chế tạo), xác nhận với khách nước ngoài, lễ hội địa phương,
+  học từ thất bại, làm việc tại nhà (A/B), hỗ trợ lệ phí chứng chỉ (情報検索),
+  gỉ thép gần biển, thiết kế cầu (聴解).
+- Đã tự rà và sửa trước khi đưa lên: 2 câu 組み立て sai ngữ pháp, 2 câu
+  文脈規定 có thể có 2 đáp án, 1 câu 用法 trùng Đề 2.
+- Thẻ mục tiêu JLPT đã có sẵn: đếm ngược tới 4/7/2027 (Chủ nhật đầu tháng 7 —
+  kiểm lại ngày chính thức trên jlpt.jp khi có thông báo), chỉ tiêu ngày tự
+  tính, chừa tuần cuối ôn và thi thử.
+- SW jed-v44. File đổi: nihongo.html, sw.js, CAP-NHAT.txt
+
 == 10/12/2026 (lần 33) – Kiểm tra link nguồn ==
 - Tổng 327 link nguồn trong 7 môn phần mềm.
 - Microsoft (support.microsoft.com, 80 link): 78 sống, 2 chết → đã thay bằng
