@@ -7,14 +7,17 @@ kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload
 - Microsoft (support.microsoft.com, 80 link): 78 sống, 2 chết → đã thay bằng
   trang hiện hành: "Create and format tables" và "Create a drop-down list"
   (môn Excel).
-- SOLIDWORKS (57 link): mở bằng trình duyệt, đều ra đúng trang SOLIDWORKS
-  Design Help (một số link trỏ về trang chào chung — giữ, kiểm lại sau).
+- SOLIDWORKS (57 link): 7 link nhóm hướng dẫn Weldments (bản 2025
+  "SOLIDWORKS Connected") bị chuyển về trang chào chung → đã thay bằng trang
+  Help tương ứng (Weldments Overview, Adding Structural Members, Structural
+  Member PM, Fillet Bead PM) hoặc bỏ khi bài đã có nguồn PropertyManager.
+  Kiểm lại bằng trình duyệt: 53/53 link mở đúng tên bài.
 - Autodesk (151 link): trang help Autodesk tải nội dung bằng script từ máy chủ
   khác nên không kiểm tự động được; kiểm mẫu bằng WebFetch: link Revit
   "Synchronize with the Central Model" mở đúng bài. Phần lớn link Autodesk lấy
   trực tiếp từ công cụ tra cứu Autodesk Help nên đã đúng khi soạn.
 - Adobe, báo chí: chưa mở quyền mạng, chưa kiểm.
-- SW jed-v43. File đổi: excel.js, sw.js, CAP-NHAT.txt
+- SW jed-v43. File đổi: excel.js, solidworks.js, sw.js, CAP-NHAT.txt
 
 == 10/12/2026 (lần 32) – Giai đoạn 1: English, ôn TOEIC 19/1/2027 ==
 - Part 1 (mô tả tranh): 6 → 20 câu. 14 tranh SVG Jan tự vẽ (không dùng ảnh
