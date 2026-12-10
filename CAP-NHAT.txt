@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 40) – Hình minh họa đợt 5: đủ 100% Civil 3D, SolidWorks ==
+- Civil 3D 20/20 bài có hình (thêm 17), SolidWorks 23/23 (thêm 17).
+- Số trên hình theo ví dụ trong bài, ví dụ: tuyến 100 + 60 + 80 = 240 m; độ dốc (12.40 − 10.00)/240 = 1,00 %;
+  13 trắc ngang mỗi 20 m; Fill 50 × 40 × 0,5 = 1000 m³; bản mã 400 − 2 × 60 = 280; PL200×100×10 = 1,57 kg;
+  BA = π × (2 + 0,5 × 2) × 90/180 ≈ 4,712 mm.
+- Bảng cut list weldment để "…" ở cột chiều dài vì chiều dài thực phụ thuộc cách trim góc (bài không cho số).
+
 == 10/12/2026 (lần 39) – Hình minh họa đợt 4: đủ 100% MS Project, Excel, Acrobat ==
 - MS Project 24/24 bài có hình, Excel 27/27, Acrobat 18/18 (thêm 49 hình).
 - Số trên hình đều lấy từ ví dụ trong bài, đã kiểm lại, ví dụ:
