@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 41) – Hình minh họa đợt 6: đủ 179/179 bài ==
+- Revit 30/30 (thêm 19), AutoCAD 37/37 (thêm 25). Tất cả 7 khóa phần mềm: mỗi bài có 1 hình tự vẽ.
+- Số trên hình theo ví dụ trong bài, ví dụ: 6 × 3 = 18 cột/móng; chuỗi kích thước 6000 × 5;
+  lục giác ngoại tiếp R15 → cạnh–cạnh 30 (cỡ s đầu bu lông M20, ISO 4017);
+  Field diện tích 400 × 250 + mái 100 → 0,120 m², mái 150 → 0,130 m²; bản vẽ A1 841 × 594.
+- Hình có con số không có trong bài (ví dụ số bu lông QSELECT, tên layer của khách) ghi chú rõ "ví dụ".
+
 == 10/12/2026 (lần 40) – Hình minh họa đợt 5: đủ 100% Civil 3D, SolidWorks ==
 - Civil 3D 20/20 bài có hình (thêm 17), SolidWorks 23/23 (thêm 17).
 - Số trên hình theo ví dụ trong bài, ví dụ: tuyến 100 + 60 + 80 = 240 m; độ dốc (12.40 − 10.00)/240 = 1,00 %;
