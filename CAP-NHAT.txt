@@ -2,6 +2,22 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 35) – Giai đoạn 3 (đợt 1): tra cứu, hình minh họa, dự án ==
+- Trang Tra cứu lệnh mới cho 3 môn chưa có: Civil 3D (67 lệnh), MS Project
+  (88), Acrobat (72) — tổng hợp từ bảng lệnh trong các bài, mỗi dòng ghi bài
+  nguồn; có phần Luyện nhớ.
+- 12 hình minh họa SVG Jan tự vẽ (sơ đồ, không theo tỉ lệ) gắn vào bài:
+  SolidWorks: ống cuốn & phôi (π × 994 ≈ 3122,7), côn vuông–tròn, khung hộp
+  gusset/end cap/hàn, Hole Table 4 lỗ, va chạm bản mã, tuyến ống khí thải.
+  Revit: assembly C1 × 6, revision cloud + bảng, 2 phương án mái.
+  Civil 3D: nhãn dốc 2 % (0,50/25), parcels 30 000 m², vòng PCCC 440 m.
+  Số liệu trên hình khớp với ví dụ trong bài.
+- SolidWorks có phần "Công trình dự án" (4 mục: ống khói, côn chuyển tiếp,
+  khung đỡ, bản mã) liên kết tới bài.
+- Sửa chữ phần Dự án: trước ghi cứng "lệnh AutoCAD" cho mọi môn.
+- SW jed-v45. File đổi: index.html, sw.js, solidworks.js, revit.js,
+  civil3d.js, msproject.js, acrobat.js, CAP-NHAT.txt
+
 == 10/12/2026 (lần 34) – Giai đoạn 2: Nihongo, đề thi thử N1 số 3 ==
 - Thi thử N1 đầy đủ có thêm ĐỀ 3 (nút "Làm Đề 3"), cùng cấu trúc Đề 1–2:
   101 câu (71 言語知識・読解 + 30 聴解), báo điểm 3 phần, mức sàn 19, tổng 100.
