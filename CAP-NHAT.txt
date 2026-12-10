@@ -2,6 +2,17 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 32) – Giai đoạn 1: English, ôn TOEIC 19/1/2027 ==
+- Part 1 (mô tả tranh): 6 → 20 câu. 14 tranh SVG Jan tự vẽ (không dùng ảnh
+  báo chí): khiêng ống, hàn, họp, ghế xếp chồng, tàu container, nghe điện
+  thoại, thang dựa tường, đo tấm thép, xe đạp, chỉ bảng, xe nâng, cọc tiêu,
+  bắt tay, lấy hồ sơ trên kệ. Đáp án nhiễu có bẫy "is being / has been".
+- Trang chủ English thêm khối "Kế hoạch đến ngày thi": tự xác định giai đoạn
+  ôn theo số tuần còn lại (Nền tảng → Nghe–đọc theo Part → Tăng tốc thi thử
+  → Tuần cuối) và tỉ lệ đúng từng Part từ 5 lần thi thử gần nhất + số lỗi
+  trong sổ lỗi, chỉ ra 2 Part cần ưu tiên. Giai đoạn là gợi ý của Jan.
+- SW jed-v42. File đổi: english.html, sw.js, CAP-NHAT.txt
+
 == 10/12/2026 (lần 31) – Giai đoạn 0: dọn nền & sửa lỗi ==
 - Sửa: si.js (chỉ mục từ vựng cho Tìm kiếm chung) chưa nằm trong danh sách
   lưu offline của service worker → đã thêm. SW jed-v41.
