@@ -2,6 +2,16 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 10/12/2026 (lần 36) – Giai đoạn 3, đợt 2 ==
+- AutoCAD: thêm 12 hình minh họa tự vẽ cho bài 3, 4, 7, 10, 12, 15, 17, 18, 21, 22, 35, 37.
+- Revit: thêm 8 hình minh họa (tổng 11 bài có hình).
+- MS Project: thêm mục "Dự án tổng hợp" (4 mục: tiến độ gói KCT xuất khẩu, theo dõi tuần, báo cáo, nhập từ Excel).
+- Excel: thêm mục "Dự án tổng hợp" (4 mục: bóc khối lượng, báo giá & độ nhạy, Solver cắt thép, gộp báo cáo Tekla).
+- File thực hành tải về (thư mục files/): JE-Excel-BocKhoiLuong-BaoGia.xlsx, JE-Excel-Solver-CatThep.xlsx, JE-MSProject-DanhSachViec.xlsx.
+  Căn cứ: A tiết diện tính từ kích thước (bỏ qua bo góc), khối lượng riêng thép 7,85 t/m³; đơn giá, hao hụt, thời lượng là số giả định để luyện tập.
+  Đã tính lại bằng LibreOffice: H400×200×8×13 → 8192 mm², 64,31 kg/m; Solver cắt thép tối ưu 11 cây = cận dưới ROUNDUP(121,8/12).
+- Bộ nhớ đệm offline: jed-v46.
+
 == 10/12/2026 (lần 35) – Giai đoạn 3 (đợt 1): tra cứu, hình minh họa, dự án ==
 - Trang Tra cứu lệnh mới cho 3 môn chưa có: Civil 3D (67 lệnh), MS Project
   (88), Acrobat (72) — tổng hợp từ bảng lệnh trong các bài, mỗi dòng ghi bài
