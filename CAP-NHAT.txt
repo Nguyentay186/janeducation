@@ -2,6 +2,14 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 11/12/2026 (lần 45) – Nihongo: đối chiếu sách Mimikara N1 Ngữ pháp ==
+- Đọc mục lục (OCR) sách Mimikara Oboeru N1 – Ngữ pháp trong thư viện: 120 mẫu, 9 Unit.
+- So với 253 mẫu N1 (+ danh sách N2, N3) của Nihongo: 113 mẫu đã có ở N1, 7 mẫu Nihongo học ở N2/N3 (つつ, ものがある, につけ, たて…),
+  thiếu 5 mẫu → bổ sung thành Bài 44 N1: ならまだしも, Vても Vきれない, まぎれに, Vるに Vない, Vての+N (giải thích, ví dụ, câu hỏi do Jan tự viết).
+- Trang "Danh sách mẫu N1" thêm bảng đối chiếu theo số thứ tự mẫu trong sách (Sách # → bài trên Nihongo); 120/120 mẫu có bài,
+  trừ #120 "文末表現" là nhóm cách nói cuối câu.
+- Không chép nội dung sách lên web (bản quyền): chỉ dùng tên mẫu ngữ pháp và số thứ tự để đối chiếu.
+
 == 11/12/2026 (lần 44) – Nihongo: Tủ sách N1 ==
 - Trang chủ Nihongo thêm thẻ "Tủ sách N1": 4 sách chính trong THU-VIEN-HOC-TAP\02_TIENG-NHAT_JLPT-N1\04_Tai-lieu\01_N1
   (Mimikara N1 Từ vựng 366 tr., Ngữ pháp 153 tr., 55+ đọc hiểu N1 99 tr., Shin Kanzen Master N1 Nghe hiểu 146 tr. + CD1 76 bài).
