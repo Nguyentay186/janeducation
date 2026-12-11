@@ -166,6 +166,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mtn{display:flex;flex-direction:column}.mtn span{font-size:13px}.mtbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.mtbar i{display:block;height:100%;background:var(--shu)}
 .mtt{font-size:14px;text-align:right}.mtt.ok{color:var(--ok);font-weight:700}
 .mts{margin-top:14px;font-size:15px}.mts summary{cursor:pointer;font-weight:700}.mtf{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.mtf label{display:flex;flex-direction:column;gap:4px;font-size:13px}.mtf select,.mtf input{min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:inherit;font:inherit}
+.tsr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tsr .tsn b{display:block}.tsr .tsn span,.tsp{font-size:13px}.tsp code{font-size:12px;word-break:break-all;background:var(--line);padding:1px 4px;border-radius:4px}
+.tsi{display:flex;align-items:center;gap:6px;font-size:14px}.tsi input{width:72px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.tsok{color:#2f7a52;font-weight:700}.tslate{color:#b4442e;font-weight:700}
+@media(max-width:560px){.tsr{grid-template-columns:1fr}}
 @media(max-width:560px){.mtr{grid-template-columns:1fr 1fr}.mtbar{grid-column:1/3;grid-row:2}.mtc b{font-size:36px}}
 .jrp{display:flex;flex-direction:column;gap:10px;flex:1;width:100%}.jrh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.jrh h3{font-size:24px;margin:2px 0 0}.jrl{font-size:13px;color:#cfe2d4}.jrx{font-weight:800;white-space:nowrap}
 .jrs{position:relative;width:100%;min-height:250px;flex:1;border-radius:16px;overflow:hidden;background:linear-gradient(var(--s1),var(--s2));transition:background 1s}
@@ -2401,7 +2406,7 @@ function viewHome(){
   <div class="next"><a class="btn" href="#${nl.id}">${S.les[nl.id]?'Ôn lại':'Học tiếp'}: ${nl.lv} · <span class="jp">${nl.t}</span></a><small>${S.xp===0?'Bài đầu tiên chỉ mất khoảng 5 phút.':'Mỗi câu đúng +10 XP, mỗi từ nhớ +5 XP.'}</small></div></div>
   <div class="tree jrbox">${JR.panel()}<div class="week"><span style="margin-right:4px">Tuần này</span>${week}</div></div>
   </div></section>
-  ${JR.route()}${MT.card()}<section class="band"><div class="wrap"><h2>Chọn nội dung học</h2><p class="muted" style="margin:0 0 20px">Ba nhánh học, cùng góp XP cho một cây.</p>
+  ${JR.route()}${MT.card()}${TS.card()}<section class="band"><div class="wrap"><h2>Chọn nội dung học</h2><p class="muted" style="margin:0 0 20px">Ba nhánh học, cùng góp XP cho một cây.</p>
   <div class="paths">
   <a class="path" href="#grammar"><span class="glyph">文</span><h3>Ngữ pháp theo JLPT</h3><p>${G.length} bài từ N5 đến N1. Mỗi bài có công thức, giải thích ngắn bằng tiếng Việt, ví dụ, rồi 6 câu kiểm tra ở ba mức Dễ, Vừa, Khó.</p><span class="go">Vào lộ trình ngữ pháp</span></a>
   <a class="path" href="#vocab"><span class="glyph">語</span><h3>Từ vựng theo chủ đề</h3><p>${V.length} chủ đề, ${nw} từ, có cả xây dựng và kết cấu thép. Thẻ lật có kanji, cách đọc, nghĩa, câu ví dụ và nút phát âm.</p><span class="go">Mở thẻ từ</span></a>
@@ -2566,6 +2571,40 @@ function route(){const i=cur();return `<section class="jrr" aria-label="Hành tr
  <p class="jrinfo" id="jrinfo">📍 ${P[i].vn}: ${P[i].f}</p></div></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jr]');if(!b)return;const p=P[+b.dataset.jr];const el=document.getElementById('jrinfo');if(el)el.textContent=(S.xp>=p.xp?'📍 ':'🔒 ')+p.vn+' '+p.jp+': '+p.f+(S.xp>=p.xp?'':' (mở khi đạt '+p.xp+' XP)');document.querySelectorAll('.jrst.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
 return {P,cur,panel,route};
+})();
+
+/* TS: tủ sách N1 – sách scan trong thư viện máy anh, lịch đọc theo số trang */
+const TS=(()=>{
+const DIR='THU-VIEN-HOC-TAP\\02_TIENG-NHAT_JLPT-N1\\04_Tai-lieu\\';
+const B=[
+ {id:'goi',t:'Mimikara Oboeru N1 – Từ vựng',p:366,s:'2026-12-14',f:'01_N1\\01_Mimikara-N1-Tu-vung.pdf'},
+ {id:'bun',t:'Mimikara Oboeru N1 – Ngữ pháp',p:153,s:'2026-12-14',f:'01_N1\\02_Mimikara-N1-Ngu-phap.pdf'},
+ {id:'dok',t:'55+ bài đọc hiểu N1',p:99,s:'2027-01-04',f:'01_N1\\03_N1-Doc-hieu-55-bai.pdf'},
+ {id:'cho',t:'Shin Kanzen Master N1 – Nghe hiểu',p:146,s:'2027-01-04',f:'01_N1\\04_SKM-N1-Nghe-hieu.pdf',a:'Audio: 01_N1\\05_SKM-N1-Nghe-hieu-Audio-CD1 (76 bài, còn thiếu CD2)'}];
+const NEN=[['N2','Mimikara N2 Từ vựng 287 tr. · Ngữ pháp 132 tr. · 55+ đọc hiểu N2 96 tr. · audio SKM N2 CD2 (80 bài)','02_On-nen-N2'],
+ ['N3','Mimikara N3 Từ vựng (bản dịch) 291 tr. · Ngữ pháp 128 tr. · 55+ đọc hiểu N3 95 tr. · Nghe 168 tr. + 90 bài','03_On-nen-N3'],
+ ['N4–N5','Minna no Nihongo tập 1, tập 2 (sách giáo khoa, ngữ pháp, đọc, nghe, bài tập) · từ vựng N4, N5','04_So-cap-N4-N5']];
+const dn=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const fmt=s=>{const [y,m,d]=s.split('-');return +d+'/'+ +m+'/'+y};
+function plan(b){const g=(S.goal&&S.goal.date)||'2027-07-04',buf=(S.goal&&S.goal.buf!=null)?S.goal.buf:35;
+ const end=dn(g)-buf,st=dn(b.s),now=dn(today()),span=Math.max(1,end-st);
+ const exp=now<st?0:Math.min(b.p,Math.ceil(b.p*(now-st)/span));const wk=Math.ceil(b.p/(span/7));
+ const ed=new Date(end*864e5).toISOString().slice(0,10);return {exp,wk,ed}}
+function card(){if(!S.bk)S.bk={};
+ const rows=B.map(b=>{const at=+S.bk[b.id]||0,pl=plan(b),pc=Math.round(at*100/b.p),d=at-pl.exp;
+  const stt=dn(today())<dn(b.s)?(at?`<span class="tsok">Đi trước kế hoạch</span><div class="muted" style="font-size:13px">lịch bắt đầu ${fmt(b.s)}</div>`:`<span class="muted">bắt đầu ${fmt(b.s)}</span>`):d>=0?`<span class="tsok">Đúng tiến độ${d>0?' (+'+d+' tr.)':''}</span>`:`<span class="tslate">Chậm ${-d} trang</span>`;
+  return `<div class="tsr"><div class="tsn"><b>${b.t}</b><span class="muted">${b.p} trang · ${fmt(b.s)} → ${fmt(pl.ed)} · khoảng ${pl.wk} trang/tuần</span>
+  <div class="tsp muted">File: <code>${DIR}${b.f}</code>${b.a?'<br>'+b.a:''}</div></div>
+  <div><div class="mtbar"><i style="width:${pc}%"></i></div><div class="tsi" style="margin-top:6px">Đang ở trang <input type="number" min="0" max="${b.p}" value="${at}" data-tsb="${b.id}"> / ${b.p}</div></div>
+  <div style="font-size:14px">${stt}<div class="muted" style="font-size:13px">Kế hoạch hôm nay: trang ${pl.exp}</div></div></div>`}).join('');
+ return `<section class="band mtb"><div class="wrap"><div class="mt">
+ <div class="mth"><div><div class="muted" style="font-size:14px">Thư viện trên máy</div><h2 style="margin:2px 0 0">Tủ sách N1</h2></div></div>
+ <p class="muted" style="margin:6px 0 4px;font-size:14px">Bốn sách chính trong thư mục thư viện của anh. Lịch chia đều số trang từ ngày bắt đầu đến hết giai đoạn học mới (ngày thi trừ thời gian ôn cuối ở thẻ Mục tiêu); ghi số trang đang học để biết sớm hay chậm. Sách là bản scan, mở bằng trình đọc PDF trên máy.</p>
+ ${rows}
+ <details class="mts"><summary>Tài liệu ôn nền N2 → N5 (cùng thư mục)</summary>${NEN.map(n=>`<p style="margin:8px 0 0;font-size:14px"><b>${n[0]}</b> · ${n[1]}<br><code style="font-size:12px">${DIR}${n[2]}</code></p>`).join('')}</details>
+ </div></div></section>`}
+document.addEventListener('change',e=>{const id=e.target&&e.target.dataset&&e.target.dataset.tsb;if(!id)return;if(!S.bk)S.bk={};const b=B.find(x=>x.id===id);let v=Math.max(0,Math.min(b.p,parseInt(e.target.value)||0));S.bk[id]=v;save();if((location.hash||'#home').replace('#','')in{'':1,home:1})viewHome()});
+return {card,B,plan};
 })();
 
 /* MT: mục tiêu JLPT – đếm ngược & chỉ tiêu mỗi ngày */

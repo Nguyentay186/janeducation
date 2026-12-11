@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 11/12/2026 (lần 44) – Nihongo: Tủ sách N1 ==
+- Trang chủ Nihongo thêm thẻ "Tủ sách N1": 4 sách chính trong THU-VIEN-HOC-TAP\02_TIENG-NHAT_JLPT-N1\04_Tai-lieu\01_N1
+  (Mimikara N1 Từ vựng 366 tr., Ngữ pháp 153 tr., 55+ đọc hiểu N1 99 tr., Shin Kanzen Master N1 Nghe hiểu 146 tr. + CD1 76 bài).
+- Lịch đọc chia đều số trang (đã đếm bằng pdfinfo) từ ngày bắt đầu đến ngày thi trừ thời gian ôn cuối ở thẻ Mục tiêu;
+  ô "Đang ở trang" lưu trong máy, báo đúng tiến độ / chậm bao nhiêu trang. Có mục ôn nền N2–N5 cùng thư mục.
+- Không đưa nội dung sách (bản quyền) lên web, chỉ tên sách, số trang và đường dẫn file trên máy.
+
 == 10/12/2026 (lần 43) – Kiểm toàn bộ link Autodesk ==
 - Kiểm đủ 152 link help.autodesk.com (AutoCAD, Mechanical toolset, AutoLISP, Revit, Civil 3D) bằng trình duyệt: 149 mở đúng trang.
 - Sửa 2 link AutoCAD báo "Page Not Found" ở bản 2027:
