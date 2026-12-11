@@ -2,6 +2,15 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 11/12/2026 (lần 46) – Nihongo: đối chiếu sách Mimikara N1 Từ vựng ==
+- Đọc toàn bộ 1.170 từ của sách Mimikara Oboeru N1 – Từ vựng (mục lục 語彙索引 + đầu mục từng trang, bằng OCR;
+  các từ máy đọc lỗi đã soát lại bằng mắt trên ảnh trang) và so với danh sách từ vựng của Nihongo (N5–N1, 8.207 từ).
+- 834 từ đã có sẵn; 336 từ còn thiếu (nhiều nhất ở Unit 05 động từ ghép như 取りかかる, 突き止める, 差し控える
+  và Unit 06/10 Katakana) → thêm vào cuối Từ vựng N1 (Bộ 56–63), N1 nay có 3.111 từ.
+- Nghĩa tiếng Việt do Jan-nihongo tự soạn; không chép ví dụ, bản dịch hay số thứ tự từ trong sách (bản quyền).
+- Thẻ "Tủ sách N1" ghi rõ 2 sách Mimikara đã đối chiếu xong.
+File thay đổi: nihongo.html, index.html, sw.js
+
 == 11/12/2026 (lần 45) – Nihongo: đối chiếu sách Mimikara N1 Ngữ pháp ==
 - Đọc mục lục (OCR) sách Mimikara Oboeru N1 – Ngữ pháp trong thư viện: 120 mẫu, 9 Unit.
 - So với 253 mẫu N1 (+ danh sách N2, N3) của Nihongo: 113 mẫu đã có ở N1, 7 mẫu Nihongo học ở N2/N3 (つつ, ものがある, につけ, たて…),
