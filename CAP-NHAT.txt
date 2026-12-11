@@ -2,6 +2,12 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 11/12/2026 (lần 47) – Thư viện: đủ audio Shin Kanzen Master N1 Nghe hiểu ==
+- Anh đã tải về file zip CD2. Kiểm tra: zip không lỗi, 73 file mp3 liền số 01–73, thẻ album 新完全マスター聴解N1 CD2, tổng khoảng 79 phút.
+- Giải nén vào 01_N1\06_SKM-N1-Nghe-hieu-Audio-CD2, đặt tên CD2-01.mp3 … CD2-73.mp3 giống thư mục CD1.
+- Thẻ "Tủ sách N1" trên Nihongo: bỏ ghi chú "còn thiếu CD2".
+File thay đổi: nihongo.html, index.html, sw.js
+
 == 11/12/2026 (lần 46) – Nihongo: đối chiếu sách Mimikara N1 Từ vựng ==
 - Đọc toàn bộ 1.170 từ của sách Mimikara Oboeru N1 – Từ vựng (mục lục 語彙索引 + đầu mục từng trang, bằng OCR;
   các từ máy đọc lỗi đã soát lại bằng mắt trên ảnh trang) và so với danh sách từ vựng của Nihongo (N5–N1, 8.207 từ).
