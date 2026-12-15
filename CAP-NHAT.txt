@@ -2,6 +2,15 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 50) – Nihongo: Luyện đọc 読解 từng bài + chỉ tiêu đọc hiểu hằng ngày ==
+- Trước đây các đoạn đọc N1 chỉ làm được bên trong đề thi thử 2 giờ 45 phút. Nay có trang mới "Luyện đọc 読解" (#doc, vào từ Thi thử
+  hoặc thẻ Mục tiêu): làm từng bài, không bấm giờ, chấm và xem giải thích ngay, lưu kết quả từng bài, mỗi câu đúng +3 XP.
+- Kho đọc N1: 45 bài = 6 bài mới tự soạn (2 短文, 2 中文, 1 統合理解, 1 情報検索) + 6 đoạn ngắn có sẵn + 33 đoạn từ 3 đề thi thử
+  (ghi rõ nhóm "Từ Đề N1 số …" để anh chọn giữ đề cho lần thi bấm giờ). Các cấp khác dùng đoạn đọc sẵn có của cấp đó.
+- Thẻ "Mục tiêu JLPT N1" trên trang chủ thêm dòng "Đọc hiểu 読解": số bài đã làm / tổng, chỉ tiêu hôm nay tính như các dòng khác
+  (phần còn lại chia đều cho số ngày học mới), bấm vào mở bài chưa làm tiếp theo.
+File thay đổi: nihongo.html, index.html, sw.js
+
 == 15/12/2026 (lần 49) – English: đủ 3 đề TOEIC không trùng · Nihongo: đối chiếu sách Mimikara N2 ==
 ENGLISH (Thi thử TOEIC, còn 35 ngày đến 19/01/2027)
 - Phát hiện lỗi đề cũ: Đề 1 phần Đọc có 117 câu thay vì 100 (Part 7 có 71 câu thay vì 54), và Part 3, 4 luôn lấy cùng một bộ.
