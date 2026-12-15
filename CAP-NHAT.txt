@@ -2,6 +2,25 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 53) – Nhóm 3 (Excel, MS Project, Acrobat) + Thuật ngữ KCT đồng bộ ==
+- Cách làm như nhóm 2: Excel đối chiếu danh mục thi chính thức MOS Excel MO-210 (Associate) và MO-211 (Expert) bản Microsoft 365 Apps;
+  MS Project và Acrobat (không có kỳ thi chứng chỉ hiện hành tương ứng để đối chiếu) đối chiếu danh mục trợ giúp của Microsoft Support
+  và Adobe Acrobat User Guide. Bài mới tự soạn, mỗi bài có hình tự vẽ và link trang trợ giúp chính thức.
+- Excel 27 → 31 bài: tên vùng, liên kết sang file khác, định dạng số tùy chỉnh ("kg", "m"), chế độ tính · biểu đồ combo trục phụ,
+  waterfall, sparkline · Pivot nâng cao: slicer, nhóm theo tháng/khoảng, calculated field, Show Values As · IFS, SWITCH, MAXIFS/MINIFS,
+  Scenario Manager.
+- MS Project 24 → 27 bài: việc lặp lại, tách việc, inactivate · mã WBS theo quy ước & Organizer · trình bày, in tiến độ (Bar Styles,
+  Network Diagram, chú giải).
+- Acrobat 18 → 20 bài: biểu mẫu PDF điền được & Fill & Sign · hồ sơ lưu trữ PDF/A, Preflight, kiểm tra accessibility.
+- Thẻ môn trên trang chủ cập nhật lại số bài và nội dung (kể cả Revit, SolidWorks, Civil 3D của nhóm 2).
+- Thuật ngữ KCT 9.999 → 10.026 từ: thêm 27 thuật ngữ Việt – Anh – Nhật xuất hiện trong các bài mới nhóm 2, 3 (đường đồng mức, chú giải
+  bản vẽ, trụ cứu hỏa, cống ngầm, hố thu nước mưa, lỗ mở, nền đường, mặt đường, tháo dỡ, công trình tạm, đường găng, biểu đồ Gantt,
+  baseline, chậm trễ, chữ ký điện tử / chữ ký số, bôi đen che chữ, watermark, bảng tính, bookmark, giai đoạn…). Từ Nhật và nghĩa
+  tiếng Anh lấy đúng từ từ điển JMdict (ghi nguồn "JMdict" ở cột ghi chú); nghĩa tiếng Việt Jan viết. Đã kiểm tra không trùng từ cũ.
+  Các từ chuyên ngành không có trong JMdict (ví dụ かぶり厚さ, 縦断図) chưa thêm vì chưa có nguồn đối chiếu.
+- Đã chạy thử: 199 bài, 0 lỗi JS; tìm "クリティカルパス", "đường đồng mức", "fire hydrant" ra đúng thuật ngữ mới.
+File thay đổi: excel.js, msproject.js, acrobat.js, kct.js, index.html, sw.js
+
 == 15/12/2026 (lần 52) – Civil 3D: thêm 3 dự án thực hành nối nhiều bài ==
 - Khóa Civil 3D trước chỉ có 2 dự án tổng hợp; nay thêm 3 dự án làm nối tiếp nhau trên cùng một khu xưởng giả định:
   1. Khảo sát hiện trạng → bề mặt EG (survey database, description key, figure prefix, breakline, đồng mức).
