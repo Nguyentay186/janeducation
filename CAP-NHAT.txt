@@ -2,6 +2,26 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 49) – English: đủ 3 đề TOEIC không trùng · Nihongo: đối chiếu sách Mimikara N2 ==
+ENGLISH (Thi thử TOEIC, còn 35 ngày đến 19/01/2027)
+- Phát hiện lỗi đề cũ: Đề 1 phần Đọc có 117 câu thay vì 100 (Part 7 có 71 câu thay vì 54), và Part 3, 4 luôn lấy cùng một bộ.
+- Nay có 3 đề cố định, không trùng câu ở Part 1, 2, 3, 4, 6, 7; Part 5 vẫn lấy ngẫu nhiên 30 câu từ ngân hàng.
+  Mỗi đề đúng định dạng TOEIC L&R của ETS: P1 6 · P2 25 · P3 39 (13 bài) · P4 30 (10 bài) · P5 30 · P6 16 (4 bài) · P7 54 (29 câu đoạn đơn + 2 đoạn đôi + 3 đoạn ba).
+  Đã chạy thử: phần Nghe mỗi đề 100 câu (54 lượt nghe), phần Đọc mỗi đề 100 câu.
+- Soạn thêm (tự viết, không lấy từ đề thật): Part 2 +10 câu (80), Part 3 +20 bài (39), Part 4 +14 bài (30), Part 6 +2 bài (12),
+  Part 7 Đề 3: +4 đoạn đơn, 2 đoạn đôi, 3 đoạn ba; 5 đoạn đơn thừa của Đề 1 chuyển sang Đề 3.
+- Trang Thi thử: ô "Chọn đề" có Đề 1, 2, 3; bảng lịch sử ghi đề đã làm.
+NIHONGO (ôn nền N2 theo sách trong thư viện)
+- Ngữ pháp: đọc mục lục 110 mẫu sách Mimikara Oboeru N2 – Ngữ pháp, so với các danh sách N5–N1 của Nihongo.
+  106 mẫu đã có bài (một số Nihongo dạy ở N3 hoặc N1); 4 mẫu còn thiếu đã thêm vào N2 Bài 34: Nにまで (đến cả), 次第だ (sự tình là),
+  か (phản ngữ), 矢先に. Trang "Danh sách mẫu N2" thêm bảng tra theo số thứ tự mẫu trong sách: 110/110 có bài.
+- Từ vựng: đọc 1.160 từ sách Mimikara Oboeru N2 – Từ vựng (bảng tra cuối sách + đầu mục từng trang bằng OCR; khoảng 50 từ máy đọc lỗi
+  đã soát bằng mắt trên ảnh trang). 1.034 từ đã có; 126 từ còn thiếu (chủ yếu động từ ghép 〜上がる・〜込む・〜合う・〜直す・〜出す
+  và từ Katakana) đã thêm vào cuối Từ vựng N2 (Bộ 39–41); N2 nay có 2.032 từ.
+- Nghĩa, ví dụ, câu hỏi do Jan tự soạn; không chép nội dung sách (bản quyền).
+- Thẻ Tủ sách → Ôn nền N2 ghi rõ đã đối chiếu.
+File thay đổi: english.html, nihongo.html, index.html, sw.js
+
 == 15/12/2026 (lần 48) – Thư viện chuyển sang D:\DDC@TAY.FILE\07_HOC-TAP ==
 - Anh đã chuyển thư mục: Mr.Tây\EDUCATION\jan-education → 07_HOC-TAP\JAN-EDUCATION, Mr.Tây\EDUCATION\THU-VIEN-HOC-TAP → 07_HOC-TAP\THU-VIEN-HOC-TAP.
 - Sửa 725 liên kết/đường dẫn trỏ về chỗ cũ trong 12 file thư viện (00_MUC-LUC.xlsx 464; Kế hoạch công việc & tự học 91; Biểu mẫu 9 công cụ quản lý 79;
