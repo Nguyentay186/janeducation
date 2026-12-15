@@ -4,7 +4,7 @@ kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload
 
 == 15/12/2026 (lần 53) – Nhóm 3 (Excel, MS Project, Acrobat) + Thuật ngữ KCT đồng bộ ==
 - Cách làm như nhóm 2: Excel đối chiếu danh mục thi chính thức MOS Excel MO-210 (Associate) và MO-211 (Expert) bản Microsoft 365 Apps;
-  MS Project và Acrobat (không có kỳ thi chứng chỉ hiện hành tương ứng để đối chiếu) đối chiếu danh mục trợ giúp của Microsoft Support
+  MS Project và Acrobat (lần này chưa tra danh mục thi chứng chỉ; chưa kiểm chứng có kỳ thi hiện hành hay không) đối chiếu danh mục trợ giúp của Microsoft Support
   và Adobe Acrobat User Guide. Bài mới tự soạn, mỗi bài có hình tự vẽ và link trang trợ giúp chính thức.
 - Excel 27 → 31 bài: tên vùng, liên kết sang file khác, định dạng số tùy chỉnh ("kg", "m"), chế độ tính · biểu đồ combo trục phụ,
   waterfall, sparkline · Pivot nâng cao: slicer, nhóm theo tháng/khoảng, calculated field, Show Values As · IFS, SWITCH, MAXIFS/MINIFS,
