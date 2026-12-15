@@ -2,6 +2,14 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 48) – Thư viện chuyển sang D:\DDC@TAY.FILE\07_HOC-TAP ==
+- Anh đã chuyển thư mục: Mr.Tây\EDUCATION\jan-education → 07_HOC-TAP\JAN-EDUCATION, Mr.Tây\EDUCATION\THU-VIEN-HOC-TAP → 07_HOC-TAP\THU-VIEN-HOC-TAP.
+- Sửa 725 liên kết/đường dẫn trỏ về chỗ cũ trong 12 file thư viện (00_MUC-LUC.xlsx 464; Kế hoạch công việc & tự học 91; Biểu mẫu 9 công cụ quản lý 79;
+  Theo dõi 9 công cụ học tập 76; 6 file Phần mềm *-thuc-hanh.xlsx 13 – các file này còn sót đường dẫn cũ "Tây\EDUCATION" từ 01/10; Lộ trình chứng chỉ 1; 00_DOC-TRUOC.txt 1).
+- Kiểm lại: mọi liên kết trong các file đều trỏ tới file có thật trên ổ, trừ 2 file Revit bản 1 (99_Ban-cu) vốn đã ghi "KHÔNG TÌM THẤY FILE".
+- Trang Jan-education không chứa đường dẫn máy nên không phải sửa.
+File thay đổi: CAP-NHAT.txt (trang web không đổi)
+
 == 11/12/2026 (lần 47) – Thư viện: đủ audio Shin Kanzen Master N1 Nghe hiểu ==
 - Anh đã tải về file zip CD2. Kiểm tra: zip không lỗi, 73 file mp3 liền số 01–73, thẻ album 新完全マスター聴解N1 CD2, tổng khoảng 79 phút.
 - Giải nén vào 01_N1\06_SKM-N1-Nghe-hieu-Audio-CD2, đặt tên CD2-01.mp3 … CD2-73.mp3 giống thư mục CD1.
