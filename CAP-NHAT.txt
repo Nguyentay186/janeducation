@@ -2,6 +2,11 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 54) – Nihongo: sửa nghĩa từ 意向 ==
+- Từ vựng N1 · Bộ 2: 意向（いこう）trước ghi nghĩa "ý hướng" (chỉ là âm Hán-Việt, khó hiểu). Sửa thành "ý định, ý muốn (ý hướng)".
+  Căn cứ: từ điển JMdict ghi 意向 đọc いこう, nghĩa "intention; idea; inclination". Cách đọc và chữ Hán giữ nguyên (đã đúng).
+File thay đổi: nihongo.html, index.html, sw.js
+
 == 15/12/2026 (lần 53) – Nhóm 3 (Excel, MS Project, Acrobat) + Thuật ngữ KCT đồng bộ ==
 - Cách làm như nhóm 2: Excel đối chiếu danh mục thi chính thức MOS Excel MO-210 (Associate) và MO-211 (Expert) bản Microsoft 365 Apps;
   MS Project và Acrobat (lần này chưa tra danh mục thi chứng chỉ; chưa kiểm chứng có kỳ thi hiện hành hay không) đối chiếu danh mục trợ giúp của Microsoft Support
