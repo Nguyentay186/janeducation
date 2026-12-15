@@ -2,6 +2,17 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 52) – Civil 3D: thêm 3 dự án thực hành nối nhiều bài ==
+- Khóa Civil 3D trước chỉ có 2 dự án tổng hợp; nay thêm 3 dự án làm nối tiếp nhau trên cùng một khu xưởng giả định:
+  1. Khảo sát hiện trạng → bề mặt EG (survey database, description key, figure prefix, breakline, đồng mức).
+  2. Đường nội bộ: tuyến khoảng 300 m, trắc dọc, assembly, corridor, trắc ngang, nhãn lý trình, khối lượng đào đắp, sheet.
+  3. San nền + thoát nước mưa + vòng PCCC: grading, pipe network với parts list riêng, pressure network, QTO.
+  Mỗi dự án có hình tự vẽ, mô tả, bài tập gợi ý có số liệu và link tới các bài liên quan. Số liệu là giả định để tập,
+  không lấy từ dự án công ty.
+- Trang khóa học: thẻ dự án luyện tập nay hiện cả dòng "Bài tập gợi ý" (trước chỉ thẻ công trình thực tế mới hiện).
+- Đã chạy thử: 190 bài, 8 thẻ dự án Civil 3D, 0 lỗi JS.
+File thay đổi: civil3d.js, index.html, sw.js
+
 == 15/12/2026 (lần 51) – Nhóm 2 (AutoCAD, Revit, SolidWorks, Civil 3D): đối chiếu danh mục thi chứng chỉ, thêm 11 bài ==
 - Cách làm: so nội dung các khóa với danh mục thi chính thức của hãng (Autodesk Certified Professional: AutoCAD for Design and
   Drafting, Revit for Structural Design, Civil 3D for Infrastructure Design; SOLIDWORKS CSWA), lọc các chủ đề còn thiếu rồi soạn bài.
