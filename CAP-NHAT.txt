@@ -2,6 +2,22 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 15/12/2026 (lần 51) – Nhóm 2 (AutoCAD, Revit, SolidWorks, Civil 3D): đối chiếu danh mục thi chứng chỉ, thêm 11 bài ==
+- Cách làm: so nội dung các khóa với danh mục thi chính thức của hãng (Autodesk Certified Professional: AutoCAD for Design and
+  Drafting, Revit for Structural Design, Civil 3D for Infrastructure Design; SOLIDWORKS CSWA), lọc các chủ đề còn thiếu rồi soạn bài.
+  Mỗi bài mới: bảng lệnh, các bước, lưu ý, ví dụ, 3 bài tập có hướng dẫn, 4 câu hỏi (giải thích trích ý từ Help), hình tự vẽ,
+  link trang Help chính thức (Autodesk 2027; SOLIDWORKS theo bản có trang tương ứng). Không lấy câu hỏi thi thật.
+- AutoCAD 37 → 40 bài (Nâng cao, bài 38–40): Isometric 2D (ISODRAFT, Isocircle) · PDF Underlay, PDFIMPORT, REFEDIT, Named View ·
+  hoàn thiện kích thước (QDIM, DIMSPACE, DIMBREAK, WIPEOUT, GROUP, LENGTHEN).
+- Revit 30 → 34 bài: lỗ mở Shaft, Slab Edge, Span Direction (Cơ bản) · bản vẽ chi tiết Callout, Detail Component, Repeating Detail,
+  Detail Group, Legend · Phases, Object Styles, Transfer Project Standards · cốt thép cơ bản Rebar, Area Reinforcement, Cover.
+- SolidWorks 23 → 25 bài: Offset/Convert Entities, mặt phẳng tham chiếu, Equations & biến toàn cục (Cơ bản) · Sweep & Loft (Nâng cao).
+  Phiên bản ghi lại thành SOLIDWORKS 2027 (bản 2027 đã phát hành theo trang What's New của hãng).
+- Civil 3D 20 → 22 bài: Survey (survey database, description keys, figure prefix, linework code set) · nhãn lý trình, nhãn trắc dọc,
+  parts list, Part Builder, QTO Manager.
+- Đã chạy thử: 190 bài mở được, 0 lỗi JS.
+File thay đổi: autocad.js, revit.js, solidworks.js, civil3d.js, index.html, sw.js
+
 == 15/12/2026 (lần 50) – Nihongo: Luyện đọc 読解 từng bài + chỉ tiêu đọc hiểu hằng ngày ==
 - Trước đây các đoạn đọc N1 chỉ làm được bên trong đề thi thử 2 giờ 45 phút. Nay có trang mới "Luyện đọc 読解" (#doc, vào từ Thi thử
   hoặc thẻ Mục tiêu): làm từng bài, không bấm giờ, chấm và xem giải thích ngay, lưu kết quả từng bài, mỗi câu đúng +3 XP.
