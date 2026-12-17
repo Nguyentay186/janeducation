@@ -2,6 +2,19 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 17/12/2026 (lần 56) – Thuật ngữ KCT: thêm 18 thuật ngữ bản vẽ KCT Nhật (nguồn Aristeel + JMdict) ==
+- Nguồn: trang tiếng Nhật của Công ty CP Aristeel (aristeel.com/ja, mục 鉄骨図面作製 – các loại bản vẽ chế tạo KCT Nhật)
+  và bài Tuần báo kỹ thuật (Góc chuyên môn). Jan chỉ lấy tên thuật ngữ; nghĩa tiếng Việt Jan tự viết dựa trên định nghĩa
+  trong trang, không chép nguyên văn.
+- 11 từ theo định nghĩa của Aristeel (cách đọc ghép từ các thành phần có trong JMdict; riêng 伏図 cách đọc theo từ điển
+  bất động sản smtrc.jp; nghĩa tiếng Anh Jan dịch): 鉄骨製作図, 構造図, 意匠図, 伏図, 軸組図, 基準図, 継手基準図,
+  溶接基準図, 仮設基準図, 原寸図, 原寸検査.
+- 7 từ theo JMdict: 原寸, 継手, 打ち合わせ, 割付, 部品表, スリーブ, ブラケット.
+- Chưa thêm (chưa có nguồn đối chiếu nghĩa): 仕口, 納まり, 取り合い (JMdict chỉ có nghĩa thông thường, không có nghĩa
+  chuyên ngành), 吊りピース, ネットフック, 梁端ストレート工法, 反転スカラップ, ネコピース, 建方ベース.
+- KCT 10.026 → 10.044 thuật ngữ. Đã thử tìm "伏図", "原寸検査", "bản vẽ khung trục" ra đúng.
+File thay đổi: kct.js, index.html, sw.js
+
 == 17/12/2026 (lần 55) – Nihongo Kaiwa: thêm bài "Thói quen buổi sáng (luyện trả lời mở rộng)" ==
 - Bài ds-46 (N3, nhóm Đời sống): 7 lượt thoại A–B, 7 mẫu cần nhớ (基本的には, 決まっている, 過ごし方, 〜ようにしています,
   〜で済ませる, 生活のリズムが崩れる, 〜ので cuối câu), có nghe, nhập vai, chọn câu đáp như các bài khác. Kaiwa 270 → 271 bài.
