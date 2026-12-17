@@ -2,6 +2,17 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 17/12/2026 (lần 57) – English: thêm chủ đề từ vựng "Hạ tầng, nền móng & cẩu lắp" (37 từ) ==
+- Nguồn từ: các bài đăng trên trang LinkedIn Civil Engineers World (linkedin.com/company/vincivilworld) – cọc khoan nhồi,
+  xử lý đầu cọc, đầm nén, cẩu kép, cẩu bánh xích, cầu, máy khoan hầm, vận chuyển siêu trọng… Jan chỉ lấy THUẬT NGỮ có xuất
+  hiện trong bài (đã kiểm tra từng từ có trong trang); nghĩa tiếng Việt và câu ví dụ do Jan tự viết theo ngữ cảnh KCT,
+  không chép câu của bài đăng.
+- Phiên âm US lấy từ CMU Pronouncing Dictionary (cmusphinx/cmudict). 4 từ ghép không có trong CMU (backfilling, laydown,
+  sliplining, trenchless) ghép từ phiên âm CMU của từng phần, trọng âm đặt ở âm tiết đầu theo quy tắc danh từ ghép.
+  Danh từ concrete, transport dùng biến thể trọng âm đầu (ˈkɑnkrit, ˈtrænspɔrt) có trong CMU.
+- Vị trí: English › Từ vựng › tab "Kết cấu thép" › "Hạ tầng, nền móng & cẩu lắp". Từ chuyên ngành 400 → 437.
+File thay đổi: english.html, index.html, sw.js
+
 == 17/12/2026 (lần 56) – Thuật ngữ KCT: thêm 18 thuật ngữ bản vẽ KCT Nhật (nguồn Aristeel + JMdict) ==
 - Nguồn: trang tiếng Nhật của Công ty CP Aristeel (aristeel.com/ja, mục 鉄骨図面作製 – các loại bản vẽ chế tạo KCT Nhật)
   và bài Tuần báo kỹ thuật (Góc chuyên môn). Jan chỉ lấy tên thuật ngữ; nghĩa tiếng Việt Jan tự viết dựa trên định nghĩa
