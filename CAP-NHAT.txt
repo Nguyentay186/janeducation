@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 17/12/2026 (lần 55) – Nihongo Kaiwa: thêm bài "Thói quen buổi sáng (luyện trả lời mở rộng)" ==
+- Bài ds-46 (N3, nhóm Đời sống): 7 lượt thoại A–B, 7 mẫu cần nhớ (基本的には, 決まっている, 過ごし方, 〜ようにしています,
+  〜で済ませる, 生活のリズムが崩れる, 〜ので cuối câu), có nghe, nhập vai, chọn câu đáp như các bài khác. Kaiwa 270 → 271 bài.
+- Ý tưởng lấy từ một reel luyện kaiwa anh Tây gửi (chủ đề "lịch buổi sáng có cố định không"); câu thoại do Jan tự soạn,
+  không chép nguyên văn nội dung của reel. Nghĩa và cách đọc các từ chính đối chiếu JMdict.
+File thay đổi: nihongo.html, index.html, sw.js
+
 == 15/12/2026 (lần 54) – Nihongo: sửa nghĩa từ 意向 ==
 - Từ vựng N1 · Bộ 2: 意向（いこう）trước ghi nghĩa "ý hướng" (chỉ là âm Hán-Việt, khó hiểu). Sửa thành "ý định, ý muốn (ý hướng)".
   Căn cứ: từ điển JMdict ghi 意向 đọc いこう, nghĩa "intention; idea; inclination". Cách đọc và chữ Hán giữ nguyên (đã đúng).
