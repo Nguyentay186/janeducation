@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 17/12/2026 (lần 59) ==
+Thuật ngữ thiết kế – kiến trúc từ Nikken Sekkei (日建設計).
+- Trang LinkedIn của Nikken Sekkei bắt đăng nhập nên không đọc; nguồn thay thế: trang chính thức nikken.co.jp (bản Nhật và bản Anh: Services, Expertise, Engineering, tuyển dụng). Chỉ lấy tên thuật ngữ; nghĩa tiếng Việt và câu ví dụ do Jan tự soạn.
+- KCT: +28 thuật ngữ Nhật (tổng 10.072). Từ có trong JMdict ghi "JMdict" (設計, 再開発, 吊り屋根, 空気調和, 衛生設備, 省エネルギー, 事業継続計画). Từ ghép không có trong JMdict ghi rõ "chưa có trong JMdict": nghĩa theo nhãn song ngữ Nhật–Anh của Nikken (設計監理, 構造設計, 設備設計, 都市開発, 都市更新, 文化財保全, 脱炭素, 削減貢献量, 総合設計事務所) hoặc theo các thành phần đã tra JMdict (意匠設計, 耐震診断, 中間層免震, 無柱, 交通結節点…). Cách đọc của các từ ghép chưa kiểm chứng ở từ điển.
+- English: chủ đề mới "Tư vấn thiết kế: kiến trúc, kết cấu, cơ điện" (xd-tk, tab Kết cấu thép), 34 từ. IPA theo CMU dict; tự sửa tay: MEP engineering, decarbonization, cladding, upgrade (danh từ), ultra-high-rise, life-cycle costing.
+- File thay đổi: kct.js, english.html, index.html, sw.js, CAP-NHAT.txt.
+
 == 17/12/2026 (lần 58) ==
 Bổ sung kiến thức bản vẽ chế tạo cho AutoCAD và SolidWorks.
 - Gợi ý chủ đề: trang Facebook anh Nguyễn Phú Quốc (NPQUOCTN, AKIVN). Khi chưa đăng nhập trang chỉ hiện 2 bài quảng cáo khóa học (đọc hiểu bản vẽ, xuất bản vẽ lắp, DXF, multibody, kiểm tra va chạm, animation, CSWA) nên KHÔNG lấy nội dung nào từ đó; chỉ dùng làm danh sách chủ đề để rà chỗ thiếu.
