@@ -2,6 +2,16 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 17/12/2026 (lần 58) ==
+Bổ sung kiến thức bản vẽ chế tạo cho AutoCAD và SolidWorks.
+- Gợi ý chủ đề: trang Facebook anh Nguyễn Phú Quốc (NPQUOCTN, AKIVN). Khi chưa đăng nhập trang chỉ hiện 2 bài quảng cáo khóa học (đọc hiểu bản vẽ, xuất bản vẽ lắp, DXF, multibody, kiểm tra va chạm, animation, CSWA) nên KHÔNG lấy nội dung nào từ đó; chỉ dùng làm danh sách chủ đề để rà chỗ thiếu.
+- Nội dung, câu hỏi, ví dụ: Jan tự soạn, căn cứ Autodesk Help (AutoCAD 2027) và SOLIDWORKS Help (help.solidworks.com).
+- AutoCAD: thêm bài ac-41 (Nâng cao) "Bản vẽ chế tạo cơ khí: góc chiếu, hình cắt, hình trích, dung sai kích thước & dung sai hình học" (VIEWSTD, VIEWSECTION, VIEWDETAIL, Tolerances tab, TOLERANCE). Tổng 41 bài.
+- SolidWorks: thêm sw-26 "Bản vẽ chế tạo chi tiết" (Sheet Properties › Type of projection, Section View, Detail View, Cosmetic Thread, Surface Finish, Geometric Tolerance) và sw-27 "Motion Study: animation". Tổng 27 bài; cập nhật thẻ trang chủ.
+- 3 hình SVG tự vẽ (góc chiếu, thành phần bản vẽ chế tạo, key point timeline).
+- Không ghi trị số dung sai/độ nhám cụ thể (lấy theo bản vẽ thiết kế của khách).
+- File thay đổi: autocad.js, solidworks.js, index.html, sw.js(cache stamp), CAP-NHAT.txt.
+
 == 17/12/2026 (lần 57) – English: thêm chủ đề từ vựng "Hạ tầng, nền móng & cẩu lắp" (37 từ) ==
 - Nguồn từ: các bài đăng trên trang LinkedIn Civil Engineers World (linkedin.com/company/vincivilworld) – cọc khoan nhồi,
   xử lý đầu cọc, đầm nén, cẩu kép, cẩu bánh xích, cầu, máy khoan hầm, vận chuyển siêu trọng… Jan chỉ lấy THUẬT NGỮ có xuất
