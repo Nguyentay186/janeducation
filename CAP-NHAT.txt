@@ -2,6 +2,13 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 18/12/2026 (lần 60) ==
+Jan-English: luyện trả lời mở rộng 3 lớp.
+- Ý tưởng từ video TikTok @nytoedu (NYTO edu, "30-day challenge – ngày 1: quy tắc 3 lớp"): lớp 1 trả lời thẳng + nhắc lại ý; lớp 2 lý do; lớp 3 chi tiết, tính từ. Chỉ lấy ý tưởng phương pháp và một số cụm từ thông dụng; hội thoại, câu ví dụ, nghĩa do Jan tự viết, không chép câu của video.
+- Hội thoại mới nb-5 "Trả lời mở rộng 3 lớp (small talk)" (nhóm NB, 13 câu). Tay là vai A, bật "Ẩn lời A" để tự tập trả lời.
+- Chủ đề từ vựng mới gt-mr "Trả lời mở rộng 3 lớp (giao tiếp)" (nhóm VP, 12 cụm). IPA theo CMU dict; "the only" sửa tay thành ði (trước nguyên âm).
+- File thay đổi: english.html, index.html, sw.js, CAP-NHAT.txt.
+
 == 17/12/2026 (lần 59) ==
 Thuật ngữ thiết kế – kiến trúc từ Nikken Sekkei (日建設計).
 - Trang LinkedIn của Nikken Sekkei bắt đăng nhập nên không đọc; nguồn thay thế: trang chính thức nikken.co.jp (bản Nhật và bản Anh: Services, Expertise, Engineering, tuyển dụng). Chỉ lấy tên thuật ngữ; nghĩa tiếng Việt và câu ví dụ do Jan tự soạn.
