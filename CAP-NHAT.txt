@@ -2,6 +2,16 @@ JAN-EDUCATION – NHẬT KÝ CẬP NHẬT
 Repo: janeducation · Cách upload: chọn TẤT CẢ file trong thư mục này,
 kéo thả vào thư mục gốc của repo, ghi đè. (File CAP-NHAT.txt upload cũng được.)
 
+== 18/12/2026 (lần 61) ==
+Rà danh mục chủ đề các khóa học phần mềm anh Tây tự lưu, để tìm chỗ Jan-education còn thiếu. Không lấy nội dung, link hay tài liệu nào của các khóa đó vào trang; toàn bộ bài tự soạn theo tài liệu trợ giúp chính hãng.
+- Tài liệu tiếng Nhật được chia sẻ là bản soạn từ sách có bản quyền → không dùng, không thêm gì.
+- SolidWorks: +3 bài sw-28 Surface (Knit, Filled, Thicken), sw-29 Render (Appearance, Decal, Visualize; PhotoView 360 ngừng sau 2023 SP5), sw-30 top-down / in-context / tham chiếu ngoài. Tổng 30 bài. Nguồn: SOLIDWORKS Help.
+- AutoCAD: +ac-42 Mechanical toolset 4 (AMPOWERDIM lắp ghép, AMFITSLIST, ký hiệu độ nhám JIS/ISO, AMTITLE). Tổng 42 bài. Nguồn: Autodesk Help AutoCAD Mechanical toolset 2027.
+- Khóa mới Jan - Inventor (5 bài: chi tiết, lắp ráp, bản vẽ, Frame Generator, sheet metal xuất DXF). Nguồn: Autodesk Inventor Help 2027.
+- Khóa mới Jan - CATIA V5 (3 bài: Part Design, Assembly Design, Generative Drafting). Nguồn: hướng dẫn CATIA V5 của Dassault lưu trên trang City, University of London (~2004); help.3ds.com cần đăng nhập nên CHƯA đối chiếu với bản mới — đã ghi chú trong từng bài.
+- Trang chủ: 11 khóa, 214 bài. Kiểm tra: mở đủ 214 bài, 0 lỗi JS.
+- File thay đổi: index.html, sw.js, autocad.js, solidworks.js, inventor.js (mới), catia.js (mới), kct.js, CAP-NHAT.txt.
+
 == 18/12/2026 (lần 60) ==
 Jan-English: luyện trả lời mở rộng 3 lớp.
 - Ý tưởng từ video TikTok @nytoedu (NYTO edu, "30-day challenge – ngày 1: quy tắc 3 lớp"): lớp 1 trả lời thẳng + nhắc lại ý; lớp 2 lý do; lớp 3 chi tiết, tính từ. Chỉ lấy ý tưởng phương pháp và một số cụm từ thông dụng; hội thoại, câu ví dụ, nghĩa do Jan tự viết, không chép câu của video.
